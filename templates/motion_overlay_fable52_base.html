@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>奶糖说标书 · 招投标讲解动效 1920x1080 / 30fps / 32s</title>
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;background:transparent;overflow:hidden}
+body{font-family:'PingFang SC','STHeiti','Hiragino Sans GB',sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+.abs{position:absolute}
+.layer{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.nw{white-space:nowrap}
+
+/* ---------- 背景 ---------- */
+#bgwrap{display:none;-webkit-mask-image:radial-gradient(circle 230px at 1580px 500px,transparent 0,transparent 229px,#000 230.5px);mask-image:radial-gradient(circle 230px at 1580px 500px,transparent 0,transparent 229px,#000 230.5px)}
+#bgbase{background:radial-gradient(ellipse 1300px 900px at 38% 44%,#141c2f 0%,#101728 45%,#0b101d 100%)}
+#bgglow1{background:radial-gradient(circle 620px at 300px 220px,rgba(255,196,110,.10),rgba(255,196,110,0) 70%)}
+#bgglow2{background:radial-gradient(circle 520px at 1580px 500px,rgba(255,206,130,.13),rgba(255,206,130,0) 72%)}
+#bgglow3{background:radial-gradient(circle 700px at 700px 1100px,rgba(217,40,28,.08),rgba(217,40,28,0) 70%)}
+#bgvig{background:radial-gradient(ellipse 1250px 800px at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+#bgnoise{opacity:.07;mix-blend-mode:overlay}
+.dust{position:absolute;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px rgba(255,210,130,.9)}
+#ph{display:none;left:1350px;top:270px;width:460px;height:460px;border-radius:50%;background:#1a2236;color:#55607a;font-size:30px;text-align:center;line-height:460px}
+
+/* ---------- 人物圆环 ---------- */
+#ringwrap{display:none}
+#ring{left:1342px;top:262px;width:476px;height:476px;border-radius:50%;border:8px solid #fff;background:transparent;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 26px rgba(255,255,255,.7),0 0 72px rgba(255,214,140,.30),0 28px 64px rgba(0,0,0,.62)}
+#orbit{left:1310px;top:230px;width:540px;height:540px;transform-origin:270px 270px}
+
+/* ---------- 顶部 Chrome ---------- */
+#track{left:60px;top:30px;width:1800px;height:4px;border-radius:2px;background:rgba(255,255,255,.20);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#fill{left:60px;top:29px;width:0;height:6px;border-radius:3px;background:linear-gradient(90deg,#a8721c 0%,#f1c468 45%,#fff0bf 100%);box-shadow:0 0 12px rgba(255,205,110,.85),0 0 3px rgba(255,240,200,.9)}
+#head{top:22px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff3c4 35%,rgba(255,200,100,0) 72%)}
+.node{top:21px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid #fff;background:#3a4258;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+#capwrap{left:60px;top:62px;transform-origin:0 50%}
+#cap{display:inline-block;height:54px;line-height:54px;padding:0 30px 0 12px;border-radius:27px;background:linear-gradient(180deg,#ef3b2d 0%,#c81e14 100%);box-shadow:0 8px 22px rgba(200,30,20,.45),inset 0 1px 0 rgba(255,255,255,.35);font-size:28px;font-weight:700;letter-spacing:2px;white-space:nowrap}
+#capnum{display:inline-block;height:36px;line-height:36px;padding:0 13px;margin-right:14px;border-radius:18px;background:#fff;color:#c81e14;font-size:24px;font-weight:800;letter-spacing:0;vertical-align:middle;position:relative;top:-2px}
+#wm{right:60px;top:56px;text-align:right;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+#wm .a{font-size:28px;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.92)}
+#wm .b{margin-top:6px;font-size:18px;letter-spacing:3px;color:rgba(255,226,170,.82)}
+#wm .l{display:inline-block;width:150px;height:1px;margin-top:8px;background:linear-gradient(90deg,rgba(255,220,150,0),rgba(255,220,150,.9))}
+
+/* ---------- 通用 ---------- */
+.gold{background:linear-gradient(180deg,#fff6d2 0%,#f8d987 34%,#dc9e2e 68%,#fde9a8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.goldglow{filter:drop-shadow(0 0 22px rgba(255,190,80,.55)) drop-shadow(0 5px 0 rgba(70,38,0,.65))}
+.glass{background:linear-gradient(155deg,rgba(34,44,70,.86) 0%,rgba(18,25,43,.90) 55%,rgba(14,19,34,.94) 100%);border:1.5px solid rgba(236,196,116,.55);border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 60px rgba(255,200,110,.04)}
+.stg{display:none;transform-origin:650px 515px}
+
+/* ---------- Stage 1 ---------- */
+#flash{display:none;background:radial-gradient(ellipse 1100px 700px at 1150px 470px,rgba(217,40,28,0) 40%,rgba(217,40,28,.40) 100%)}
+#stampfx{display:none}
+#shock{left:930px;top:250px;width:440px;height:440px;border-radius:50%;border:10px solid rgba(217,40,28,.9)}
+.ink{position:absolute;border-radius:50%;background:#d9281c}
+#stamp{display:none;left:930px;top:250px;width:440px;height:440px;transform-origin:220px 220px}
+#calpersp{left:130px;top:290px;width:400px;height:460px;perspective:1400px}
+#cal{position:absolute;left:0;top:0;width:400px;height:460px;transform-style:preserve-3d}
+#calhead{left:0;top:0;width:400px;height:110px;border-radius:30px 30px 0 0;background:linear-gradient(180deg,#f04a3a 0%,#c81e14 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.35);text-align:center;line-height:118px;font-size:36px;font-weight:700;letter-spacing:10px}
+.hole{top:-18px;width:26px;height:58px;border-radius:13px;background:linear-gradient(180deg,#f4f4f4,#9aa0ad);box-shadow:0 4px 8px rgba(0,0,0,.45)}
+#calbody{left:0;top:110px;width:400px;height:350px;border-radius:0 0 30px 30px;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.6);perspective:1200px}
+.page{position:absolute;left:0;top:0;width:400px;height:350px;border-radius:0 0 30px 30px;background:linear-gradient(180deg,#ffffff 0%,#f3f1ec 100%);text-align:center;transform-origin:50% 0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.page .s{margin-top:34px;font-size:54px;font-weight:700;color:#3a3f4c;letter-spacing:10px}
+.page .b{margin-top:2px;font-size:150px;line-height:190px;font-weight:900;color:#1c2130;white-space:nowrap}
+#pageB .b{font-size:124px;color:#d9281c}
+.pshade{position:absolute;left:0;top:0;width:400px;height:350px;background:#000;opacity:0}
+#bigglow{left:560px;top:250px;width:700px;height:420px;background:radial-gradient(ellipse 340px 190px at 50% 50%,rgba(255,196,96,.30),rgba(255,196,96,0) 100%)}
+#big3{left:598px;top:318px;transform-origin:300px 130px}
+#big3 .t{font-size:230px;line-height:260px;font-weight:900;white-space:nowrap;letter-spacing:-2px}
+#big3line{left:606px;top:592px;width:590px;height:6px;border-radius:3px;background:linear-gradient(90deg,#f8d987,#dc9e2e 60%,rgba(220,158,46,0));transform-origin:0 50%}
+#big3cap{left:606px;top:622px;font-size:44px;font-weight:700;letter-spacing:3px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+#big3cap b{color:#ff5a48}
+
+/* ---------- Stage 2 ---------- */
+#s2card{left:60px;top:155px;width:1180px;height:720px;transform-origin:590px 360px}
+#s2tag{left:52px;top:52px;height:44px;line-height:42px;padding:0 20px;border-radius:22px;border:1.5px solid rgba(236,196,116,.8);color:#f6d58c;font-size:22px;letter-spacing:4px;white-space:nowrap}
+#s2title{left:0;top:30px;width:1180px;text-align:center}
+#s2title .t{display:inline-block;font-size:64px;line-height:88px;font-weight:900;letter-spacing:8px;white-space:nowrap}
+#s2rule{left:390px;top:128px;width:400px;height:3px;background:linear-gradient(90deg,rgba(236,196,116,0),rgba(236,196,116,.95),rgba(236,196,116,0))}
+.box{position:absolute;top:168px;width:470px;height:410px;border-radius:28px;overflow:hidden}
+#boxL{left:50px;background:linear-gradient(160deg,rgba(120,22,18,.72),rgba(54,12,14,.86));border:3px dashed #ff4b3a}
+#boxR{left:660px;background:linear-gradient(160deg,rgba(14,84,62,.80),rgba(8,44,36,.90));border:3px solid #27b384}
+.stripes{position:absolute;left:0;top:0;width:100%;height:16px;background:repeating-linear-gradient(135deg,#ff4b3a 0,#ff4b3a 16px,#2a0c0c 16px,#2a0c0c 32px)}
+.step{position:absolute;left:34px;top:44px;height:46px;line-height:46px;padding:0 22px;border-radius:23px;font-size:26px;font-weight:800;letter-spacing:4px;white-space:nowrap}
+#boxL .step{background:#ff4b3a;color:#fff}
+#boxR .step{background:#27b384;color:#04261c}
+.bt{position:absolute;left:34px;top:108px;font-size:68px;line-height:90px;font-weight:900;letter-spacing:4px;white-space:nowrap;text-shadow:0 4px 16px rgba(0,0,0,.5)}
+.bd{position:absolute;left:36px;top:212px;font-size:30px;line-height:44px;color:rgba(255,255,255,.90);white-space:nowrap}
+.bd b{color:#FDE047}
+.chip{position:absolute;top:300px;height:72px;line-height:68px;padding:0 28px;border-radius:18px;font-size:38px;font-weight:900;white-space:nowrap}
+#chipOk{left:36px;background:rgba(39,179,132,.18);border:2.5px solid #2fd19a;color:#5ff0bd}
+#chipNo{left:196px;background:rgba(255,75,58,.20);border:2.5px solid #ff5a48;color:#ff8a7c}
+#chipSep{position:absolute;left:158px;top:312px;font-size:38px;color:rgba(255,255,255,.5)}
+#scan{position:absolute;left:0;top:0;width:100%;height:60px;background:linear-gradient(180deg,rgba(255,90,72,0),rgba(255,90,72,.22) 80%,rgba(255,140,120,.85) 100%)}
+.bar{position:absolute;left:36px;width:398px;height:30px}
+.bar .n{position:absolute;left:0;top:0;width:66px;font-size:24px;line-height:30px;color:rgba(255,255,255,.85);white-space:nowrap}
+.bar .tr{position:absolute;left:72px;top:8px;width:262px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar .fl{position:absolute;left:0;top:0;height:14px;width:0;border-radius:7px;background:linear-gradient(90deg,#1f9c73,#7dffd0)}
+.bar .v{position:absolute;right:0;top:0;width:54px;text-align:right;font-size:26px;line-height:30px;font-weight:800;color:#8dffd6}
+#arrow{left:520px;top:313px;width:140px;height:120px}
+.adot{position:absolute;top:53px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 14px #ffc85a}
+#s2foot{left:50px;top:606px;width:1080px;height:78px;line-height:76px;border-radius:20px;background:linear-gradient(90deg,rgba(236,196,116,.16),rgba(236,196,116,.05));border:1px solid rgba(236,196,116,.4);text-align:center;font-size:34px;font-weight:700;letter-spacing:3px;white-space:nowrap;transform-origin:540px 39px}
+#s2foot b{color:#ff6a58}
+#s2foot i{font-style:normal;color:#FDE047}
+
+/* ---------- Stage 3 ---------- */
+#doc{left:60px;top:155px;width:530px;height:720px;border-radius:26px;background:linear-gradient(170deg,#1e2740 0%,#151c2f 60%,#10162a 100%);border:1.5px solid rgba(236,196,116,.5);box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden;transform-origin:265px 360px}
+#docfold{right:0;top:0;width:0;height:0;border-style:solid;border-width:0 64px 64px 0;border-color:transparent #0b101d transparent transparent}
+#docfold2{right:0;top:0;width:64px;height:64px;background:linear-gradient(225deg,rgba(0,0,0,0) 50%,rgba(236,196,116,.35) 50%,rgba(60,70,100,.9) 100%)}
+#dochead{left:34px;top:36px;font-size:42px;font-weight:900;letter-spacing:8px;white-space:nowrap}
+#docno{left:36px;top:98px;font-size:19px;letter-spacing:2px;color:#7f8aa6;white-space:nowrap}
+#docrule{left:34px;top:136px;width:462px;height:3px;background:#d9281c}
+#docrule2{left:34px;top:143px;width:462px;height:1px;background:rgba(217,40,28,.6)}
+#docchap{left:34px;top:166px;font-size:30px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+.dl{position:absolute;left:34px;font-size:22px;line-height:34px;color:#aeb7cc;white-space:nowrap}
+.dl .k{color:#6f7a96;margin-right:10px}
+.sk{position:absolute;left:34px;height:12px;border-radius:6px;background:rgba(170,180,205,.16)}
+#hlrow{left:34px;top:392px;font-size:30px;line-height:46px;font-weight:800;color:#fff;white-space:nowrap}
+#hlrow .k{color:#ff5a48;margin-right:10px;font-size:24px}
+#hlwrap{position:relative;display:inline-block;line-height:46px}
+#hlclip{position:absolute;left:-10px;top:-3px;height:52px;width:0;overflow:hidden;white-space:nowrap}
+#hlink{display:inline-block;height:52px;line-height:46px;padding:3px 10px;border-radius:8px 14px 10px 16px;background:linear-gradient(180deg,rgba(253,224,71,.80) 0%,#FDE047 22%,#fbd22e 78%,rgba(253,224,71,.82) 100%);color:#1b1400;box-shadow:0 0 22px rgba(253,224,71,.55)}
+#pen{position:absolute;top:-14px;width:16px;height:74px;margin-left:-8px;border-radius:5px;background:linear-gradient(180deg,#fff7c2,#FDE047 40%,#c79a12);box-shadow:0 0 18px rgba(253,224,71,.9);transform:rotate(18deg);opacity:0}
+#docstar{left:440px;top:560px;width:74px;height:74px;font-size:66px;line-height:74px;text-align:center;color:#d9281c;text-shadow:0 0 20px rgba(217,40,28,.8)}
+#tbl{left:620px;top:155px;width:620px;height:720px;transform-origin:310px 360px}
+#tblbar{left:30px;top:36px;width:8px;height:50px;border-radius:4px;background:#ff4b3a;box-shadow:0 0 14px rgba(255,75,58,.8)}
+#tbltitle{left:54px;top:30px;font-size:44px;line-height:62px;font-weight:900;letter-spacing:4px;white-space:nowrap}
+.th{position:absolute;top:112px;height:40px;line-height:40px;font-size:24px;font-weight:800;letter-spacing:6px;text-align:center;border-radius:10px;white-space:nowrap}
+#thL{left:28px;width:300px;background:rgba(255,75,58,.16);color:#ff8a7c}
+#thR{left:340px;width:252px;background:rgba(39,179,132,.16);color:#5ff0bd}
+.cell{position:absolute;height:118px;border-radius:20px;white-space:nowrap}
+.cellL{left:28px;width:300px;background:linear-gradient(135deg,rgba(150,26,20,.85),rgba(74,14,16,.92));border:2px solid #ff4b3a;box-shadow:0 12px 30px rgba(120,10,6,.35)}
+.cellR{left:340px;width:252px;background:linear-gradient(135deg,rgba(16,98,72,.85),rgba(8,50,40,.92));border:2px solid #27b384;box-shadow:0 12px 30px rgba(6,70,50,.35)}
+.cnum{position:absolute;left:16px;top:37px;width:42px;height:42px;line-height:42px;border-radius:50%;background:#fff;color:#c81e14;font-size:26px;font-weight:900;text-align:center}
+.ctxt{position:absolute;left:70px;top:0;line-height:114px;font-size:26px;font-weight:800;color:#fff}
+.rtxt{position:absolute;left:16px;top:0;line-height:114px;font-size:24px;font-weight:700;color:#d8fff0}
+.rtxt b{color:#5ff0bd;font-size:30px;margin-right:8px}
+#tblfoot{left:28px;top:584px;width:564px;height:104px;border-radius:22px;background:linear-gradient(90deg,rgba(217,40,28,.30),rgba(217,40,28,.10));border:1.5px solid rgba(255,90,72,.6);transform-origin:282px 52px}
+#tblfoot .a{position:absolute;left:28px;top:0;line-height:102px;font-size:34px;font-weight:800;letter-spacing:2px;white-space:nowrap}
+#tblfoot .a i{font-style:normal;color:#FDE047}
+#allfail{position:absolute;left:390px;top:14px;width:150px;height:76px;line-height:66px;border:5px solid #ff4b3a;border-radius:14px;color:#ff4b3a;font-size:46px;font-weight:900;text-align:center;letter-spacing:6px;text-shadow:0 0 16px rgba(255,75,58,.7);box-shadow:0 0 22px rgba(255,75,58,.45),inset 0 0 14px rgba(255,75,58,.25);transform-origin:75px 38px}
+
+/* ---------- Stage 4 ---------- */
+#s4glow{left:60px;top:150px;width:1180px;height:480px;background:radial-gradient(ellipse 560px 230px at 50% 52%,rgba(255,196,96,.24),rgba(255,196,96,0) 100%)}
+#s4tagw{left:60px;top:186px;width:1180px;text-align:center}
+#s4tag{display:inline-block;height:50px;line-height:48px;padding:0 30px;border-radius:25px;border:1.5px solid rgba(236,196,116,.85);color:#f6d58c;font-size:26px;letter-spacing:8px;white-space:nowrap;background:rgba(236,196,116,.08)}
+.s4l{left:60px;width:1180px;text-align:center;transform-origin:590px 75px}
+.s4l .t{display:inline-block;font-size:112px;line-height:150px;font-weight:900;letter-spacing:4px;white-space:nowrap;background-image:linear-gradient(100deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff6d2 0%,#f8d987 34%,#dc9e2e 68%,#fde9a8 100%);background-size:300% 100%,100% 100%;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#s4l1{top:256px}
+#s4l2{top:406px}
+#s4rule{left:350px;top:580px;width:600px;height:3px;background:linear-gradient(90deg,rgba(236,196,116,0),rgba(236,196,116,.95),rgba(236,196,116,0))}
+#cta{left:120px;top:640px;width:1060px;height:196px;border-radius:34px;background:linear-gradient(100deg,#7d100d 0%,#c81e14 38%,#e2552a 70%,#eeb04a 100%);border:2.5px solid #ffe2a0;box-shadow:0 30px 70px rgba(200,40,20,.45),0 0 40px rgba(255,200,110,.25),inset 0 2px 0 rgba(255,255,255,.35);overflow:hidden;transform-origin:530px 98px}
+#ctashine{position:absolute;left:0;top:-40px;width:180px;height:280px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.38),rgba(255,255,255,0));transform:skewX(-22deg)}
+#cta .a{position:absolute;left:52px;top:26px;font-size:54px;line-height:72px;font-weight:900;letter-spacing:3px;white-space:nowrap;text-shadow:0 3px 10px rgba(80,0,0,.5)}
+#cta .b{position:absolute;left:52px;top:102px;font-size:44px;line-height:68px;font-weight:800;letter-spacing:3px;white-space:nowrap;color:#fff3d6;text-shadow:0 3px 10px rgba(80,0,0,.5)}
+#cta .b i{font-style:normal;font-size:60px;color:#FDE047;margin:0 6px;text-shadow:0 0 18px rgba(253,224,71,.6),0 3px 8px rgba(80,0,0,.6)}
+#ctabtn{position:absolute;left:744px;top:54px;width:264px;height:88px;line-height:88px;border-radius:44px;background:linear-gradient(180deg,#ffffff,#ffe9c2);color:#c81e14;font-size:38px;font-weight:900;text-align:center;letter-spacing:3px;white-space:nowrap;box-shadow:0 12px 26px rgba(90,10,0,.45);transform-origin:132px 44px}
+#s4brand{left:120px;top:856px;width:1060px;text-align:center;font-size:34px;font-weight:900;letter-spacing:10px;color:#FDE047;text-shadow:0 0 22px rgba(253,224,71,.75),0 3px 10px rgba(0,0,0,.6);white-space:nowrap;transform-origin:530px 22px}
+
+/* ---------- 字幕 ---------- */
+#subpos{left:960px;top:950px;width:0;height:0}
+#subbox{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap}
+#sub{display:none;padding:10px 40px 12px;border-radius:24px;background:rgba(0,0,0,.56);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:56px;line-height:78px;font-weight:900;letter-spacing:2px;color:#fff;-webkit-text-stroke:8px #000;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.55);white-space:nowrap;transform-origin:50% 50%}
+#sub .hl{color:#FDE047}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== 背景（t>=5.0 才渲染，圆形人物区镂空透明） ===== -->
+  <div id="bgwrap" class="layer">
+    <div id="bgbase" class="layer"></div>
+    <div id="bgglow1" class="layer"></div>
+    <div id="bgglow2" class="layer"></div>
+    <div id="bgglow3" class="layer"></div>
+    <svg id="bgnoise" class="layer" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <filter id="fnoise" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="23" stitchTiles="stitch"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.9 0 0 0 0"/>
+      </filter>
+      <rect width="1920" height="1080" filter="url(#fnoise)"/>
+    </svg>
+    <div id="dust" class="layer"></div>
+    <div id="bgvig" class="layer"></div>
+  </div>
+  <div id="ph" class="abs">人物区域</div>
+
+  <!-- ===== Stage 1 左侧：日历 + 3分钟 ===== -->
+  <div id="s1" class="layer stg">
+    <div id="bigglow" class="abs"></div>
+    <div id="calpersp" class="abs">
+      <div id="cal">
+        <div id="calbody" class="abs">
+          <div id="pageB" class="page">
+            <div id="pageBin">
+              <div class="s">开标</div>
+              <div class="b">3分钟</div>
+            </div>
+            <div id="shadeB" class="pshade"></div>
+          </div>
+          <div id="pageA" class="page">
+            <div class="s">熬夜</div>
+            <div class="b">3天</div>
+            <div id="shadeA" class="pshade"></div>
+          </div>
+        </div>
+        <div id="calhead" class="abs">投标日历</div>
+        <div class="abs hole" style="left:96px"></div>
+        <div class="abs hole" style="left:278px"></div>
+      </div>
+    </div>
+    <div id="big3" class="abs"><div class="t gold goldglow">3分钟</div></div>
+    <div id="big3line" class="abs"></div>
+    <div id="big3cap" class="abs">熬了3天的标书，<b>3分钟出局</b></div>
+  </div>
+
+  <!-- ===== Stage 2：评标两步走 ===== -->
+  <div id="s2" class="layer stg">
+    <div id="s2card" class="abs glass">
+      <div id="s2tag" class="abs">评标流程</div>
+      <div id="s2title" class="abs"><span class="t gold goldglow">《评标两步走》</span></div>
+      <div id="s2rule" class="abs"></div>
+
+      <div id="boxL" class="box">
+        <div id="scan"></div>
+        <div class="stripes"></div>
+        <div class="step">第一步</div>
+        <div class="bt">资格审查</div>
+        <div class="bd">机场安检：<b>不打分</b>，只有</div>
+        <div id="chipOk" class="chip">√ 过</div>
+        <div id="chipSep">/</div>
+        <div id="chipNo" class="chip">× 不过</div>
+      </div>
+
+      <div id="arrow" class="abs">
+        <svg width="140" height="120" viewBox="0 0 140 120">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#dc9e2e"/><stop offset="1" stop-color="#fff0bf"/>
+            </linearGradient>
+          </defs>
+          <path id="aline" d="M14 60 L104 60" stroke="url(#ag)" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="90" stroke-dashoffset="90"/>
+          <polygon id="ahead" points="96,34 132,60 96,86" fill="#fff0bf" opacity="0"/>
+        </svg>
+        <div class="adot" id="ad0"></div><div class="adot" id="ad1"></div><div class="adot" id="ad2"></div>
+      </div>
+
+      <div id="boxR" class="box">
+        <div class="step">第二步</div>
+        <div class="bt">综合打分</div>
+        <div class="bd">过了安检才有资格<b>拼实力</b></div>
+        <div class="bar" style="top:278px"><div class="n">技术</div><div class="tr"><div class="fl" id="bf0"></div></div><div class="v" id="bv0">0</div></div>
+        <div class="bar" style="top:320px"><div class="n">商务</div><div class="tr"><div class="fl" id="bf1"></div></div><div class="v" id="bv1">0</div></div>
+        <div class="bar" style="top:362px"><div class="n">价格</div><div class="tr"><div class="fl" id="bf2"></div></div><div class="v" id="bv2">0</div></div>
+      </div>
+
+      <div id="s2foot" class="abs">安检<b>不过</b> → 直接出局，<i>连打分的机会都没有</i></div>
+    </div>
+  </div>
+
+  <!-- ===== Stage 3：实质性条款 + 自查表 ===== -->
+  <div id="s3" class="layer stg">
+    <div id="doc" class="abs">
+      <div id="docfold2" class="abs"></div>
+      <div id="docfold" class="abs"></div>
+      <div id="dochead" class="abs">招标文件</div>
+      <div id="docno" class="abs">项目编号 ZB-2026-018 · 第三章 投标人须知</div>
+      <div id="docrule" class="abs"></div><div id="docrule2" class="abs"></div>
+      <div id="docchap" class="abs gold">★ 实质性条款</div>
+      <div class="dl" style="top:232px"><span class="k">3.1</span>投标文件须按要求签字并加盖公章</div>
+      <div class="dl" style="top:282px"><span class="k">3.2</span>资质证书须在投标有效期内</div>
+      <div class="sk" style="top:340px;width:420px"></div>
+      <div id="hlrow" class="abs"><span class="k">3.3</span><span id="hlwrap"><span id="hlbase">★号条款逐条响应</span><span id="hlclip"><span id="hlink">★号条款逐条响应</span></span><span id="pen"></span></span></div>
+      <div class="dl" style="top:458px"><span class="k">3.4</span>任一★号条款不满足，按无效投标处理</div>
+      <div class="sk" style="top:522px;width:380px"></div>
+      <div class="sk" style="top:552px;width:330px"></div>
+      <div class="sk" style="top:582px;width:360px"></div>
+      <div class="sk" style="top:634px;width:300px"></div>
+      <div class="sk" style="top:664px;width:240px"></div>
+      <div id="docstar" class="abs">★</div>
+    </div>
+
+    <div id="tbl" class="abs glass">
+      <div id="tblbar" class="abs"></div>
+      <div id="tbltitle" class="abs">《废标红线自查表》</div>
+      <div id="thL" class="th">× 红线</div>
+      <div id="thR" class="th">√ 自查</div>
+
+      <div class="cell cellL" id="rL0" style="top:166px"><div class="cnum">1</div><div class="ctxt">漏盖章签字</div></div>
+      <div class="cell cellR" id="rR0" style="top:166px"><div class="rtxt"><b>√</b>逐页查章和签字</div></div>
+
+      <div class="cell cellL" id="rL1" style="top:298px"><div class="cnum">2</div><div class="ctxt">资质过期1天</div></div>
+      <div class="cell cellR" id="rR1" style="top:298px"><div class="rtxt"><b>√</b>核对证书有效期</div></div>
+
+      <div class="cell cellL" id="rL2" style="top:430px"><div class="cnum">3</div><div class="ctxt">★号条款漏1条</div></div>
+      <div class="cell cellR" id="rR2" style="top:430px"><div class="rtxt"><b>√</b>★号逐条响应</div></div>
+
+      <div id="tblfoot" class="abs">
+        <div class="a">踩中<i>任意1条</i> →</div>
+        <div id="allfail">全废</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Stage 4：金句 + 转化卡 ===== -->
+  <div id="s4" class="layer stg">
+    <div id="s4glow" class="abs"></div>
+    <div id="s4tagw" class="abs"><span id="s4tag">投标第一原则</span></div>
+    <div id="s4l1" class="abs s4l"><span class="t goldglow">先保证不出局，</span></div>
+    <div id="s4l2" class="abs s4l"><span class="t goldglow">再去谈中标</span></div>
+    <div id="s4rule" class="abs"></div>
+    <div id="cta" class="abs">
+      <div id="ctashine"></div>
+      <div class="a">急标私信发招标文件</div>
+      <div class="b">最快<i>1小时</i>出标书</div>
+      <div id="ctabtn">立即私信 →</div>
+    </div>
+    <div id="s4brand" class="abs">写标书 · 找奶糖</div>
+  </div>
+
+  <!-- ===== 人物圆环（t>=5.0 常驻到 32s） ===== -->
+  <div id="ringwrap" class="layer">
+    <svg id="orbit" class="abs" width="540" height="540" viewBox="0 0 540 540">
+      <circle cx="270" cy="270" r="256" fill="none" stroke="#f6d27a" stroke-width="3" stroke-linecap="round" stroke-dasharray="150 1459" opacity=".9"/>
+      <circle cx="270" cy="270" r="256" fill="none" stroke="#ff5a48" stroke-width="3" stroke-linecap="round" stroke-dasharray="46 1563" stroke-dashoffset="-804" opacity=".9"/>
+    </svg>
+    <div id="ring" class="abs"></div>
+  </div>
+
+  <!-- ===== 废标印章（t∈[4.2,5.2)） ===== -->
+  <div id="flash" class="layer"></div>
+  <div id="stampfx" class="layer">
+    <div id="shock" class="abs"></div>
+    <div id="inks" class="layer"></div>
+  </div>
+  <div id="stamp" class="abs">
+    <svg width="440" height="440" viewBox="-220 -220 440 440">
+      <defs>
+        <filter id="inkf" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="11" result="n1"/>
+          <feDisplacementMap in="SourceGraphic" in2="n1" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+          <feColorMatrix in="n1" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -9 0 0 0 5.9" result="g1"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n2"/>
+          <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -4.5 0 0 3.5" result="g2"/>
+          <feComposite in="d" in2="g1" operator="in" result="c1"/>
+          <feComposite in="c1" in2="g2" operator="in"/>
+        </filter>
+        <path id="arcTop" d="M -150 0 A 150 150 0 0 1 150 0" fill="none"/>
+      </defs>
+      <g filter="url(#inkf)" fill="#d9281c" stroke="none">
+        <circle r="203" fill="rgba(217,40,28,0.10)"/>
+        <circle r="203" fill="none" stroke="#d9281c" stroke-width="15"/>
+        <circle r="181" fill="none" stroke="#d9281c" stroke-width="4"/>
+        <text font-family="'PingFang SC','STHeiti','Hiragino Sans GB',sans-serif" font-size="25" font-weight="800" letter-spacing="7" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">资格审查 · 不予通过</textPath></text>
+        <text x="0" y="50" font-family="'PingFang SC','STHeiti','Hiragino Sans GB',sans-serif" font-size="136" font-weight="900" text-anchor="middle" stroke="#d9281c" stroke-width="5" letter-spacing="6">废标</text>
+        <text x="0" y="128" font-family="'PingFang SC','STHeiti','Hiragino Sans GB',sans-serif" font-size="28" font-weight="800" text-anchor="middle" letter-spacing="14">★★★</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ===== 顶部 Chrome（全程） ===== -->
+  <div id="chrome" class="layer">
+    <div id="track" class="abs"></div>
+    <div id="fill" class="abs"></div>
+    <div class="abs node" id="nd0" style="left:60px"></div>
+    <div class="abs node" id="nd1" style="left:510px"></div>
+    <div class="abs node" id="nd2" style="left:960px"></div>
+    <div class="abs node" id="nd3" style="left:1410px"></div>
+    <div class="abs node" id="nd4" style="left:1860px"></div>
+    <div id="head" class="abs"></div>
+    <div id="capwrap" class="abs" style="display:none"><div id="cap"><span id="capnum">01</span><span id="captxt">先懂规则</span></div></div>
+    <div id="wm" class="abs"><div class="a">奶糖说标书</div><div class="b">标二代·招投标实操</div><div class="l"></div></div>
+  </div>
+
+  <!-- ===== 字幕 ===== -->
+  <div id="subpos" class="abs"><div id="subbox"><div id="sub"></div></div></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var DURATION=32, FPS=30;
+  var $=function(id){return document.getElementById(id);};
+  var PI=Math.PI;
+
+  /* ---------- 数学工具（纯函数，完全确定性） ---------- */
+  function clamp(x,a,b){a=a==null?0:a;b=b==null?1:b;return x<a?a:(x>b?b:x);}
+  function lerp(a,b,k){return a+(b-a)*k;}
+  function prog(t,t0,d){return clamp((t-t0)/d,0,1);}
+  function eOut(x){return 1-Math.pow(1-x,3);}
+  function eIn(x){return x*x*x;}
+  function eIO(x){return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+  function spring(t,t0,d){d=d||0.7;var p=(t-t0)/d;if(p<=0)return 0;if(p>=2.2)return 1;return 1-Math.exp(-6.5*p)*Math.cos(9*p);}
+  function f(n,k){return n.toFixed(k==null?3:k);}
+  function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var r=Math.imul(seed^seed>>>15,1|seed);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296;};}
+
+  function pop(el,t,t0,o){
+    o=o||{};
+    var k=spring(t,t0,o.d||0.7);
+    var a=prog(t,t0,o.fade||0.22);
+    var s0=o.s0==null?1:o.s0;
+    var s=s0+(1-s0)*k;
+    el.style.opacity=f(a*(o.alpha==null?1:o.alpha),4);
+    el.style.transform='translate('+f((o.dx||0)*(1-k),2)+'px,'+f((o.dy||0)*(1-k)+(o.y||0),2)+'px) scale('+f(s*(o.mul||1),4)+')'+(o.extra||'');
+    return k;
+  }
+  function stage(el,t,a,b,hold){
+    if(t<a||(!hold&&t>=b)){el.style.display='none';return false;}
+    el.style.display='block';
+    var out=hold?0:eIn(prog(t,b-0.35,0.35));
+    el.style.opacity=f(1-out,4);
+    el.style.transform='translateY('+f(-16*out,2)+'px) scale('+f(1-0.03*out,4)+')';
+    return true;
+  }
+
+  /* ---------- 一次性构建：墨点 / 浮尘（固定种子） ---------- */
+  var inks=[],dusts=[];
+  (function(){
+    var r=mulberry(20261127),i,e;
+    var box=$('inks');
+    for(i=0;i<30;i++){
+      var ang=r()*PI*2,dist=228+r()*170,size=4+r()*13;
+      e=document.createElement('div');e.className='ink';
+      e.style.width=f(size,1)+'px';e.style.height=f(size*(0.7+r()*0.5),1)+'px';
+      box.appendChild(e);
+      inks.push({e:e,c:Math.cos(ang),s:Math.sin(ang),d:dist,z:size});
+    }
+    var r2=mulberry(725),dbox=$('dust');
+    for(i=0;i<26;i++){
+      var z=2+r2()*4;
+      e=document.createElement('div');e.className='dust';
+      e.style.width=f(z,1)+'px';e.style.height=f(z,1)+'px';
+      dbox.appendChild(e);
+      dusts.push({e:e,x:40+r2()*1300,y:r2()*1080,v:10+r2()*26,ph:r2()*PI*2,a:0.15+r2()*0.4,sw:8+r2()*20});
+    }
+  })();
+
+  /* ---------- 字幕 ---------- */
+  var DEFAULT_SUBS=[
+    {start:0.0, end:2.4, text:'熬了3天的标书，{3分钟}就被废了'},
+    {start:2.4, end:4.2, text:'真不是你写得差'},
+    {start:4.2, end:6.0, text:'是你踩了{废标}的雷'},
+    {start:6.0, end:8.0, text:'熬夜3天，开标{3分钟}出局'},
+    {start:8.0, end:10.4,text:'评标其实就{两步走}'},
+    {start:10.4,end:13.0,text:'第一步{资格审查}，像机场安检'},
+    {start:13.0,end:14.4,text:'不打分，只有{过和不过}'},
+    {start:14.4,end:16.0,text:'过了安检，才轮到{综合打分}'},
+    {start:16.0,end:18.4,text:'招标文件里的{★号条款}'},
+    {start:18.4,end:20.0,text:'必须{逐条响应}'},
+    {start:20.0,end:22.4,text:'漏盖章、资质过期、漏1条★号'},
+    {start:22.4,end:24.0,text:'踩中一条，{直接全废}'},
+    {start:24.0,end:27.0,text:'先保证{不出局}，再去谈{中标}'},
+    {start:27.0,end:29.6,text:'急标就私信发我{招标文件}'},
+    {start:29.6,end:32.0,text:'最快{1小时}出标书'}
+  ];
+  var subs=[],subIdx=-2;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function subHTML(c){
+    var text=String(c.text==null?'':c.text);
+    var segs=[],re=/\{([^{}]*)\}/g,m,last=0;
+    while((m=re.exec(text))){
+      if(m.index>last)segs.push({s:text.slice(last,m.index),h:false});
+      segs.push({s:m[1],h:true});last=m.index+m[0].length;
+    }
+    if(last<text.length)segs.push({s:text.slice(last),h:false});
+    var kws=(c.hl||c.highlight||c.keywords||[]);
+    if(typeof kws==='string')kws=[kws];
+    kws=kws.filter(function(k){return k&&String(k).length;}).map(String).sort(function(a,b){return b.length-a.length;});
+    var out='';
+    segs.forEach(function(g){
+      if(g.h){out+='<span class="hl">'+esc(g.s)+'</span>';return;}
+      var s=g.s;
+      while(s.length){
+        var bi=-1,bk=null,i;
+        for(i=0;i<kws.length;i++){var p=s.indexOf(kws[i]);if(p>=0&&(bi<0||p<bi)){bi=p;bk=kws[i];}}
+        if(bi<0){out+=esc(s);break;}
+        out+=esc(s.slice(0,bi))+'<span class="hl">'+esc(bk)+'</span>';
+        s=s.slice(bi+bk.length);
+      }
+    });
+    return out;
+  }
+  function normSubs(arr){
+    var o=[];
+    (arr||[]).forEach(function(c){
+      if(!c)return;
+      var s=c.start!=null?c.start:(c.s!=null?c.s:(c.from!=null?c.from:c.begin));
+      var e=c.end!=null?c.end:(c.e!=null?c.e:c.to);
+      s=parseFloat(s);e=parseFloat(e);
+      if(isNaN(s)||isNaN(e))return;
+      o.push({start:s,end:e,html:subHTML(c)});
+    });
+    o.sort(function(a,b){return a.start-b.start;});
+    return o;
+  }
+  function renderSub(t){
+    var el=$('sub'),idx=-1,i;
+    for(i=0;i<subs.length;i++){if(t>=subs[i].start&&t<subs[i].end){idx=i;break;}}
+    if(idx<0&&subs.length&&t>=DURATION){var L=subs[subs.length-1];if(t<=L.end+1e-6&&t>=L.start)idx=subs.length-1;}
+    if(idx!==subIdx){subIdx=idx;el.innerHTML=idx<0?'':subs[idx].html;}
+    if(idx<0){el.style.display='none';return;}
+    var c=subs[idx];
+    var k=eOut(prog(t,c.start,0.14));
+    var out=prog(t,c.end-0.06,0.06);
+    el.style.display='inline-block';
+    el.style.opacity=f(Math.min(1,k*1.4)*(1-0.35*out),4);
+    el.style.transform='translateY('+f(10*(1-k),2)+'px) scale('+f(0.94+0.06*k,4)+')';
+  }
+
+  /* ---------- 章节 ---------- */
+  var CH=[['01','先懂规则'],['02','三条红线'],['03','交标保命']];
+  var chIdx=-1;
+
+  /* ---------- 主渲染 ---------- */
+  var curT=0;
+  function render(t){
+    var i,k,u,e;
+
+    /* 背景 + 圆环：t<5 完全不渲染 */
+    var bg=$('bgwrap'),rw=$('ringwrap');
+    if(t<5){bg.style.display='none';rw.style.display='none';}
+    else{
+      var bk=eOut(prog(t,5.0,0.4));
+      bg.style.display='block';bg.style.opacity=f(bk,4);
+      rw.style.display='block';rw.style.opacity=f(bk,4);
+      $('bgglow1').style.transform='translate('+f(Math.sin(t*0.21)*40,2)+'px,'+f(Math.cos(t*0.17)*26,2)+'px)';
+      $('bgglow2').style.opacity=f(0.8+0.2*Math.sin(t*0.9),4);
+      $('orbit').style.transform='rotate('+f(t*42,3)+'deg)';
+      $('ring').style.boxShadow='0 0 0 1px rgba(255,255,255,.35),0 0 '+f(24+6*Math.sin(t*1.7),2)+'px rgba(255,255,255,.7),0 0 72px rgba(255,214,140,.30),0 28px 64px rgba(0,0,0,.62)';
+      for(i=0;i<dusts.length;i++){
+        var d=dusts[i];
+        var yy=((d.y-t*d.v)%1080+1080)%1080;
+        d.e.style.transform='translate('+f(d.x+Math.sin(t*0.5+d.ph)*d.sw,2)+'px,'+f(yy,2)+'px)';
+        d.e.style.opacity=f(d.a*(0.55+0.45*Math.sin(t*1.3+d.ph)),4);
+      }
+    }
+
+    /* 顶部进度条 */
+    var pw=1800*clamp(t/DURATION,0,1);
+    $('fill').style.width=f(pw,2)+'px';
+    $('head').style.left=f(60+pw,2)+'px';
+    $('head').style.transform='scale('+f(1.5+0.25*Math.sin(t*6),4)+')';
+    for(i=0;i<5;i++){
+      e=$('nd'+i);var tk=i*8;
+      if(t>=tk){
+        var pu=Math.exp(-4.5*(t-tk));
+        e.style.background='#e2281c';
+        e.style.boxShadow='0 0 '+f(12+18*pu,2)+'px rgba(255,70,50,.95),0 0 4px rgba(255,255,255,.9)';
+        e.style.transform='scale('+f(1+0.55*pu,4)+')';
+      }else{
+        e.style.background='#3a4258';
+        e.style.boxShadow='0 0 0 1px rgba(0,0,0,.4)';
+        e.style.transform='scale(0.82)';
+      }
+    }
+
+    /* 章节红胶囊 */
+    var cw=$('capwrap');
+    if(t<8){cw.style.display='none';}
+    else{
+      var ci=Math.min(2,Math.floor((t-8)/8));
+      if(ci!==chIdx){chIdx=ci;$('capnum').textContent=CH[ci][0];$('captxt').textContent=CH[ci][1];}
+      cw.style.display='block';
+      pop(cw,t,8+ci*8,{dx:-46,s0:0.8,d:0.6});
+    }
+
+    /* ---------- 废标印章 4.2 ~ 5.2 ---------- */
+    var st=$('stamp'),fx=$('stampfx'),fl=$('flash');
+    if(t<4.2||t>=5.2){st.style.display='none';fx.style.display='none';fl.style.display='none';}
+    else{
+      var tau=t-4.2,IMP=0.09;
+      var sc=1+2.2*Math.exp(-14*tau)*Math.cos(16*tau);
+      var fade=1-eIn(prog(t,4.95,0.25));
+      var sh=tau>IMP?Math.exp(-10*(tau-IMP)):0;
+      st.style.display='block';
+      st.style.opacity=f(prog(t,4.2,0.07)*fade,4);
+      st.style.transform='translate('+f(Math.sin(tau*90)*11*sh,2)+'px,'+f(Math.cos(tau*77)*9*sh,2)+'px) rotate(-12deg) scale('+f(sc,4)+')';
+      if(tau<IMP){fx.style.display='none';fl.style.display='none';}
+      else{
+        fx.style.display='block';fx.style.opacity=f(fade,4);
+        u=prog(tau,IMP,0.55);
+        var sk=$('shock');
+        sk.style.transform='scale('+f(lerp(0.75,2.2,eOut(u)),4)+')';
+        sk.style.opacity=f(0.85*(1-u),4);
+        var u2=prog(tau,IMP,0.42),k2=eOut(u2);
+        for(i=0;i<inks.length;i++){
+          var n=inks[i],dd=lerp(150,n.d,k2);
+          n.e.style.transform='translate('+f(1150+n.c*dd-n.z/2,2)+'px,'+f(470+n.s*dd-n.z/2,2)+'px) rotate(-12deg)';
+          n.e.style.opacity=f(0.92*Math.min(1,u2*6),4);
+        }
+        var uf=(tau-IMP)/0.38;
+        if(uf>=1){fl.style.display='none';}
+        else{fl.style.display='block';fl.style.opacity=f((1-uf)*(1-uf)*0.9,4);}
+      }
+    }
+
+    /* ---------- Stage 1 左侧 5.2 ~ 8.0 ---------- */
+    if(stage($('s1'),t,5.2,8.0)){
+      var ck=spring(t,5.2,0.75),ca=prog(t,5.2,0.22);
+      var cal=$('cal');
+      cal.style.opacity=f(ca,4);
+      cal.style.transform='translateY('+f(70*(1-ck)+Math.sin(t*1.6)*4,2)+'px) rotateY('+f(-34*(1-ck)+Math.sin(t*0.9)*2.5,3)+'deg) rotateZ('+f(-3+3*ck,3)+'deg) scale('+f(0.3+0.7*ck,4)+')';
+      var fp=eIO(prog(t,6.3,0.6)),ang=100*fp;
+      var pa=$('pageA');
+      pa.style.transform='rotateX('+f(ang,3)+'deg)';
+      pa.style.opacity=f(1-clamp((ang-74)/22,0,1),4);
+      $('shadeA').style.opacity=f(0.38*fp,4);
+      $('shadeB').style.opacity=f(0.34*(1-fp),4);
+      var bk2=spring(t,6.55,0.55);
+      $('pageBin').style.transform='scale('+f(0.86+0.14*bk2,4)+')';
+      pop($('big3'),t,6.75,{s0:0.35,d:0.8,dy:30,mul:1+0.012*Math.sin(t*3.2)});
+      $('bigglow').style.opacity=f(prog(t,6.75,0.5)*(0.8+0.2*Math.sin(t*2.6)),4);
+      $('big3line').style.transform='scaleX('+f(eOut(prog(t,7.05,0.5)),4)+')';
+      pop($('big3cap'),t,7.15,{dy:30,d:0.6});
+    }
+
+    /* ---------- Stage 2  8 ~ 16 ---------- */
+    if(stage($('s2'),t,8.0,16.0)){
+      pop($('s2card'),t,8.0,{dy:80,s0:0.9,d:0.8});
+      pop($('s2tag'),t,8.3,{dx:-30,d:0.6});
+      pop($('s2title'),t,8.35,{dy:26,s0:0.9,d:0.65});
+      $('s2rule').style.transform='scaleX('+f(eOut(prog(t,8.55,0.6)),4)+')';
+      pop($('boxL'),t,8.8,{dx:-70,s0:0.84,d:0.75});
+      $('boxL').style.boxShadow='0 0 '+f(30+14*Math.sin(t*4),2)+'px rgba(255,75,58,'+f(0.34+0.18*Math.sin(t*4),3)+'),inset 0 0 40px rgba(255,75,58,.12)';
+      var sp=((t*0.42)%1+1)%1;
+      $('scan').style.transform='translateY('+f(lerp(-60,410,sp),2)+'px)';
+      $('scan').style.opacity=f(Math.sin(sp*PI)*0.9,4);
+      pop($('chipOk'),t,9.7,{s0:0.3,d:0.5});
+      $('chipSep').style.opacity=f(prog(t,9.9,0.2),4);
+      pop($('chipNo'),t,10.0,{s0:0.3,d:0.5,mul:1+0.03*Math.max(0,Math.sin(t*5))*prog(t,10.6,0.3)});
+      var ad=eIO(prog(t,10.6,0.7));
+      $('aline').setAttribute('stroke-dashoffset',f(90*(1-ad),2));
+      $('ahead').setAttribute('opacity',f(prog(t,11.15,0.18),3));
+      $('arrow').style.transform='translateX('+f(Math.sin(t*4)*4*prog(t,11.4,0.4),2)+'px)';
+      $('arrow').style.filter='drop-shadow(0 0 '+f(8+6*Math.sin(t*4),2)+'px rgba(255,200,90,.8))';
+      var da=prog(t,11.35,0.3);
+      for(i=0;i<3;i++){
+        var fr=((t*0.9+i/3)%1+1)%1;e=$('ad'+i);
+        e.style.left=f(14+92*fr,2)+'px';
+        e.style.opacity=f(da*Math.sin(fr*PI),4);
+      }
+      pop($('boxR'),t,11.6,{dx:70,s0:0.84,d:0.75});
+      $('boxR').style.boxShadow='0 0 '+f(28+10*Math.sin(t*2.4+1),2)+'px rgba(39,179,132,'+f(0.30+0.12*Math.sin(t*2.4+1),3)+'),inset 0 0 40px rgba(39,179,132,.10)';
+      var vals=[92,88,95];
+      for(i=0;i<3;i++){
+        k=eOut(prog(t,12.2+i*0.25,0.9));
+        $('bf'+i).style.width=f(262*vals[i]/100*k,2)+'px';
+        $('bv'+i).textContent=String(Math.round(vals[i]*k));
+      }
+      pop($('s2foot'),t,13.6,{dy:34,s0:0.9,d:0.65});
+    }
+
+    /* ---------- Stage 3  16 ~ 24 ---------- */
+    if(stage($('s3'),t,16.0,24.0)){
+      pop($('doc'),t,16.0,{dy:80,s0:0.88,d:0.8,extra:' rotate('+f(-1.2+2.4*(1-spring(t,16.0,0.8)),3)+'deg)'});
+      var hp=eIO(prog(t,17.4,0.8));
+      var W=$('hlbase').offsetWidth+20;
+      $('hlclip').style.width=f(W*hp,2)+'px';
+      var pen=$('pen');
+      pen.style.left=f(-10+W*hp,2)+'px';
+      pen.style.opacity=f(prog(t,17.3,0.12)*(1-prog(t,18.2,0.2)),4);
+      $('hlink').style.boxShadow='0 0 '+f(18+8*Math.sin(t*3),2)+'px rgba(253,224,71,.55)';
+      var sk2=spring(t,18.15,0.5);
+      var ds=$('docstar');
+      ds.style.opacity=f(prog(t,18.15,0.18)*0.92,4);
+      ds.style.transform='rotate(-14deg) scale('+f((2.4-1.4*sk2)*(1+0.05*Math.sin(t*4)),4)+')';
+      pop($('tbl'),t,18.5,{dx:90,s0:0.9,d:0.75});
+      pop($('tbltitle'),t,18.75,{dy:20,d:0.55});
+      $('tblbar').style.transform='scaleY('+f(eOut(prog(t,18.7,0.4)),4)+')';
+      $('thL').style.opacity=f(prog(t,18.9,0.25),4);
+      $('thR').style.opacity=f(prog(t,18.95,0.25),4);
+      var rt=[19.1,19.8,20.5];
+      for(i=0;i<3;i++){
+        pop($('rL'+i),t,rt[i],{dx:-90,s0:0.85,d:0.65});
+        pop($('rR'+i),t,rt[i]+0.16,{dx:90,s0:0.85,d:0.65});
+      }
+      pop($('tblfoot'),t,21.3,{dy:40,s0:0.9,d:0.6});
+      var fk=spring(t,21.75,0.45);
+      var af=$('allfail');
+      af.style.opacity=f(prog(t,21.75,0.1),4);
+      af.style.transform='rotate(-8deg) scale('+f((3-2*fk)*(1+0.035*Math.sin(t*6)*prog(t,22.3,0.3)),4)+')';
+    }
+
+    /* ---------- Stage 4  24 ~ 32（常驻到结束） ---------- */
+    if(stage($('s4'),t,24.0,32.0,true)){
+      $('s4glow').style.opacity=f(prog(t,24.3,0.6)*(0.8+0.2*Math.sin(t*2.2)),4);
+      pop($('s4tagw'),t,24.15,{dy:-24,d:0.55});
+      pop($('s4l1'),t,24.4,{dy:60,s0:0.78,d:0.8});
+      pop($('s4l2'),t,25.1,{dy:60,s0:0.78,d:0.8,mul:1+0.01*Math.sin(t*2.8)});
+      var sw=((t-25.6)/2.6%1+1)%1;
+      var bp=f(lerp(140,-40,sw),2)+'% 0,0 0';
+      $('s4l1').firstChild.style.backgroundPosition=bp;
+      $('s4l2').firstChild.style.backgroundPosition=bp;
+      $('s4rule').style.transform='scaleX('+f(eOut(prog(t,25.7,0.6)),4)+')';
+      pop($('cta'),t,26.6,{dy:90,s0:0.84,d:0.8});
+      var cs=((t-27.2)/2.4%1+1)%1;
+      $('ctashine').style.transform='translateX('+f(lerp(-260,1140,eIO(cs)),2)+'px) skewX(-22deg)';
+      $('ctashine').style.opacity=f(t>=27.2?1:0,0);
+      pop($('ctabtn'),t,27.1,{s0:0.3,d:0.55,mul:1+0.045*Math.max(0,Math.sin((t-27.6)*5.2))*prog(t,27.6,0.3)});
+      pop($('s4brand'),t,29.6,{dy:24,s0:0.86,d:0.55});
+      $('cta').style.boxShadow='0 30px 70px rgba(200,40,20,.45),0 0 '+f(40+16*Math.sin(t*3),2)+'px rgba(255,200,110,'+f(0.28+0.12*Math.sin(t*3),3)+'),inset 0 2px 0 rgba(255,255,255,.35)';
+    }
+
+    renderSub(t);
+  }
+
+  /* ---------- 对外接口 ---------- */
+  window.DURATION=DURATION;
+  window.FPS=FPS;
+  window.setTime=function(t){
+    t=parseFloat(t);if(isNaN(t))t=0;
+    curT=clamp(t,0,DURATION);
+    render(curT);
+    void document.body.offsetHeight;
+    return curT;
+  };
+  window.setFrame=function(n){return window.setTime((parseInt(n,10)||0)/FPS);};
+  window.setSubtitles=function(arr){
+    subs=normSubs(Array.isArray(arr)&&arr.length?arr:DEFAULT_SUBS);
+    subIdx=-2;
+    render(curT);
+    return subs.length;
+  };
+  window.getTime=function(){return curT;};
+
+  subs=normSubs(DEFAULT_SUBS);
+
+  /* URL 参数：?t=12.5 指定时刻；?f=375 指定帧；?placeholder 填充人物圆占位；?play 浏览器内预览 */
+  var q=(location.search||'')+'&'+(location.hash||'').replace('#','');
+  function qp(name){var m=new RegExp('[?&]'+name+'=([^&]*)').exec(q);return m?decodeURIComponent(m[1]):null;}
+  if(/[?&]placeholder/.test(q)){
+    $('ph').style.display='block';
+    $('bgwrap').style.webkitMaskImage='none';$('bgwrap').style.maskImage='none';
+    var _r=render;render=function(t){_r(t);$('ph').style.display=t>=5?'block':'none';};
+  }
+  var t0=0;
+  if(qp('t')!=null)t0=parseFloat(qp('t'))||0;
+  else if(qp('f')!=null)t0=(parseInt(qp('f'),10)||0)/FPS;
+  window.setTime(t0);
+  window.__ready=true;
+
+  if(/[?&]play/.test(q)){
+    var base=null;
+    var loop=function(ts){
+      if(base==null)base=ts;
+      window.setTime(((ts-base)/1000)%DURATION);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

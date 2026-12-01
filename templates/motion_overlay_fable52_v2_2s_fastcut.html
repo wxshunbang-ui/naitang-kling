@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>第2期 · 最低价就能中标？你可能看错规则了。 · motion overlay</title>
+<meta name="viewport" content="width=1920, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html, body { background: transparent; overflow: hidden; margin: 0; padding: 0; }
+body{width:1920px;height:1080px;color:#fff;-webkit-font-smoothing:antialiased;
+  font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Micro Hei",system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji";}
+#root{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:transparent}
+
+/* ---------- 背景层（t>=2.30 才渲染，圆洞镂空） ---------- */
+#bgwrap{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;overflow:hidden;
+  background:
+    radial-gradient(1200px 820px at 24% 28%, #16347a 0%, rgba(22,52,122,0) 62%),
+    radial-gradient(900px 700px at 88% 86%, #3a1238 0%, rgba(58,18,56,0) 60%),
+    linear-gradient(160deg,#050b22 0%,#081737 48%,#030816 100%);
+  -webkit-mask-image: radial-gradient(circle 229px at 1580px 500px, transparent 0 228.5px, #000 229.5px);
+  mask-image: radial-gradient(circle 229px at 1580px 500px, transparent 0 228.5px, #000 229.5px);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
+#bggrid{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:.10;
+  background-image:linear-gradient(rgba(140,180,255,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.9) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(1300px 800px at 35% 45%,#000 0%,transparent 85%);
+  mask-image:radial-gradient(1300px 800px at 35% 45%,#000 0%,transparent 85%);}
+.blob{position:absolute;border-radius:50%}
+#blob1{left:-200px;top:-200px;width:900px;height:900px;background:radial-gradient(circle,rgba(60,120,255,.30) 0%,rgba(60,120,255,0) 65%)}
+#blob2{left:500px;top:500px;width:900px;height:800px;background:radial-gradient(circle,rgba(246,198,74,.13) 0%,rgba(246,198,74,0) 65%)}
+#scan{position:absolute;left:0;top:-200px;width:260px;height:1500px;transform-origin:center;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(160,200,255,.07),rgba(255,255,255,0))}
+#stars i{position:absolute;border-radius:50%;background:#dfeaff}
+#bgbottom{position:absolute;left:0;top:860px;width:1920px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.5))}
+
+/* ---------- 顶部进度条 / 章节牌 / 水印 ---------- */
+#pbar{position:absolute;left:60px;top:16px;width:1800px;height:4px;border-radius:2px;background:rgba(255,255,255,.26);box-shadow:0 1px 3px rgba(0,0,0,.5)}
+#pfill{position:absolute;left:0;top:0;height:4px;width:0;border-radius:2px;background:linear-gradient(90deg,#ffe9a3,#f6b93b 60%,#ff5a4a);box-shadow:0 0 10px rgba(255,190,60,.8)}
+.nd{position:absolute;top:-4px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#5b6788;border:2px solid rgba(255,255,255,.75);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+#chapter{position:absolute;left:60px;top:40px;height:54px;display:none;transform-origin:left center;white-space:nowrap;
+  padding:0 26px 0 8px;border-radius:27px;line-height:54px;font-size:28px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(180deg,#ff4b55,#c1121f);border:1.5px solid rgba(255,220,150,.75);box-shadow:0 6px 20px rgba(200,20,40,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#chnum{display:inline-block;height:40px;line-height:40px;min-width:54px;padding:0 10px;margin-right:12px;border-radius:20px;background:#3d0509;color:#ffd96b;font-style:italic;text-align:center;vertical-align:middle;position:relative;top:-2px}
+#wm{position:absolute;right:60px;top:38px;text-align:right;opacity:.92;text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 2px rgba(0,0,0,.9)}
+#wm b{display:block;font-size:30px;font-weight:900;letter-spacing:2px}
+#wm span{display:block;font-size:19px;font-weight:600;letter-spacing:2px;color:#ffe9a3;margin-top:2px}
+
+/* ---------- 左侧业务区：x∈[64,1266] y∈[130,850] ---------- */
+#left{position:absolute;left:64px;top:130px;width:1202px;height:720px;display:none}
+.stage{position:absolute;left:0;top:0;width:1202px;height:720px;display:none}
+.abs{position:absolute}
+.gold{background-image:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.96) 50%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#fff8cf 0%,#ffe27a 28%,#f6b93b 56%,#c9861a 80%,#ffd96b 100%);
+  background-size:250% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 5px 0 #4f2c00) drop-shadow(0 0 24px rgba(255,180,50,.5))}
+.redtx{background-image:linear-gradient(180deg,#ff8a7a 0%,#ff3b47 45%,#c40f1f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 4px 0 #3d0509) drop-shadow(0 0 18px rgba(255,50,60,.45))}
+.jadetx{background-image:linear-gradient(180deg,#b6ffe0 0%,#2fe0a0 45%,#0e9a6a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 4px 0 #03392a) drop-shadow(0 0 16px rgba(40,220,150,.4))}
+.stitle{position:absolute;left:0;top:0;height:70px;line-height:70px;font-size:50px;font-weight:900;letter-spacing:2px;white-space:nowrap;text-shadow:0 4px 14px rgba(0,0,0,.6)}
+.stitle em{font-style:normal;color:#ffd96b}
+.card{position:absolute;border-radius:28px;background:linear-gradient(150deg,rgba(18,36,84,.94),rgba(7,16,42,.94));box-shadow:0 18px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18)}
+.chead{position:absolute;left:30px;top:22px;height:56px;line-height:56px;font-size:38px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.chead i{display:inline-block;width:14px;height:36px;border-radius:7px;margin-right:16px;vertical-align:middle;position:relative;top:-3px}
+.tagsm{position:absolute;left:32px;top:24px;height:36px;line-height:34px;padding:0 16px;border-radius:18px;font-size:20px;font-weight:800;letter-spacing:2px}
+.pt{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffd76a 40%,rgba(255,200,80,0) 70%)}
+
+/* Stage 0 */
+#s0rays{left:51px;top:-10px;width:1100px;height:560px;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,200,80,.20) 0deg 5deg,rgba(255,200,80,0) 5deg 18deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 10%,transparent 100%);mask-image:radial-gradient(closest-side,#000 10%,transparent 100%)}
+.s0card{position:absolute;left:191px;top:180px;width:820px;height:210px;border-radius:30px;text-align:center;line-height:206px;font-size:104px;font-weight:900;letter-spacing:4px;white-space:nowrap;opacity:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.38);
+  box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 4px 16px rgba(0,0,0,.5)}
+#s0cardL{-webkit-clip-path:polygon(0 0,54% 0,46% 100%,0 100%);clip-path:polygon(0 0,54% 0,46% 100%,0 100%)}
+#s0cardR{-webkit-clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%);clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%)}
+#s0bolt{left:0;top:0;width:1202px;height:720px;overflow:visible}
+#s0flash{left:101px;top:35px;width:1000px;height:500px;opacity:0;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,120,120,.35) 45%,rgba(255,255,255,0) 100%)}
+#s0title{left:0;top:176px;width:1202px;height:170px;line-height:170px;text-align:center;font-size:118px;font-weight:900;letter-spacing:2px;white-space:nowrap;opacity:0}
+#s0name{left:0;top:396px;width:1202px;text-align:center;opacity:0}
+#s0name span{display:inline-block;height:76px;line-height:72px;padding:0 54px;border-radius:14px;font-size:40px;font-weight:900;letter-spacing:6px;color:#ffe9a3;
+  background:linear-gradient(180deg,#d61f2f,#8c0d18);border:2px solid #f6c64a;box-shadow:0 10px 30px rgba(180,20,30,.5),inset 0 0 0 4px rgba(60,5,9,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* Stage 1 */
+#s1L{left:0;top:86px;width:581px;height:630px;border:2.5px solid #19c98a;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(25,201,138,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+#s1R{left:621px;top:86px;width:581px;height:630px;border:2.5px solid #f6c64a;box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(246,198,74,.22),inset 0 0 0 5px rgba(229,38,58,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.stamp{position:absolute;top:98px;height:62px;line-height:54px;padding:0 16px 0 12px;border-radius:12px;font-size:28px;font-weight:900;color:#3df0b0;white-space:nowrap;opacity:0;
+  border:3.5px solid #2fe0a0;background:rgba(25,201,138,.14);box-shadow:0 0 18px rgba(25,201,138,.35),inset 0 0 12px rgba(25,201,138,.2)}
+.stamp svg{width:30px;height:30px;vertical-align:middle;margin-right:6px;position:relative;top:-2px}
+#bars{left:88px;top:240px;width:404px;height:320px;border-bottom:3px solid rgba(255,255,255,.4)}
+.bc{position:absolute;bottom:0;width:104px;height:0}
+.bc .bf{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#5fd9b0,#167a5c);box-shadow:inset 0 2px 0 rgba(255,255,255,.4)}
+.bc .bg{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px 12px 0 0;opacity:0;background:linear-gradient(180deg,#fff3b0,#f6b93b 50%,#c9861a);box-shadow:0 0 34px rgba(255,200,70,.85),inset 0 2px 0 rgba(255,255,255,.7)}
+.bc .bv{position:absolute;left:-20px;width:144px;bottom:100%;margin-bottom:6px;text-align:center;font-size:32px;font-weight:900;white-space:nowrap;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+#crown{position:absolute;left:50%;bottom:100%;margin-bottom:58px;width:210px;margin-left:-105px;height:54px;line-height:50px;text-align:center;border-radius:27px;font-size:29px;font-weight:900;color:#3a2200;white-space:nowrap;opacity:0;
+  background:linear-gradient(180deg,#fff3b0,#f6b93b);border:2px solid #fff6c9}
+.bnames{position:absolute;left:88px;top:570px;width:404px;height:36px}
+.bnames span{position:absolute;width:104px;text-align:center;font-size:24px;font-weight:700;color:rgba(200,215,255,.75)}
+#dsvg{left:120px;top:88px;width:340px;height:340px;overflow:visible}
+#dl30{left:30px;top:440px;width:521px;text-align:center;opacity:0}
+#dl30 span{display:inline-block;height:56px;line-height:52px;padding:0 26px;border-radius:28px;font-size:32px;font-weight:900;white-space:nowrap;background:rgba(229,38,58,.18);border:2px solid #ff4b55;color:#ff8a8a}
+#dl70{left:10px;top:512px;width:561px;height:84px;line-height:84px;text-align:center;font-size:54px;font-weight:900;white-space:nowrap;opacity:0}
+
+/* Stage 2a */
+#c2L,#c2R{top:30px;width:546px;height:500px;border:2.5px solid #ff4b55;background:linear-gradient(150deg,rgba(62,12,24,.95),rgba(20,8,26,.95));box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 34px rgba(229,38,58,.25),inset 0 1px 0 rgba(255,255,255,.18)}
+#c2L{left:0}#c2R{left:656px;overflow:visible}
+#spark{left:546px;top:200px;width:110px;height:160px;overflow:visible;opacity:0}
+#cutT{left:32px;top:70px;font-size:60px;font-weight:900;letter-spacing:4px;white-space:nowrap;opacity:0}
+#cutArrow{left:34px;top:158px;width:96px;height:150px;opacity:0}
+#cutN{left:146px;top:138px;height:180px;line-height:180px;font-size:136px;font-weight:900;white-space:nowrap;transform-origin:left center;opacity:0}
+.div2{position:absolute;left:32px;top:336px;width:482px;height:2px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+#gainT{left:32px;top:356px;height:110px;line-height:110px;white-space:nowrap;transform-origin:left center;opacity:0}
+#gainT span{font-size:40px;font-weight:800;color:#dfe7ff;margin-right:16px}
+#gainN{font-size:80px;font-weight:900;display:inline-block}
+#col{left:424px;top:352px;width:84px;height:128px;border-radius:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3);overflow:hidden}
+#colfill{position:absolute;left:0;bottom:0;width:100%;height:0;background:linear-gradient(180deg,#b6ffe0,#19c98a);box-shadow:0 0 16px rgba(40,220,150,.8)}
+#col i{position:absolute;left:0;width:100%;height:1px;background:rgba(255,255,255,.22)}
+#tblH{left:26px;top:22px;height:60px;line-height:60px;font-size:40px;font-weight:900;white-space:nowrap;opacity:0}
+.row{position:absolute;left:32px;width:482px;height:70px;line-height:70px;border-radius:12px;padding:0 18px;font-size:27px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);opacity:0}
+.row .rs{position:absolute;right:18px;top:0;color:#cfd9ff;font-weight:800}
+.row .rs svg{width:30px;height:30px;vertical-align:middle;margin-left:8px;position:relative;top:-2px}
+.row .rb{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px;background:rgba(229,38,58,.28);border:1.5px solid rgba(255,75,85,.8);opacity:0}
+.row .strike{position:absolute;left:10px;top:31px;width:372px;height:7px;border-radius:4px;background:#ff3b47;box-shadow:0 0 12px rgba(255,50,60,.9);transform-origin:left center;transform:scaleX(0)}
+.row .rx{position:absolute;right:14px;top:0;font-size:38px;font-weight:900;color:#ff4b55;text-shadow:0 0 14px rgba(255,50,60,.8);opacity:0}
+.row .rn{position:relative}
+#stamp12{left:23px;top:356px;width:500px;height:116px;line-height:102px;text-align:center;border-radius:16px;font-size:70px;font-weight:900;letter-spacing:2px;color:#ff3b47;white-space:nowrap;opacity:0;
+  border:7px solid #ff3b47;background:rgba(40,4,10,.82);box-shadow:0 0 40px rgba(255,50,60,.6),inset 0 0 0 4px rgba(255,59,71,.35);text-shadow:0 0 18px rgba(255,50,60,.7)}
+#redflash{left:656px;top:30px;width:546px;height:500px;border-radius:28px;background:radial-gradient(closest-side,rgba(255,80,80,.75),rgba(255,40,50,0));opacity:0}
+#vsbar{left:171px;top:566px;width:860px;height:130px;border-radius:65px;opacity:0;text-align:center;white-space:nowrap;line-height:126px;
+  background:linear-gradient(90deg,rgba(14,110,80,.55),rgba(10,18,46,.96) 42%,rgba(10,18,46,.96) 58%,rgba(150,16,30,.6));border:2.5px solid #f6c64a;box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 30px rgba(246,198,74,.35)}
+#vsbar b{display:inline-block;font-size:84px;font-weight:900;vertical-align:middle}
+#vsm{font-size:54px !important;font-style:italic;color:#fff;margin:0 54px;text-shadow:0 0 16px rgba(255,255,255,.6)}
+
+/* Stage 2b */
+#qhalo{left:51px;top:150px;width:1100px;height:440px;opacity:0;background:radial-gradient(closest-side,rgba(255,190,70,.30),rgba(255,190,70,.08) 55%,rgba(255,190,70,0) 100%)}
+#qbr{left:0;top:0;width:1202px;height:720px;overflow:visible;opacity:0}
+#qchip{left:0;top:92px;width:1202px;text-align:center;opacity:0}
+#qchip span{display:inline-block;height:54px;line-height:50px;padding:0 34px;border-radius:27px;font-size:28px;font-weight:900;letter-spacing:8px;color:#ffe9a3;background:rgba(246,198,74,.12);border:2px solid #f6c64a;box-shadow:0 0 20px rgba(246,198,74,.3)}
+#q1{left:0;top:176px;width:1202px;height:100px;line-height:100px;text-align:center;font-size:76px;font-weight:900;letter-spacing:1px;white-space:nowrap;color:#fff6dd;text-shadow:0 4px 0 rgba(60,40,0,.8),0 0 22px rgba(255,220,150,.4)}
+#q1 span{display:inline-block;opacity:0}
+#q2{left:0;top:290px;width:1202px;height:184px;line-height:184px;text-align:center;font-size:134px;font-weight:900;letter-spacing:2px;white-space:nowrap;opacity:0}
+#qline{left:341px;top:490px;width:520px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(246,198,74,0),#ffe27a 30%,#fff8cf 50%,#ffe27a 70%,rgba(246,198,74,0));box-shadow:0 0 16px rgba(255,200,80,.8);transform:scaleX(0)}
+#qpt{left:40px;top:70px;width:1122px;height:480px}
+
+/* Stage 3 */
+#s3badge{right:0;top:6px;height:58px;line-height:54px;padding:0 26px;border-radius:29px;font-size:29px;font-weight:900;color:#3a2200;white-space:nowrap;transform-origin:right center;opacity:0;
+  background:linear-gradient(180deg,#fff3b0,#f6b93b);border:2px solid #fff6c9;box-shadow:0 0 26px rgba(255,200,70,.6)}
+#s3star{display:inline-block;margin-right:8px;color:#b3261e}
+.rule{position:absolute;left:0;width:1202px;height:190px;border-radius:26px;overflow:hidden;opacity:0;background:linear-gradient(120deg,rgba(18,36,84,.95),rgba(7,16,42,.95));border:1.5px solid rgba(255,255,255,.18);box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.rule .lit{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:26px;border:3px solid #f6c64a;opacity:0;box-shadow:inset 0 0 44px rgba(246,198,74,.25);background:linear-gradient(90deg,rgba(246,198,74,.16),rgba(246,198,74,0) 62%)}
+.rule .num{position:absolute;left:34px;top:0;height:190px;line-height:190px;font-size:92px;font-weight:900;font-style:italic;padding-right:12px}
+.rule .ico{position:absolute;left:180px;top:40px;width:110px;height:110px;overflow:visible}
+.rule .main{position:absolute;left:318px;top:0;height:190px;line-height:190px;font-size:50px;font-weight:900;white-space:nowrap;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+.rule .tag{position:absolute;right:30px;top:65px;height:60px;line-height:56px;padding:0 24px;border-radius:30px;font-size:27px;font-weight:900;white-space:nowrap;transform-origin:right center;opacity:0}
+.tag.g{color:#7dffcf;background:rgba(25,201,138,.16);border:2px solid #2fe0a0;box-shadow:0 0 18px rgba(25,201,138,.3)}
+.tag.y{color:#ffe9a3;background:rgba(246,198,74,.16);border:2px solid #f6c64a;box-shadow:0 0 18px rgba(246,198,74,.35)}
+.rule .shine{position:absolute;left:0;top:0;width:260px;height:190px;opacity:0;background:linear-gradient(105deg,rgba(255,255,255,0) 20%,rgba(255,255,255,.34) 50%,rgba(255,255,255,0) 80%)}
+
+/* Stage 4a */
+#q4{left:0;top:16px;width:1202px;height:120px;line-height:120px;text-align:center;font-size:84px;font-weight:900;letter-spacing:2px;white-space:nowrap;opacity:0;text-shadow:0 5px 0 rgba(0,0,0,.55),0 0 26px rgba(120,160,255,.35)}
+#q4 em{font-style:normal}
+.vs{position:absolute;top:170px;width:536px;height:260px;border-radius:28px;display:flex;align-items:center;justify-content:center;padding-bottom:44px;opacity:0;white-space:nowrap}
+#vsA{left:0;transform-origin:right center;background:linear-gradient(140deg,#2a6bff,#0b2a8a);border:2.5px solid #8fb6ff;box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 36px rgba(60,120,255,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+#vsB{left:666px;transform-origin:left center;background:linear-gradient(140deg,#ff4b55,#8c0d18);border:2.5px solid #ffa3a3;box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 36px rgba(255,60,70,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.vs .ltr{display:inline-block;width:104px;height:104px;line-height:100px;border-radius:50%;text-align:center;font-size:70px;font-weight:900;font-style:italic;background:rgba(255,255,255,.95);margin-right:22px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#vsA .ltr{color:#1546d8}#vsB .ltr{color:#c1121f}
+.vs .vt{font-size:64px;font-weight:900;letter-spacing:2px;text-shadow:0 4px 10px rgba(0,0,0,.4)}
+.vs em{position:absolute;left:50%;bottom:20px;width:200px;margin-left:-100px;height:40px;line-height:38px;border-radius:20px;text-align:center;font-style:normal;font-size:23px;font-weight:800;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.5);opacity:0}
+#vbolt{left:536px;top:170px;width:130px;height:260px;overflow:visible;opacity:0}
+#tug{left:0;top:462px;width:1202px;height:22px;border-radius:11px;background:linear-gradient(90deg,#ff4b55,#c1121f);overflow:visible;transform:scaleX(0);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#tugA{position:absolute;left:0;top:0;height:22px;width:50%;border-radius:11px 0 0 11px;background:linear-gradient(90deg,#0b2a8a,#2a6bff)}
+#tugK{position:absolute;top:-9px;left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#ffe27a 45%,#f6b93b 100%);box-shadow:0 0 22px rgba(255,220,120,.95)}
+#hint4{left:0;top:526px;width:1202px;text-align:center;opacity:0}
+#hint4 span{display:inline-block;height:88px;line-height:84px;padding:0 48px;border-radius:44px;font-size:48px;font-weight:900;letter-spacing:3px;color:#ffe9a3;white-space:nowrap;background:rgba(10,18,46,.92);border:2.5px solid #f6c64a;box-shadow:0 0 30px rgba(246,198,74,.4)}
+
+/* Stage 4b */
+#halo4{left:51px;top:40px;width:1100px;height:520px;opacity:0;background:radial-gradient(closest-side,rgba(255,190,70,.34),rgba(255,190,70,.09) 55%,rgba(255,190,70,0) 100%)}
+#rays4{left:101px;top:-10px;width:1000px;height:600px;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,210,110,.16) 0deg 4deg,rgba(255,200,80,0) 4deg 15deg);
+  -webkit-mask-image:radial-gradient(closest-side,#000 5%,transparent 100%);mask-image:radial-gradient(closest-side,#000 5%,transparent 100%)}
+#brand{left:0;top:190px;width:1202px;height:190px;line-height:190px;text-align:center;font-size:138px;font-weight:900;letter-spacing:4px;white-space:nowrap;opacity:0}
+#bline{left:251px;top:404px;width:700px;height:14px;transform:scaleX(0)}
+#bline i{position:absolute;top:6px;width:320px;height:2px}
+#bline i:first-child{left:0;background:linear-gradient(90deg,rgba(246,198,74,0),#ffe27a)}
+#bline i:last-child{right:0;background:linear-gradient(90deg,#ffe27a,rgba(246,198,74,0))}
+#bline b{position:absolute;left:343px;top:0;width:14px;height:14px;background:#ffe27a;transform:rotate(45deg);box-shadow:0 0 14px rgba(255,210,100,.9)}
+#bsub{left:0;top:436px;width:1202px;height:70px;line-height:70px;text-align:center;font-size:44px;font-weight:800;letter-spacing:6px;color:#fff3cf;white-space:nowrap;opacity:0;text-shadow:0 3px 10px rgba(0,0,0,.6),0 0 18px rgba(255,200,90,.35)}
+#pt4{left:40px;top:60px;width:1122px;height:500px}
+
+/* ---------- 圆环 / 钩子 / 字幕 SVG 覆盖层 ---------- */
+#ringwrap{position:absolute;left:0;top:0;width:1920px;height:1080px;display:none;pointer-events:none}
+#fx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#fx text{font-weight:900;paint-order:stroke fill;stroke-linejoin:round;stroke-linecap:round;white-space:pre}
+#subg text{fill:#fff;stroke:#000}
+#subg tspan.hl{fill:#FFE14A}
+</style>
+</head>
+<body>
+<div id="root">
+
+  <!-- 背景（t<2.30 display:none，t>=2.30 淡入 + 圆洞镂空） -->
+  <div id="bgwrap">
+    <div id="blob1" class="blob"></div>
+    <div id="blob2" class="blob"></div>
+    <div id="bggrid"></div>
+    <div id="stars"></div>
+    <div id="scan"></div>
+    <div id="bgbottom"></div>
+  </div>
+
+  <!-- 左侧业务区 -->
+  <div id="left">
+
+    <!-- Stage 0 -->
+    <div id="s0" class="stage">
+      <div id="s0rays" class="abs"></div>
+      <div id="s0cardL" class="s0card">最低价＝中标？</div>
+      <div id="s0cardR" class="s0card">最低价＝中标？</div>
+      <svg id="s0bolt" class="abs" viewBox="0 0 1202 720">
+        <defs><filter id="fglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <g id="s0boltg" filter="url(#fglow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="bp1a" d="M300 110 L520 250 L470 275 L700 345 L655 372 L900 460" stroke="#ff2d3f" stroke-width="20" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path id="bp1b" d="M300 110 L520 250 L470 275 L700 345 L655 372 L900 460" stroke="#fff1f1" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path id="bp2a" d="M900 110 L690 245 L742 268 L500 350 L548 374 L300 460" stroke="#ff2d3f" stroke-width="20" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <path id="bp2b" d="M900 110 L690 245 L742 268 L500 350 L548 374 L300 460" stroke="#fff1f1" stroke-width="6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+        </g>
+      </svg>
+      <div id="s0flash" class="abs"></div>
+      <div id="s0title" class="abs gold">你可能看错规则了！</div>
+      <div id="s0name" class="abs"><span>标二代 · 奶糖</span></div>
+    </div>
+
+    <!-- Stage 1 -->
+    <div id="s1" class="stage">
+      <div id="s1title" class="stitle">《评标办法 · <em>两大规则</em>》</div>
+      <div id="s1L" class="card">
+        <div class="chead"><i style="background:#19c98a"></i>最低评标价法</div>
+        <div id="st1" class="stamp" style="left:32px"><svg viewBox="0 0 30 30"><path d="M4 16 L12 24 L26 7" fill="none" stroke="#3df0b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>资格过关</div>
+        <div id="st2" class="stamp" style="left:262px"><svg viewBox="0 0 30 30"><path d="M4 16 L12 24 L26 7" fill="none" stroke="#3df0b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>实质条款过关</div>
+        <div id="bars" class="abs">
+          <div id="bc1" class="bc" style="left:0"><div class="bf"></div><div id="bv1" class="bv">210万</div></div>
+          <div id="bc2" class="bc" style="left:150px"><div class="bf"></div><div id="bv2" class="bv">195万</div></div>
+          <div id="bc3" class="bc" style="left:300px"><div class="bf"></div><div id="bg3" class="bg"></div><div id="bv3" class="bv">180万</div><div id="crown">👑 价低者得</div></div>
+        </div>
+        <div class="bnames"><span style="left:0">A公司</span><span style="left:150px">B公司</span><span style="left:300px">C公司</span></div>
+      </div>
+      <div id="s1R" class="card">
+        <div class="chead"><i style="background:linear-gradient(180deg,#f6c64a,#e5263a)"></i>综合评分法</div>
+        <svg id="dsvg" class="abs" viewBox="0 0 340 340">
+          <defs>
+            <linearGradient id="gbig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fe0a0"/><stop offset=".5" stop-color="#19c98a"/><stop offset="1" stop-color="#f6c64a"/></linearGradient>
+            <linearGradient id="gred" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#c1121f"/></linearGradient>
+          </defs>
+          <g id="dgrp">
+            <circle cx="170" cy="170" r="112" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="62"/>
+            <circle id="dshock" cx="170" cy="170" r="150" fill="none" stroke="#ffe27a" stroke-width="4" opacity="0"/>
+            <circle id="dred" cx="170" cy="170" r="112" fill="none" stroke="url(#gred)" stroke-width="62" stroke-dasharray="0 704" transform="rotate(-90 170 170)"/>
+            <circle id="dbig" cx="170" cy="170" r="112" fill="none" stroke="url(#gbig)" stroke-width="62" stroke-dasharray="0 704" transform="rotate(18 170 170)"/>
+            <text id="t30" x="261" y="106" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="900" fill="#fff" opacity="0">30%</text>
+            <text id="t70" x="79" y="237" text-anchor="middle" dominant-baseline="central" font-size="42" font-weight="900" fill="#06231a" opacity="0">70%</text>
+            <text x="170" y="152" text-anchor="middle" dominant-baseline="central" font-size="24" font-weight="700" fill="rgba(210,222,255,.8)">满分</text>
+            <text x="170" y="190" text-anchor="middle" dominant-baseline="central" font-size="46" font-weight="900" fill="#fff">100</text>
+          </g>
+        </svg>
+        <div id="dl30" class="abs"><span>价格分 ≈ 30%</span></div>
+        <div id="dl70" class="abs gold">技术 + 商务 ≈ 70%</div>
+      </div>
+    </div>
+
+    <!-- Stage 2a -->
+    <div id="s2a" class="stage">
+      <div id="c2L" class="card">
+        <div class="tagsm" style="background:rgba(255,75,85,.2);border:1.5px solid #ff4b55;color:#ffb3b3">价格账</div>
+        <div id="cutT" class="abs">咬牙降价</div>
+        <svg id="cutArrow" class="abs" viewBox="0 0 96 150"><defs><linearGradient id="garr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#c40f1f"/></linearGradient></defs><path d="M30 2 h36 v84 h26 L48 148 L4 86 h26 z" fill="url(#garr)" stroke="#ffd0d0" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div id="cutN" class="abs redtx">-20万</div>
+        <div class="div2"></div>
+        <div id="gainT" class="abs"><span>价格分</span><b id="gainN" class="jadetx">+3分</b></div>
+        <div id="col" class="abs"><i style="top:25%"></i><i style="top:50%"></i><i style="top:75%"></i><div id="colfill"></div></div>
+      </div>
+      <svg id="spark" class="abs" viewBox="0 0 110 160"><g filter="url(#fglow)"><polygon points="62,4 22,84 50,84 38,156 92,66 62,66 80,4" fill="#ffe27a" stroke="#fff8cf" stroke-width="3" stroke-linejoin="round"/></g></svg>
+      <div id="c2R" class="card">
+        <div id="tblH" class="abs">《技术方案评分表》</div>
+        <div id="r1" class="row" style="top:96px"><div id="rb1" class="rb"></div><span class="rn">实施方案 · 评分点响应</span><span id="rs1" class="rs">15分</span><i id="k1" class="strike"></i><b id="x1" class="rx">× -7</b></div>
+        <div id="r2" class="row" style="top:174px"><div id="rb2" class="rb"></div><span class="rn">技术参数 · 证明材料</span><span id="rs2" class="rs">10分</span><i id="k2" class="strike"></i><b id="x2" class="rx">× -5</b></div>
+        <div id="r3" class="row" style="top:252px"><span class="rn">售后服务承诺</span><span class="rs">8分<svg id="ck3" viewBox="0 0 30 30"><path d="M4 16 L12 24 L26 7" fill="none" stroke="#3df0b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div id="r4" class="row" style="top:330px"><span class="rn">类似项目业绩</span><span class="rs">7分<svg id="ck4" viewBox="0 0 30 30"><path d="M4 16 L12 24 L26 7" fill="none" stroke="#3df0b0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <div id="stamp12" class="abs">直接扣 -12分</div>
+      </div>
+      <div id="redflash" class="abs"></div>
+      <div id="vsbar" class="abs"><b id="vsa" class="jadetx">+3分</b><b id="vsm">VS</b><b id="vsb" class="redtx">-12分</b></div>
+    </div>
+
+    <!-- Stage 2b -->
+    <div id="s2b" class="stage">
+      <div id="qhalo" class="abs"></div>
+      <div id="qpt" class="abs"></div>
+      <svg id="qbr" class="abs" viewBox="0 0 1202 720" fill="none" stroke="#f6c64a" stroke-width="4" stroke-linecap="round">
+        <path d="M40 130 V70 H100"/><path d="M1162 130 V70 H1102"/><path d="M40 490 V550 H100"/><path d="M1162 490 V550 H1102"/>
+      </svg>
+      <div id="qchip" class="abs"><span>投标底层真相</span></div>
+      <div id="q1" class="abs">中标的从来不是最便宜的那家</div>
+      <div id="q2" class="abs gold">是最懂规则的那家</div>
+      <div id="qline" class="abs"></div>
+    </div>
+
+    <!-- Stage 3 -->
+    <div id="s3" class="stage">
+      <div id="s3title" class="stitle">《报价不陪跑 · <em>3条铁律</em>》</div>
+      <div id="s3badge" class="abs"><span id="s3star">★</span>建议截图收藏</div>
+
+      <div id="ru1" class="rule" style="top:92px">
+        <div id="lit1" class="lit"></div>
+        <div class="num gold">01</div>
+        <svg class="ico" viewBox="0 0 110 110">
+          <rect x="14" y="8" width="62" height="84" rx="8" fill="rgba(255,255,255,.1)" stroke="#cfd9ff" stroke-width="3.5"/>
+          <path d="M26 30 H64 M26 46 H64 M26 62 H52" stroke="#cfd9ff" stroke-width="4" stroke-linecap="round"/>
+          <g id="ic1m"><circle cx="66" cy="62" r="22" fill="rgba(246,198,74,.22)" stroke="#ffd96b" stroke-width="6"/><path d="M82 78 L100 98" stroke="#ffd96b" stroke-width="9" stroke-linecap="round"/></g>
+        </svg>
+        <div class="main">先翻「评标办法」</div>
+        <div id="tg1" class="tag g">看清是最低价还是综合评分</div>
+        <div id="sh1" class="shine"></div>
+      </div>
+
+      <div id="ru2" class="rule" style="top:302px">
+        <div id="lit2" class="lit"></div>
+        <div class="num gold">02</div>
+        <svg class="ico" viewBox="0 0 110 110">
+          <path d="M50 8 L88 22 V52 C88 76 72 93 50 101 C28 93 12 76 12 52 V22 Z" fill="rgba(25,201,138,.22)" stroke="#2fe0a0" stroke-width="5" stroke-linejoin="round"/>
+          <path id="ic2c" d="M32 52 L46 66 L70 38" fill="none" stroke="#7dffcf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          <g id="ic2t" transform="translate(66 70)"><path d="M0 0 H30 L42 13 L30 26 H0 Z" fill="#f6b93b" stroke="#fff3b0" stroke-width="2.5" stroke-linejoin="round"/><circle cx="31" cy="13" r="3.5" fill="#3a2200"/><text x="13" y="14" text-anchor="middle" dominant-baseline="central" font-size="18" font-weight="900" fill="#3a2200">¥</text></g>
+        </svg>
+        <div class="main">最低价法：先保不废标</div>
+        <div id="tg2" class="tag g">资质全过再拼价</div>
+        <div id="sh2" class="shine"></div>
+      </div>
+
+      <div id="ru3" class="rule" style="top:512px">
+        <div id="lit3" class="lit"></div>
+        <div class="num gold">03</div>
+        <svg class="ico" viewBox="0 0 110 110">
+          <defs><linearGradient id="gpf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#19c98a"/><stop offset="1" stop-color="#ffd96b"/></linearGradient></defs>
+          <text id="ic3n" x="55" y="38" text-anchor="middle" dominant-baseline="central" font-size="50" font-weight="900" fill="#ffd96b">0</text>
+          <rect x="6" y="72" width="98" height="18" rx="9" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)" stroke-width="2"/>
+          <rect id="ic3f" x="8" y="74" width="0" height="14" rx="7" fill="url(#gpf)"/>
+          <path d="M74 66 V96" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 3"/>
+        </svg>
+        <div class="main">综合评分：死磕 70 分</div>
+        <div id="tg3" class="tag y">照评分表一分一分抠</div>
+        <div id="sh3" class="shine"></div>
+      </div>
+    </div>
+
+    <!-- Stage 4a -->
+    <div id="s4a" class="stage">
+      <div id="q4" class="abs">你丢过<em class="gold">最冤</em>的那个标？</div>
+      <div id="vsA" class="vs"><span class="ltr">A</span><span class="vt">输在价格</span><em id="chipA">评论区扣 A</em></div>
+      <div id="vsB" class="vs"><span class="ltr">B</span><span class="vt">输在评分表</span><em id="chipB">评论区扣 B</em></div>
+      <svg id="vbolt" class="abs" viewBox="0 0 130 260">
+        <g fill="none" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#fglow)">
+          <polyline id="vb0" points="0,60 22,48 40,70 64,52 88,74 108,56 130,66"/>
+          <polyline id="vb1" points="0,200 24,214 44,190 66,210 90,188 110,208 130,196"/>
+          <polyline id="vb2" points="0,130 20,118 46,140 84,120 104,142 130,128"/>
+        </g>
+        <g id="vbmain" filter="url(#fglow)"><polygon points="74,14 30,134 60,134 44,246 104,108 72,108 96,14" fill="#ffe27a" stroke="#fff8cf" stroke-width="3" stroke-linejoin="round"/></g>
+      </svg>
+      <div id="tug" class="abs"><div id="tugA"></div><div id="tugK"></div></div>
+      <div id="hint4" class="abs"><span>👇 评论区站队聊聊</span></div>
+    </div>
+
+    <!-- Stage 4b -->
+    <div id="s4b" class="stage">
+      <div id="rays4" class="abs"></div>
+      <div id="halo4" class="abs"></div>
+      <div id="pt4" class="abs"></div>
+      <div id="brand" class="abs gold">写标书，找奶糖。</div>
+      <div id="bline" class="abs"><i></i><b></b><i></i></div>
+      <div id="bsub" class="abs">标二代奶糖 · 招投标实操干货</div>
+    </div>
+  </div>
+
+  <!-- 右侧圆环（t>=2.30 常驻到底） -->
+  <svg id="ringwrap" viewBox="0 0 1920 1080">
+    <defs>
+      <filter id="rblur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+      <linearGradient id="rgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8cf"/><stop offset=".5" stop-color="#f6b93b"/><stop offset="1" stop-color="#c9861a"/></linearGradient>
+    </defs>
+    <circle id="rglow" cx="1580" cy="500" r="238" fill="none" stroke="#ffffff" stroke-width="16" opacity=".5" filter="url(#rblur)"/>
+    <circle cx="1580" cy="500" r="233" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <circle cx="1580" cy="500" r="244" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="5" stroke-dasharray="2 13.33"/>
+    <g id="rg1">
+      <circle cx="1580" cy="500" r="255" fill="none" stroke="url(#rgold)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="480.66 320.44"/>
+      <circle id="rdot" cx="1835" cy="500" r="7" fill="#fff8cf"/>
+    </g>
+    <g id="rg2">
+      <circle cx="1580" cy="500" r="268" fill="none" stroke="#ffe27a" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="202.07 639.88" opacity=".9"/>
+    </g>
+  </svg>
+
+  <!-- 顶部：进度条 / 章节牌 / 水印 -->
+  <div id="pbar">
+    <div id="pfill"></div>
+    <i id="nd0" class="nd" style="left:0"></i>
+    <i id="nd1" class="nd" style="left:33.3333%"></i>
+    <i id="nd2" class="nd" style="left:57.1429%"></i>
+    <i id="nd3" class="nd" style="left:83.3333%"></i>
+    <i id="nd4" class="nd" style="left:100%"></i>
+  </div>
+  <div id="chapter"><span id="chnum">01</span><span id="chname">看清两法</span></div>
+  <div id="wm"><b>奶糖说标书</b><span>标二代·招投标实操</span></div>
+
+  <!-- 钩子 + 字幕（SVG 圆角描边文字） -->
+  <svg id="fx" viewBox="0 0 1920 1080">
+    <g id="hookg" style="display:none">
+      <rect id="hkbar" x="-380" y="50" width="760" height="20" rx="6" fill="#e5263a" stroke="#000" stroke-width="5" transform="skewX(-14)"/>
+      <g id="hk1"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="104" fill="#ffffff" stroke="#000" stroke-width="18">最低价</text></g>
+      <g id="hk2"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="104" fill="#FFE14A" stroke="#000" stroke-width="18">＝中标</text></g>
+      <g id="hk3"><text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="116" fill="#ff4b55" stroke="#000" stroke-width="18">？</text></g>
+    </g>
+    <g id="subg" style="display:none"></g>
+  </svg>
+</div>
+
+<script>
+var DURATION = 42, FPS = 30;
+(function(){
+'use strict';
+window.DURATION = DURATION; window.FPS = FPS;
+
+/* ---------- 工具函数 ---------- */
+var E = {};
+Array.prototype.forEach.call(document.querySelectorAll('[id]'), function(n){ E[n.id] = n; });
+var seed = 20240607;
+function rnd(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+function cl(x,a,b){ return x<a?a:(x>b?b:x); }
+function p(t,a,b){ return cl((t-a)/(b-a),0,1); }
+function lerp(a,b,k){ return a+(b-a)*k; }
+function eo(x){ return 1-Math.pow(1-x,3); }
+function ei(x){ return x*x*x; }
+function eio(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+function ob(x){ var c1=1.70158,c3=c1+1; return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2); }
+function bounce(x){ var n=7.5625,d=2.75; if(x<1/d) return n*x*x; if(x<2/d){x-=1.5/d;return n*x*x+.75;} if(x<2.5/d){x-=2.25/d;return n*x*x+.9375;} x-=2.625/d; return n*x*x+.984375; }
+function f(n){ return Math.round(n*1000)/1000; }
+function vis(el,on){ var v = on ? 'block' : 'none'; if(el.style.display !== v) el.style.display = v; }
+function op(el,o){ el.style.opacity = f(o); }
+function tr(el,s){ el.style.transform = s; }
+function popIn(el,t,t0,d,from,pre){ var a=p(t,t0,t0+d); op(el,p(t,t0,t0+.12)); tr(el,(pre||'')+'scale('+f(lerp(from,1,ob(a)))+')'); }
+function riseIn(el,t,t0,d,dy){ var a=eo(p(t,t0,t0+d)); op(el,a); tr(el,'translateY('+f((1-a)*dy)+'px)'); }
+function slam(t,t0,from){ var a=p(t,t0,t0+.2), s=lerp(from,1,ei(a)), dt=t-t0-.2; if(dt>0) s=1+.07*Math.sin(dt*38)*Math.exp(-dt*11); return s; }
+function sweep(el,a){ el.style.backgroundPosition = f(100-100*a)+'% 0, 0 0'; }
+function shakeAmt(t,t0,d,amp){ if(t<t0||t>t0+d) return [0,0]; var k=1-(t-t0)/d; return [Math.sin((t-t0)*95)*amp*k, Math.cos((t-t0)*71)*amp*k*.8]; }
+
+/* ---------- 初始化：星空 / 粒子 / 逐字 ---------- */
+var STARS = [];
+(function(){
+  for(var i=0;i<64;i++){
+    var d=document.createElement('i'), s=1.5+rnd()*2.8;
+    d.style.left=f(rnd()*1920)+'px'; d.style.top=f(rnd()*900)+'px'; d.style.width=d.style.height=f(s)+'px';
+    E.stars.appendChild(d); STARS.push({el:d,ph:rnd()*6.283,sp:.8+rnd()*2.2,b:.25+rnd()*.5});
+  }
+})();
+function mkPts(box,n,w,h){
+  var a=[]; for(var i=0;i<n;i++){ var d=document.createElement('i'); d.className='pt';
+    var o={el:d,x:rnd()*w,y:rnd()*h,s:5+rnd()*9,v:16+rnd()*42,ph:rnd()*6.283,fq:1.5+rnd()*3};
+    d.style.width=d.style.height=f(o.s)+'px'; box.appendChild(d); a.push(o); }
+  return a;
+}
+function updPts(a,t,t0,h,env){
+  for(var i=0;i<a.length;i++){ var o=a[i];
+    var y=(((o.y-(t-t0)*o.v)%h)+h)%h, tw=.5+.5*Math.sin(t*o.fq+o.ph), edge=Math.sin(Math.PI*y/h);
+    o.el.style.transform='translate('+f(o.x+8*Math.sin(t*.8+o.ph))+'px,'+f(y)+'px)';
+    o.el.style.opacity=f(env*tw*tw*edge);
+  }
+}
+var PT_Q = mkPts(E.qpt,34,1110,480), PT_B = mkPts(E.pt4,30,1110,500);
+var Q1 = [];
+(function(){
+  var txt=E.q1.textContent; E.q1.textContent='';
+  for(var i=0;i<txt.length;i++){ var s=document.createElement('span'); s.textContent=txt.charAt(i); E.q1.appendChild(s); Q1.push(s); }
+})();
+
+/* ---------- 字幕 ---------- */
+var SUBS = [], subKey = null, SVGNS = 'http://www.w3.org/2000/svg';
+function normSub(s){
+  if(!s || typeof s !== 'object') return null;
+  var st = +(s.start != null ? s.start : s.s), en = +(s.end != null ? s.end : s.e);
+  if(!isFinite(st) || !isFinite(en)) return null;
+  var hl = s.highlight == null ? [] : (Array.isArray(s.highlight) ? s.highlight : [s.highlight]);
+  return { start: st, end: en, text: String(s.text == null ? '' : s.text), highlight: hl.map(String).filter(function(x){ return x.length > 0; }) };
+}
+function units(str){ var u=0; for(var i=0;i<str.length;i++){ u += str.charCodeAt(i) > 0x2e7f ? 1 : .58; } return u; }
+function buildSub(s){
+  var g = E.subg; while(g.firstChild) g.removeChild(g.firstChild);
+  var lines = s.text.split('\n'), mx = 1, i, j;
+  for(i=0;i<lines.length;i++) mx = Math.max(mx, units(lines[i]));
+  var fs = Math.min(64, 1720/mx);
+  for(i=0;i<lines.length;i++){
+    var line = lines[i], mark = [], k;
+    for(j=0;j<line.length;j++) mark.push(false);
+    for(k=0;k<s.highlight.length;k++){ var h = s.highlight[k], at = line.indexOf(h);
+      while(at !== -1){ for(j=at;j<at+h.length;j++) mark[j]=true; at = line.indexOf(h, at+h.length); } }
+    var tx = document.createElementNS(SVGNS,'text');
+    tx.setAttribute('x','0'); tx.setAttribute('y', f((i-(lines.length-1)/2)*fs*1.22));
+    tx.setAttribute('text-anchor','middle'); tx.setAttribute('dominant-baseline','central');
+    tx.setAttribute('font-size', f(fs)); tx.setAttribute('stroke-width', f(fs*.2));
+    var run = '', cur = null;
+    var flush = function(){ if(!run) return; var ts = document.createElementNS(SVGNS,'tspan'); if(cur) ts.setAttribute('class','hl'); ts.textContent = run; tx.appendChild(ts); run=''; };
+    for(j=0;j<line.length;j++){ if(cur !== null && mark[j] !== cur) flush(); cur = mark[j]; run += line.charAt(j); }
+    flush(); g.appendChild(tx);
+  }
+}
+function renderSubs(t){
+  var idx = -1, i;
+  for(i=0;i<SUBS.length;i++){ if(t >= SUBS[i].start && t < SUBS[i].end) idx = i; }
+  if(idx < 0 || !SUBS[idx].text){ vis(E.subg,false); subKey = null; return; }
+  if(subKey !== idx){ buildSub(SUBS[idx]); subKey = idx; }
+  vis(E.subg,true);
+  var a = p(t, SUBS[idx].start, SUBS[idx].start+.12);
+  E.subg.setAttribute('transform','translate(960 950) scale('+f(lerp(.9,1,eo(a)))+')');
+  E.subg.setAttribute('opacity', f(lerp(.6,1,a)));
+}
+
+/* ---------- 顶部 / 背景 / 圆环 / 钩子 ---------- */
+var NODES = [0,14,24,35,42];
+var CH = [[2.5,14,'01','看清两法'],[14,24,'02','算清得分账'],[24,35,'03','照表拿分'],[35,42.01,'04','评论站队']];
+var chKey = -1;
+function renderTop(t){
+  E.pfill.style.width = f(t/DURATION*100)+'%';
+  for(var i=0;i<5;i++){ var on = t >= NODES[i]-1e-6, n = E['nd'+i];
+    n.style.background = on ? '#ffd96b' : '#5b6788';
+    n.style.boxShadow = on ? '0 0 10px rgba(255,200,70,.9)' : '0 1px 3px rgba(0,0,0,.6)'; }
+  var k=-1; for(i=0;i<CH.length;i++){ if(t>=CH[i][0] && t<CH[i][1]) k=i; }
+  if(k<0){ vis(E.chapter,false); chKey=-1; return; }
+  vis(E.chapter,true);
+  if(chKey!==k){ E.chnum.textContent=CH[k][2]; E.chname.textContent=CH[k][3]; chKey=k; }
+  popIn(E.chapter,t,CH[k][0],.42,.5);
+}
+function renderBg(t){
+  var on = t >= 2.30;
+  vis(E.bgwrap,on); vis(E.ringwrap,on); vis(E.left,on);
+  if(!on) return;
+  var a = p(t,2.30,2.60);
+  op(E.bgwrap,a); E.ringwrap.style.opacity = f(a);
+  tr(E.blob1,'translate('+f(60*Math.sin(t*.21))+'px,'+f(40*Math.cos(t*.17))+'px)');
+  tr(E.blob2,'translate('+f(80*Math.cos(t*.19))+'px,'+f(50*Math.sin(t*.23))+'px)');
+  tr(E.scan,'translateX('+f(((t*170)%2700)-400)+'px) rotate(18deg)');
+  for(var i=0;i<STARS.length;i++){ var s=STARS[i]; s.el.style.opacity=f(s.b*(.55+.45*Math.sin(t*s.sp+s.ph))); }
+  E.rg1.setAttribute('transform','rotate('+f((t*42)%360)+' 1580 500)');
+  E.rg2.setAttribute('transform','rotate('+f(360-((t*27)%360))+' 1580 500)');
+  E.rglow.setAttribute('opacity', f(.42+.2*Math.sin(t*2.4)));
+  E.rdot.setAttribute('r', f(6.5+1.5*Math.sin(t*5)));
+}
+function renderHook(t){
+  var on = t >= 0.6 && t < 2.30;
+  vis(E.hookg,on); if(!on) return;
+  var out = p(t,2.08,2.30);
+  E.hookg.setAttribute('transform','translate(960 770) scale('+f(1+.22*ei(out))+')');
+  E.hookg.setAttribute('opacity', f(1-out));
+  var ts=[0.6,0.76,0.92], xs=[-208,104,318], ids=['hk1','hk2','hk3'];
+  for(var i=0;i<3;i++){
+    var a=p(t,ts[i],ts[i]+.3), s=lerp(.2,1,ob(a)), rot = i===2 ? 10*Math.sin((t-.92)*9)*(t>1.2?1:p(t,.92,1.2)) : 0;
+    var y = i===2 ? -6 : 0;
+    E[ids[i]].setAttribute('transform','translate('+xs[i]+' '+f(y-4*Math.sin((t-ts[i])*5)*a)+') rotate('+f(rot)+') scale('+f(s)+')');
+    E[ids[i]].setAttribute('opacity', f(p(t,ts[i],ts[i]+.08)));
+  }
+  var b=eo(p(t,.7,1.1));
+  E.hkbar.setAttribute('width', f(760*b)); E.hkbar.setAttribute('opacity', f(b));
+}
+
+/* ---------- Stage 0：2.3 ~ 5.5 ---------- */
+function renderS0(t){
+  var on = t >= 2.30 && t < 5.5; vis(E.s0,on); if(!on) return;
+  var out = 1-p(t,5.2,5.5);
+  op(E.s0,out); tr(E.s0,'translateY('+f(-30*ei(1-out))+'px)');
+  var cin = p(t,2.36,2.74), sp = p(t,3.12,3.62), cs = lerp(.78,1,ob(cin)), se = eo(sp);
+  var co = p(t,2.36,2.5)*(1-sp);
+  op(E.s0cardL,co); op(E.s0cardR,co);
+  tr(E.s0cardL,'translate('+f(-95*se)+'px,'+f(46*sp*sp)+'px) rotate('+f(-9*se)+'deg) scale('+f(cs)+')');
+  tr(E.s0cardR,'translate('+f(95*se)+'px,'+f(60*sp*sp)+'px) rotate('+f(8*se)+'deg) scale('+f(cs)+')');
+  var b1 = eo(p(t,2.98,3.1)), b2 = eo(p(t,3.04,3.16));
+  E.bp1a.setAttribute('stroke-dashoffset',f(1-b1)); E.bp1b.setAttribute('stroke-dashoffset',f(1-b1));
+  E.bp2a.setAttribute('stroke-dashoffset',f(1-b2)); E.bp2b.setAttribute('stroke-dashoffset',f(1-b2));
+  E.s0boltg.setAttribute('opacity', f((t<2.98?0:1)*(1-p(t,3.3,3.72))));
+  op(E.s0flash, p(t,3.06,3.14)*(1-p(t,3.14,3.5)));
+  var ti = p(t,3.42,3.56);
+  op(E.s0title,ti); tr(E.s0title,'scale('+f(slam(t,3.42,2.5))+')');
+  sweep(E.s0title, p(t,3.85,4.85));
+  op(E.s0rays, p(t,3.5,3.9)*.9); tr(E.s0rays,'rotate('+f((t-3.4)*14)+'deg) scale('+f(lerp(.6,1,eo(p(t,3.5,4.1))))+')');
+  var na = p(t,4.15,4.6); op(E.s0name,p(t,4.15,4.35)); tr(E.s0name,'translateY('+f((1-ob(na))*40)+'px)');
+}
+
+/* ---------- Stage 1：5.5 ~ 16.0 ---------- */
+var BH=[300,250,200], BV=[210,195,180], BT=[8.7,9.1,9.5];
+function stampAt(el,t,t0,rot){
+  var a=p(t,t0,t0+.2), s=lerp(2.6,1,ei(a)), dt=t-t0-.2; if(dt>0) s=1+.08*Math.sin(dt*40)*Math.exp(-dt*12);
+  op(el,p(t,t0,t0+.06)); tr(el,'rotate('+rot+'deg) scale('+f(s)+')');
+}
+function renderS1(t){
+  var on = t >= 5.5 && t < 16.0; vis(E.s1,on); if(!on) return;
+  var out = 1-p(t,15.65,16.0); op(E.s1,out); tr(E.s1,'scale('+f(lerp(.94,1,out))+')');
+  riseIn(E.s1title,t,5.55,.45,30);
+  popIn(E.s1L,t,6.0,.5,.82); popIn(E.s1R,t,6.45,.5,.82);
+  stampAt(E.st1,t,7.0,-5); stampAt(E.st2,t,7.8,4);
+  var win = p(t,10.4,10.75);
+  for(var i=0;i<3;i++){
+    var a = eo(p(t,BT[i],BT[i]+.75)), c=E['bc'+(i+1)];
+    c.style.height = f(BH[i]*a)+'px';
+    E['bv'+(i+1)].textContent = Math.round(BV[i]*a)+'万';
+    op(E['bv'+(i+1)], p(t,BT[i],BT[i]+.15));
+    if(i<2) op(c, 1-.5*win);
+  }
+  op(E.bg3, win*(.85+.15*Math.sin(t*6)));
+  E.bv3.style.color = win>.5 ? '#ffe27a' : '#fff';
+  var ca = p(t,10.6,11.1);
+  op(E.crown,p(t,10.6,10.72));
+  tr(E.crown,'translateY('+f(-70*(1-bounce(ca)))+'px) rotate('+f(3*Math.sin(t*3)*ca)+'deg) scale('+f(1+.04*Math.sin(t*6)*ca)+')');
+  E.crown.style.boxShadow = '0 0 '+f(22+12*Math.sin(t*6))+'px rgba(255,200,70,.85)';
+  // 环形饼图
+  var C = 2*Math.PI*112, pr = eio(p(t,11.2,11.9)), pb = eio(p(t,11.9,13.0));
+  var pe = p(t,13.1,13.5), pul = pe*(.5+.5*Math.sin((t-13.1)*5.2-Math.PI/2));
+  E.dred.setAttribute('stroke-dasharray', f(C*.3*pr)+' '+f(C));
+  E.dred.setAttribute('stroke-width', f(62-14*pe));
+  E.dbig.setAttribute('stroke-dasharray', f(C*.7*pb)+' '+f(C));
+  E.dbig.setAttribute('stroke-width', f(62+18*pul));
+  E.dgrp.setAttribute('transform','rotate('+f(-40*(1-eo(p(t,11.2,13.0))))+' 170 170)');
+  E.t30.setAttribute('opacity', f(p(t,11.8,12.0)));
+  E.t70.setAttribute('opacity', f(p(t,12.9,13.1)));
+  E.t70.setAttribute('font-size', f(42+8*pul));
+  var sh = p(t,14.0,14.7);
+  E.dshock.setAttribute('r', f(150+34*eo(sh))); E.dshock.setAttribute('opacity', f(sh>0&&sh<1 ? (1-sh)*.9 : 0));
+  popIn(E.dl30,t,12.0,.4,.5);
+  var la = p(t,13.1,13.55), boost = p(t,14.0,14.2)*(1-p(t,14.2,14.7));
+  op(E.dl70,p(t,13.1,13.22)); tr(E.dl70,'scale('+f(lerp(.4,1,ob(la))*(1+.03*Math.sin(t*5.2)*la)+.1*boost)+')');
+  sweep(E.dl70, t<14.6 ? p(t,13.5,14.4) : p(t,14.6,15.5));
+  E.s1R.style.borderColor = pe>0 ? '#ffe27a' : '#f6c64a';
+}
+
+/* ---------- Stage 2a：16.0 ~ 21.5 ---------- */
+function renderS2a(t){
+  var on = t >= 16.0 && t < 21.5; vis(E.s2a,on); if(!on) return;
+  var out = 1-p(t,21.2,21.5); op(E.s2a,out); tr(E.s2a,'scale('+f(lerp(.88,1,eo(out)))+')');
+  var cin = ob(p(t,16.0,16.5));
+  op(E.c2L,p(t,16.0,16.15)); op(E.c2R,p(t,16.0,16.15));
+  tr(E.c2L,'translateX('+f(-240*(1-cin))+'px)'); tr(E.c2R,'translateX('+f(240*(1-cin))+'px)');
+  var spk = p(t,16.36,16.5);
+  op(E.spark, spk*(.7+.3*Math.sin(t*21))); tr(E.spark,'scale('+f(lerp(.2,1,ob(p(t,16.36,16.7)))*(1+.08*Math.sin(t*9)))+')');
+  riseIn(E.cutT,t,16.5,.35,24);
+  var fa = p(t,16.75,17.35);
+  op(E.cutArrow,p(t,16.75,16.87)); tr(E.cutArrow,'translateY('+f(-150*(1-bounce(fa))+(fa>=1?6*Math.sin((t-17.35)*4):0))+'px)');
+  popIn(E.cutN,t,16.85,.45,.4);
+  E.cutN.textContent = '-'+Math.round(20*eo(p(t,16.85,17.5)))+'万';
+  popIn(E.gainT,t,17.6,.4,.5);
+  var ga = eo(p(t,17.7,18.4));
+  E.gainN.textContent = '+'+Math.round(3*ga)+'分';
+  E.colfill.style.height = f(17*ga)+'%';
+  riseIn(E.tblH,t,16.55,.35,20);
+  for(var i=1;i<=4;i++){ var r=E['r'+i], a=eo(p(t,16.75+i*.12,17.1+i*.12)); op(r,a); tr(r,'translateX('+f(40*(1-a))+'px)'); }
+  tr(E.ck3,'scale('+f(ob(p(t,17.7,18.0)))+')'); tr(E.ck4,'scale('+f(ob(p(t,17.9,18.2)))+')');
+  var K=[18.6,19.1];
+  for(i=0;i<2;i++){ var k=eo(p(t,K[i],K[i]+.22)), n=i+1;
+    tr(E['k'+n],'rotate(-1.6deg) scaleX('+f(k)+')');
+    op(E['rb'+n],p(t,K[i]+.1,K[i]+.3));
+    op(E['rs'+n],1-p(t,K[i]+.15,K[i]+.28));
+    op(E['x'+n],p(t,K[i]+.2,K[i]+.3)); tr(E['x'+n],'scale('+f(lerp(2.2,1,eo(p(t,K[i]+.2,K[i]+.42))))+')');
+  }
+  op(E.stamp12,p(t,19.7,19.77)); tr(E.stamp12,'rotate(-8deg) scale('+f(slam(t,19.7,3.2))+')');
+  op(E.redflash, p(t,19.86,19.92)*(1-p(t,19.92,20.35))*.8);
+  var va = p(t,20.4,20.85);
+  op(E.vsbar,p(t,20.4,20.52)); tr(E.vsbar,'scale('+f(lerp(.5,1,ob(va)))+')');
+  tr(E.vsa,'scale('+f(lerp(0,1,ob(p(t,20.5,20.85)))*(1+.03*Math.sin(t*6)))+')');
+  tr(E.vsm,'scale('+f(lerp(0,1,ob(p(t,20.65,20.95))))+') rotate('+f(-6+3*Math.sin(t*7))+'deg)');
+  tr(E.vsb,'scale('+f(lerp(0,1,ob(p(t,20.8,21.1)))*(1+.05*Math.sin(t*6+1.5)))+')');
+  E.vsbar.style.boxShadow = '0 14px 40px rgba(0,0,0,.5),0 0 '+f(30+16*Math.sin(t*6))+'px rgba(246,198,74,.45)';
+}
+
+/* ---------- Stage 2b：21.5 ~ 25.5 ---------- */
+function renderS2b(t){
+  var on = t >= 21.5 && t < 25.5; vis(E.s2b,on); if(!on) return;
+  var out = 1-p(t,25.2,25.5); op(E.s2b,out);
+  tr(E.s2b,'scale('+f(lerp(1,1.03,p(t,21.5,25.5))+.05*ei(1-out))+')');
+  var ba = eo(p(t,21.55,22.0)); op(E.qbr,ba); tr(E.qbr,'scale('+f(lerp(1.08,1,ba))+')');
+  popIn(E.qchip,t,21.6,.4,.5);
+  for(var i=0;i<Q1.length;i++){ var a=eo(p(t,21.8+i*.035,22.08+i*.035)); Q1[i].style.opacity=f(a); Q1[i].style.transform='translateY('+f(34*(1-a))+'px)'; }
+  op(E.q2,p(t,22.4,22.47)); tr(E.q2,'scale('+f(slam(t,22.4,2.4))+')');
+  sweep(E.q2, t<24.0 ? p(t,22.75,23.75) : p(t,24.1,25.1));
+  op(E.qhalo, p(t,22.4,22.8)*(.75+.25*Math.sin(t*3)));
+  tr(E.qline,'scaleX('+f(eo(p(t,22.9,23.4)))+')');
+  updPts(PT_Q,t,21.5,480,p(t,22.2,22.8));
+}
+
+/* ---------- Stage 3：25.5 ~ 35.0 ---------- */
+var RT=[26.2,28.8,31.4];
+function renderS3(t){
+  var on = t >= 25.5 && t < 35.0; vis(E.s3,on); if(!on) return;
+  var out = 1-p(t,34.7,35.0); op(E.s3,out); tr(E.s3,'translateY('+f(-24*ei(1-out))+'px)');
+  riseIn(E.s3title,t,25.55,.45,30);
+  var bi = p(t,25.9,26.3);
+  op(E.s3badge,p(t,25.9,26.02));
+  tr(E.s3badge,'translateY('+f(-5*Math.abs(Math.sin(t*5.5))*bi)+'px) scale('+f(lerp(.4,1,ob(bi))*(1+.045*Math.sin(t*5.5)*bi))+')');
+  tr(E.s3star,'rotate('+f((t*90)%360)+'deg) scale('+f(1+.2*Math.abs(Math.sin(t*5.5)))+')');
+  E.s3badge.style.boxShadow='0 0 '+f(22+14*Math.abs(Math.sin(t*5.5)))+'px rgba(255,200,70,.7)';
+  var fin = p(t,33.5,33.9);
+  for(var i=0;i<3;i++){
+    var T=RT[i], n=i+1, a=p(t,T,T+.5), h=p(t,T+.1,T+.45);
+    if(i<2) h *= 1-.65*p(t,RT[i+1]-.1,RT[i+1]+.3);
+    h = Math.max(h,fin);
+    var c=E['ru'+n];
+    op(c, p(t,T,T+.2)*(.62+.38*h));
+    tr(c,'translateX('+f(-110*(1-ob(a)))+'px) scale('+f(1+.012*h*Math.max(0,Math.sin((t-T)*3)))+')');
+    op(E['lit'+n],h);
+    popIn(E['tg'+n],t,T+.75,.4,.4);
+    var s=p(t,33.6+i*.12,34.35+i*.12);
+    op(E['sh'+n], s>0&&s<1 ? 1 : 0); tr(E['sh'+n],'translateX('+f(lerp(-300,1260,s))+'px)');
+  }
+  E.ic1m.setAttribute('transform','translate('+f(-12+9*Math.cos(t*2.6))+' '+f(-10+7*Math.sin(t*2.6))+')');
+  E.ic2c.setAttribute('stroke-dashoffset', f(1-eo(p(t,RT[1]+.5,RT[1]+.95))));
+  E.ic2t.setAttribute('transform','translate(66 70) rotate('+f(9*Math.sin(t*3))+')');
+  var g=eo(p(t,RT[2]+.5,RT[2]+1.6));
+  E.ic3f.setAttribute('width', f(94*.7*g)); E.ic3n.textContent = String(Math.round(70*g));
+}
+
+/* ---------- Stage 4a：35.0 ~ 39.2 ---------- */
+function renderS4a(t){
+  var on = t >= 35.0 && t < 39.2; vis(E.s4a,on); if(!on) return;
+  var ex = p(t,38.85,39.2); op(E.s4a,1-eio(ex)); tr(E.s4a,'translateY('+f(-46*eio(ex))+'px)');
+  popIn(E.q4,t,35.1,.5,.6);
+  var a = ob(p(t,35.45,36.0)), ao = p(t,35.45,35.6), wA = Math.max(0,Math.sin(t*3.2)), wB = Math.max(0,-Math.sin(t*3.2)), live = p(t,36.2,36.6);
+  op(E.vsA,ao); op(E.vsB,ao);
+  tr(E.vsA,'translateX('+f(200*(1-a))+'px) scale('+f(lerp(.35,1,a)*(1+.03*wA*live))+')');
+  tr(E.vsB,'translateX('+f(-200*(1-a))+'px) scale('+f(lerp(.35,1,a)*(1+.03*wB*live))+')');
+  var bo = p(t,35.8,35.95);
+  op(E.vbolt,bo*(.78+.22*Math.sin(t*23)));
+  E.vbmain.setAttribute('transform','translate(65 130) scale('+f(lerp(.2,1,ob(p(t,35.8,36.2)))*(1+.12*Math.abs(Math.sin(t*7))))+') translate(-65 -130)');
+  var fr = Math.floor(t*12)%3;
+  E.vb0.setAttribute('opacity', fr===0?1:0); E.vb1.setAttribute('opacity', fr===1?1:0); E.vb2.setAttribute('opacity', fr===2?.9:0);
+  popIn(E.chipA,t,36.3,.35,.4); popIn(E.chipB,t,36.5,.35,.4);
+  tr(E.tug,'scaleX('+f(eo(p(t,36.2,36.7)))+')');
+  var sp = 50+9*Math.sin(t*2.3)+4*Math.sin(t*5.1);
+  E.tugA.style.width=f(sp)+'%'; E.tugK.style.left=f(sp)+'%';
+  var ha = p(t,36.9,37.3);
+  op(E.hint4,p(t,36.9,37.02)); tr(E.hint4,'translateY('+f(9*Math.abs(Math.sin(t*5))*ha)+'px) scale('+f(lerp(.5,1,ob(ha)))+')');
+}
+
+/* ---------- Stage 4b：39.2 ~ 42.0（常驻到最后一帧） ---------- */
+function renderS4b(t){
+  var on = t >= 39.2; vis(E.s4b,on); if(!on) return;
+  op(E.halo4, p(t,39.25,39.8)*(.78+.22*Math.sin(t*2.6)));
+  op(E.rays4, p(t,39.5,40.0)*.9); tr(E.rays4,'rotate('+f((t-39.2)*10)+'deg)');
+  op(E.brand,p(t,39.35,39.42)); tr(E.brand,'scale('+f(slam(t,39.35,2.6))+')');
+  sweep(E.brand, t<40.95 ? p(t,39.8,40.85) : p(t,41.0,41.95));
+  tr(E.bline,'scaleX('+f(eo(p(t,39.9,40.4)))+')');
+  riseIn(E.bsub,t,40.1,.45,26);
+  updPts(PT_B,t,39.2,500,p(t,39.5,40.1));
+}
+
+/* ---------- 主渲染（纯函数，任意 t 确定性） ---------- */
+var curT = 0;
+function render(t){
+  t = cl(+t || 0, 0, DURATION); curT = t;
+  renderBg(t); renderTop(t); renderHook(t);
+  if(t >= 2.30){
+    var s1=shakeAmt(t,3.1,.36,10), s2=shakeAmt(t,19.9,.45,10), s3=shakeAmt(t,22.6,.3,5), s4=shakeAmt(t,39.55,.3,5);
+    tr(E.left,'translate('+f(s1[0]+s2[0]+s3[0]+s4[0])+'px,'+f(s1[1]+s2[1]+s3[1]+s4[1])+'px)');
+    renderS0(t); renderS1(t); renderS2a(t); renderS2b(t); renderS3(t); renderS4a(t); renderS4b(t);
+  }
+  renderSubs(t);
+}
+window.setTime = function(t){ render(t); return true; };
+window.setSubtitles = function(arr){
+  SUBS = Array.isArray(arr) ? arr.map(normSub).filter(Boolean) : [];
+  subKey = null; render(curT); return SUBS.length;
+};
+render(0);
+window.__ready = true;
+
+/* 仅在 URL 带 play 时本地预览播放；合成器默认不触发 */
+if(/[?#&]play\b/.test(String(location.href))){
+  var t0 = null;
+  var loop = function(ts){ if(t0===null) t0=ts; render(((ts-t0)/1000)%DURATION); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+})();
+</script>
+</body>
+</html>
