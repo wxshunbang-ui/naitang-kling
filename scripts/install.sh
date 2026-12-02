@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer for 「奶糖可灵商业版 4.2」(naitang-kling v4.2.0) across:
+# One-click installer for 「奶糖可灵商业版 4.3」(naitang-kling v4.3.0) across:
 # 1. Antigravity Desktop & Antigravity CLI (~/.gemini/config/skills/naitang-kling)
-# 2. Claude Code CLI & Claude Desktop local skills (~/.claude/skills/naitang-kling)
-# 3. OpenAI GPT Codex CLI (~/.codex/skills/naitang-kling)
-# 4. Standard Agent Skills root (~/.agents/skills/naitang-kling)
+# 2. Gemini CLI (~/.gemini/skills/naitang-kling)
+# 3. Claude Code CLI & Claude Desktop Cowork (~/.claude/skills/naitang-kling)
+# 4. OpenAI GPT Codex CLI (~/.codex/skills/naitang-kling)
+# 5. Standard Agent Skills & Cursor (~/.agents/skills/naitang-kling, ~/.cursor/skills/naitang-kling)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_SRC="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -35,8 +36,9 @@ link_target() {
   echo "  [OK] $label -> $dest"
 }
 
-echo "Installing 「奶糖可灵商业版 4.2」 ($SKILL_NAME v4.2.0)..."
+echo "Installing 「奶糖可灵商业版 4.3」 ($SKILL_NAME v4.3.0)..."
 echo "  [OK] Antigravity Desktop & CLI -> $CANONICAL_DIR"
+link_target "$HOME/.gemini/skills" "Gemini CLI (~/.gemini/skills)"
 link_target "$HOME/.claude/skills" "Claude Code CLI & Claude Desktop (local)"
 link_target "$HOME/.codex/skills" "OpenAI GPT Codex CLI"
 link_target "$HOME/.agents/skills" "Standard Agent Skills (~/.agents/skills)"
