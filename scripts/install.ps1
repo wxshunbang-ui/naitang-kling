@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
 
-# Windows PowerShell 1-click installer for 「奶糖可灵商业版 4.3」(naitang-kling v4.3.0)
+# Windows PowerShell 1-click installer for 「奶糖可灵商业版 4.4」(naitang-kling v4.4.0)
 # Installs into Antigravity, Claude Code CLI / Claude Desktop, GPT Codex CLI, and ~/.agents/skills
 
 $SkillSrc = Split-Path -Parent $PSScriptRoot
@@ -18,7 +18,7 @@ $Targets = @(
     @{ Label = "Standard Agent Skills"; Dir = Join-Path $HOME ".agents\skills\$SkillName" }
 )
 
-Write-Host "Installing 「奶糖可灵商业版 4.3」 ($SkillName v4.3.0)..." -ForegroundColor Cyan
+Write-Host "Installing 「奶糖可灵商业版 4.4」 ($SkillName v4.4.0)..." -ForegroundColor Cyan
 foreach ($t in $Targets) {
     $parent = Split-Path -Parent $t.Dir
     New-Item -ItemType Directory -Force -Path $parent | Out-Null

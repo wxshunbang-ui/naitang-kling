@@ -1,12 +1,24 @@
-# naitang-kling（奶糖可灵商业版 v4.3.0）
+# naitang-kling（奶糖可灵商业版 v4.4.0）
 
-面向 **Google Antigravity (`agy`) / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`)** 的多脑协同商业、时尚消费与前沿电车科技短视频全链路工业母机技能包。
+面向 **Google Antigravity (`agy`) / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`)** 的多脑协同商业、人物传记、时尚消费与前沿电车科技短视频全链路工业母机技能包。
 
-覆盖：**权威真账核查与物理算术拆解 → 固定双母版首帧（波浪版 / 丸子头版）→ Google Flow `Veo 3.1 - Quality` 1080p 默片喜剧 & 老钱街拍纯享小电影 + 真实排队实拍 + HTML5 矢量动效混合引擎 → Gemini `Leda` 微台湾腔配音（支持 `1.085x` 轻快提速）→ `faster-whisper` 词级 ASR 毫秒对轴与合成前字幕硬拦截门禁 → 可灵 VIP 1080p 双重防大嘴数字人 → `chrome_devtools` MCP / `peekaboo` v4 / `jeniuscodexcomputeruse` 三级桌面与网页操控 → 4 核并行去 AI 味母带合成与防吞音终检 → 双母版 100% 奶糖真脸睁眼锁脸 + 四端全槽位爆款封面与《广告法》零极限词门禁 → 抖音（默认同步今日头条+红果视频）/ 小红书 / 微信视频号 / 哔哩哔哩（B 站）四端极速合规防搬运发布**。
+覆盖：**权威真账核查与物理算术拆解 → 固定双母版首帧（波浪版 / 丸子头版及防削顶圆洞裁切）→ Google Flow `Veo 3.1 - Quality` 1080p 35mm 传记纯享（含英文老者独白+上英下大中双语字幕）& 默片喜剧 + HTML5 矢量动效混合引擎 → Gemini `Leda` 微台湾腔配音（含句末防吞字红线与 `1.085x` 轻快提速）→ `faster-whisper` 词级 ASR 毫秒对轴与合成前字幕硬拦截门禁 → 可灵 VIP 1080p 双重防大嘴数字人 → `jeniuscodexcomputeruse`（任务完自动关终端）+ `peekaboo` v4（微信受限域名自动兜底）+ `chrome_devtools` MCP 三级操控 → 4 核并行去 AI 味母带合成与音字终检 → 双母版 100% 奶糖真脸睁眼锁脸 + 四端全槽位爆款封面与《广告法》零极限词门禁 → 跨区 19MB 真 1080p 防超时极速直传 → 抖音（默认同步今日头条+红果视频）/ 小红书 / 微信视频号 / 哔哩哔哩（B 站）四端极速合规防搬运发布**。
 
 ---
 
-## v4.3.0 核心升级亮点
+## v4.4.0 核心升级亮点（基于 EP04《巴菲特开挂成神的一生》全链路实战淬炼）
+
+1. **中段 15 秒好莱坞传记大片纯享 + 醒目中英双语字幕范式**：
+   - 串联 4 组 `Veo 3.1 - Quality` `1080p` 35mm 时代镜头 + 温厚英文老者独白 + 原生环境音效（车铃/翻书/冰块/万人掌声）+ 管弦 BGM 动态推升；画面正下方同步渲染「上行精致英文 + 正下方 `50px+` 超大号高对比中文字幕」，中文观众零门槛看懂。
+2. **Gemini AI Studio TTS 句末波浪号防吞字铁律 + 丸子头圆洞防削顶裁切**：
+   - 严禁 TTS 输入稿以 `～` 收尾（须改为 `！`/`。` 防止最后两字被提前截断，屏幕字幕仍保留 `～`）；
+   - 高颅顶丸子头首帧缩入右侧圆洞时采用 `[530, 0, 1390, 860]` 顶边留白裁切，绝不削掉发髻。
+3. **跨区/海外慢上行 `19MB` 真 1080p 防令牌超时极速直传**：
+   - 针对小红书与微信视频号海外上行易触发 `10 分钟` OSS 签名过期的问题，自动压制 `19MB` 真 `1920×1080 @ 30fps` 高清直传版（小红书实测仍识别「高清视频」，上传提速 3 倍稳过令牌窗口）；抖音与 B 站继续直传 `60MB` 高码率原片。
+4. **`jeniuscodexcomputeruse` 自动关终端 + 微信视频号 `peekaboo` v4 智能路由**：
+   - `jeniuscodexcomputeruse` 升级至 `v1.1` 内置 `auto_close_watcher.py`，任务 `task_complete` 后 3 秒静默关闭终端窗零残留；遇 `channels.weixin.qq.com` 官方受限域名时零等待自动切换 `peekaboo` v4 接管完成双卡发布。
+
+## v4.3.0 既有核心基线
 
 1. **四端官方网页后台同步发布 SOP（新增 B 站永久第 4 通道 + 抖音默认同步双端）**：
    - **抖音创作者中心**：**默认必须同时勾选「今日头条 + 红果短剧（红果视频）」**、横封面 `4:3` + 竖封面 `3:4` 双传、严控 5 个真蓝标 `#话题` 上限、勾选 `内容由AI生成` 与 `保存权限：不允许`（已发作品亦支持在线替换双封面）；
@@ -41,8 +53,8 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v4.3-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v4.3-claude-desktop.zip`。
+- **全平台安装包**：解压 `naitang-kling-commercial-v4.4-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v4.4-claude-desktop.zip`。
 
 ---
 
@@ -50,7 +62,7 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v4.3.0 工业化全链路标准手册
+├── SKILL.md                                           # v4.4.0 工业化全链路标准手册
 ├── README.md                                          # 安装与版本说明
 ├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
 ├── scripts/
