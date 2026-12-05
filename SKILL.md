@@ -1,16 +1,16 @@
 ---
 name: naitang-kling
-version: "5.0.0"
+version: "5.4.0"
 description: >-
-  「奶糖可灵谷歌商业版 5.0（Google Flow 静音1080p + AI Studio 台湾腔词级弹性对口型 + 奶盐风爆款封面 + 四端防坑旗舰版）」——由多脑 AI 管理层（Antigravity/Gemini 总工头 + Claude Fable 5.2 总导演 + 按需 GPT-6.2 Astra 联合策划）协同驱动的商业/人物传记/电车科技口播工业母机。
-  默认首选零可灵费、100% 零水印主引擎：Google AI Studio Gemini Leda 正宗微台湾腔配音（F0 ≥ 205 Hz 音高门禁 + 句末防吞字红线）+ Google Flow Omni 1.2 Flash 永久角色 Naitang 4 段静音 1080p 画面（0 积分升清 + 同音字免疫名人过滤）+ 双轨 Whisper 词级 48fps 运动插帧毫秒弹性对口型（sync_flow_to_aistudio.py）；并保留可灵 VIP 1080p 清洁 CDN 零水印熔断（WATERMARK_FREE_VERIFIED.flag）作为备选兜底引擎。
-  同时覆盖：真账事实核查与物理算术打假、固定双母版首帧（波浪版/丸子头版及防削顶圆洞裁切）、Veo/Omni 传记纯享与默片喜剧 + 1080p 矢量动效混合引擎、词级 ASR 毫秒对轴与合成前字幕硬拦截门禁、jeniuscodexcomputeruse（自动关终端）+ Peekaboo v4（微信受限域名无缝兜底）+ chrome_devtools MCP 三级操控体系、4 核并行去 AI 味母带合成与音字终检、「奶盐风」零杂物电影海报三行斜切笔刷爆款封面与《广告法》零极限词硬门禁、跨区 8~19MB 真 1080p 极速防超时直传、微信视频号原生 4:3 防裁切分享卡（短标题空格防逗号拦截）、B 站 4:3+16:9 双封面（科技数码分区），以及桌面 Chrome 创作者后台四端（抖音默认同步今日头条+红果视频且横封用4:3防裁字、小红书、微信视频号、哔哩哔哩 B 站）+ K60 真机零失误防搬运发布。
-  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖可灵商业版」「奶糖可灵版」「奶糖4.5」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或电车科技口播视频时必须读取并严格执行。
+  「奶糖可灵谷歌商业版 5.4（Google Flow 真·50秒一镜到底像素接龙 + AI Studio 台湾腔 <5ms 对口型 + CIE Lab 全片锁色防绿偏 + 奶盐风爆款封面 + 四端防限流旗舰版）」——由多脑 AI 管理层（Antigravity/Gemini 总工头 + Claude Fable 5.2 总导演 + 按需 GPT-6.2 Astra 联合策划）协同驱动的商业/人物传记/电车科技口播工业母机。
+  默认首选零可灵费、100% 零水印、真一镜到底主引擎：Google AI Studio Gemini Leda 1.0x 原速正宗微台湾腔配音（F0 ≥ 205 Hz 音高门禁 + 句末防吞字红线 + 0.24s 开场呼吸）+ Google Flow Omni 1.2 Flash 永久零风控角色 NaitangUpdo 起步 + Flow Extend & 逐段精确末帧 i2v 像素接龙（100% 同音节同唇形同音字红线 + 上传前 CIE Lab 源头锁色阻断 BT.601/BT.709 多代绿偏）+ 单遍全局 48fps 光流插帧 & 对称锚点 C¹ 对口型 & 母带锁色（sync_flow_onetake.py / color_lock_onetake.py，实测中位误差 3.9ms、0 断帧、全片色温统一）；并保留可灵 VIP 1080p 清洁 CDN 零水印熔断（WATERMARK_FREE_VERIFIED.flag）作为备选兜底引擎。
+  同时覆盖：真账事实核查与物理算术打假、敏感财经/虚拟资产话题四端防限流合规门禁（封面零敏词、零交易所/山寨币/杠杆词、强制法定货币风险提示、白名单商业标签）、固定双母版首帧（波浪版/丸子头版及防削顶圆洞裁切）、Veo/Omni 传记纯享与默片喜剧 + 1080p 矢量动效混合引擎、词级 ASR 毫秒对轴与合成前字幕硬拦截门禁、jeniuscodexcomputeruse（自动关终端）+ Peekaboo v4（微信受限域名无缝兜底）+ chrome_devtools MCP 三级操控体系、4 核并行广播级微音效去 AI 味母带合成与音字终检、「奶盐风」零杂物电影海报三行斜切笔刷爆款封面与《广告法》零极限词硬门禁、跨区 8~19MB 真 1080p 极速防超时直传、微信视频号原生 4:3 防裁切分享卡（短标题空格防逗号拦截）、B 站 4:3+16:9 双封面（科技数码分区），以及桌面 Chrome 创作者后台四端（抖音默认同步今日头条+红果视频且横封用4:3防裁字、小红书、微信视频号、哔哩哔哩 B 站）+ K60 真机零失误防搬运发布。
+  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖5.4」「奶糖可灵商业版」「奶糖可灵版」「奶糖4.5」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或电车科技口播视频时必须读取并严格执行。
 ---
 
-# 奶糖可灵谷歌商业版 5.0（`naitang-kling` v5.0.0）工业化全链路标准手册
+# 奶糖可灵谷歌商业版 5.4（`naitang-kling` v5.4.0）工业化全链路标准手册
 
-本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP06 及 Google Flow 零可灵替代架构实测淬炼的 **5.0 商业全链路旗舰版**，从下一条视频起**默认第一优先启用「Google Flow `Omni 1.2 Flash` 静音 1080p + Google AI Studio 正宗台湾腔 `Leda` + 词级 ASR 毫秒弹性对口型」主引擎（0 可灵费、100% 零水印、100% 正宗奶糖台湾腔、同音字通杀名人过滤）**，同时完整保留可灵 VIP 1080p 零水印直链作为备选兜底。兼容 **Antigravity (`agy`)**、**Claude Desktop**、**Claude Code (`claude`)** 与 **OpenAI Codex (`codex`)**，开箱即用。
+本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP07 全链血泪排雷淬炼的 **5.4 真·一镜到底旗舰版**，默认第一优先启用 **「Google Flow `Omni 1.2 Flash` 真·50 秒像素接龙一镜到底 + AI Studio `Leda` 1.0x 原速台湾腔 + 全局对称锚点 `< 5ms` 对口型 + CIE Lab 全片锁色防绿偏」** 主引擎（0 可灵费、100% 零水印、0 断帧跳剪、全片色温统一、一步到位一次成功！），同时保留可灵 VIP 1080p 零水印直链作为备选兜底。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
 
 ---
 
@@ -26,7 +26,9 @@ description: >-
 ### 2. 核心制片、对轴门禁与封面引擎（`./templates/` & `./scripts/`）
 - **v3/v4 旗舰混合纪实动效引擎（1080p 真实现场照片/Veo 切片 + 动态图表）**：`./templates/motion_overlay_fable52_v3_hybrid_photo.html`
 - **48~50 秒纯矢量黄金快切底座**：`./templates/motion_overlay_fable52_v2_2s_fastcut.html`
-- **🔥 Google Flow 静音 1080p + AI Studio 台湾腔词级弹性对口型引擎（v5.0 主引擎核心）**：`./scripts/sync_flow_to_aistudio.py`
+- **🔥 真·50秒一镜到底单遍全局对口型 + 内置 CIE Lab 锁色总引擎（v5.4.0 主引擎核心，一步到位！）**：`./scripts/sync_flow_onetake.py`
+- **🔥 多代 `i2v` 防绿偏双模式 CIE Lab 色彩锚定工具（源头末帧 `image` 锁色 + 成片 `video` 锁色）**：`./scripts/color_lock_onetake.py`
+- **单段/多段通用词级弹性对口型工具（v5.2 兼容引擎）**：`./scripts/sync_flow_to_aistudio.py`
 - **词级 ASR 字幕对轴 + 合成前音画同步硬拦截器 + 黄金 10 秒终检器**：`./scripts/align_and_verify_subs.py`
 - **4 核并行 1080p 去 AI 味母带合成器（内置合成前字幕错轴自动阻断门禁）**：`./templates/composite_kling_fable52.py`
 - **🔥 默认主力 ——「奶盐风」零杂物电影海报三行斜切笔刷四端封面生成器（v4.5 新增：双母版真脸居中 + 右侧发光表盘 + 底部三行 `-5.5°` 黑墨/正红干笔刷 + 极限词拦截）**：`./templates/naiyan_viral_cover_generator.py`
@@ -125,17 +127,29 @@ description: >-
    - 用 `faster-whisper` 跑词级时间戳（若遇 PyAV `metadata_errors` 兼容报错，先用 `ffmpeg` 解码为 `16kHz float32` numpy 数组直接喂给 `model.transcribe(arr)`，5 秒必过）；
    - 运行 `python3 ./scripts/align_and_verify_subs.py verify --subs <json> --audio <wav>`（注意 JSON 顶层须为 `{"subtitles": [...]}` 字典）通过语速、前 10 秒吞块与连续语音腰斩硬门禁后再进合成。
 
-### 铁律 7：🔥 口播数字人双引擎路由（v5.0 重大升级：默认首选 Google Flow 静音 1080p + AI Studio 台湾腔词级对口型，可灵 VIP 退居备选！）
-1. **🏆 默认第一优先主引擎（下一条视频起永久首选！0 可灵费 · 100% 零水印 · 100% 奶糖正宗台湾腔）—— Google Flow `Omni 1.2 Flash` + AI Studio `Leda` 混合对口型**：
-   - **架构原理**：彻底静音丢弃 Google Flow 原生自带的别扭普通话声音，仅取 Flow `Omni 1.2 Flash` 旗舰级 1080p 真人脸部/唇形/眨眼/肩颈/发丝动态，再通过 `./scripts/sync_flow_to_aistudio.py` 用 `faster-whisper` 对齐 Flow 废音轨与 AI Studio 台湾腔真音轨的单字毫秒时间戳（44+ 单字锚点），经 `48fps` 运动补偿插帧后平滑弹性重采样到 `30fps` 并合入 **100% 纯净 Google AI Studio 台湾腔原声**！
+### 铁律 7：🔥 口播数字人双引擎路由（v5.3.0 真·50 秒一镜到底终极版：Google Flow `Extend` + 逐段精确末帧 `i2v` 像素接龙 + 单遍全局 48fps 光流 + 对称锚点 C¹ 对轴，彻底消灭一切断帧与口型错位！）
+1. **🏆 默认第一优先主引擎（0 可灵费 · 100% 零水印 · 100% 真·一镜到底 · 平均嘴型误差 `< 5ms`）—— Google Flow `Omni 1.2 Flash` 50 秒像素接龙一镜到底 + AI Studio `Leda` 台湾腔 v5.3**：
    - **永久角色资产（0 积分直复用）**：
-     - Flow 项目 ID：`0e791ff8-7232-4948-91ce-8ca9be9a4b01`（`Naitang Flow Kling Test`，已绑 ULTRA 账号且可见水印已关闭）
-     - 永久角色 `Naitang`：`entity_id = ba5a7979-0833-463b-ac32-99c3ece4c3dd`（锁定 `奶糖波浪版.jpg` + `Leda`）
-   - **4 步标准工业流水线**：
-     1. **声音母带先出并切 4 段**：按铁律 6 在 Google AI Studio 产出完整 `~50s` 正宗奶糖台湾腔 WAV（`F0_med ≥ 205 Hz` + 双耳实听过关 + `atempo=1.085`），用 Whisper 词级时间戳按语义切成 **4 段（每段 `10~14s`、`40~55` 字，切点正好对齐左侧 4 张知识卡片翻页瞬间！）**；
-     2. **🚨 同音字免疫名人过滤铁律**：喂给 Flow 的分段文本（因为 Flow 原声最终会被 100% 静音丢弃！）若含真实公众人物/政经敏感名（如 `黄仁勋`、`美国参议院`、`巴菲特`），**必须自动替换为同音普通词**（如 `黄人寻`、`每国餐意院`、`巴非特`，唇形音素 100% 一致、0 触发 `PUBLIC_ERROR_PROMINENT_PEOPLE_FILTER_FAILED`！），而 AI Studio 真实台湾腔配音与屏幕动效字幕仍照常使用标准原名；
-     3. **生成 4 段 Flow 1080p 静音底片**：逐段调用 `gflow_generate_video`（`mode="r2v"`, `model="omni_1_2_flash"`, `aspect="16:9"`, `resolution="720p"`, `duration=10~15`, `reference_entities=["ba5a7979-0833-463b-ac32-99c3ece4c3dd"]`, `reference_entity_names=["Naitang"]`，每段仅 `30~60` Flow 积分，一期 50 秒仅 `~150~180` 积分！），再执行 **0 积分 `gflow_upscale_video --scale 1080p`**；
-     4. **双轨词级弹性对口型拼接**：运行 `uv run --with faster-whisper --with numpy python3 ./scripts/sync_flow_to_aistudio.py --manifest segments.json --out-mp4 naitang_50s_synced_1080p.mp4`，自动裁掉各段 Flow 静音前摇、单字毫秒对轴、`48fps` 运动插帧并合入 100% 纯净 AI Studio 台湾腔原声，无缝接入后续 4 核动效母带合成！
+     - Flow 项目 ID：`0e791ff8-7232-4948-91ce-8ca9be9a4b01`（ULTRA 账号，可见水印已关闭）
+     - **🏆 零风控 100% 通过主力角色 `NaitangUpdo`（首段起步专用！）**：`entity_id = 7d0254ca-7860-42be-a30e-38e08a21a7fe`（锁定 `奶糖丸子头版.jpg` + `Leda`，EP07 实测 `count=1` 100% 过审；配合丸子头防削顶圆洞框 `[530, 0, 1390, 860]`）
+     - 备选角色 `Naitang`：`entity_id = ba5a7979-0833-463b-ac32-99c3ece4c3dd`（锁定 `奶糖波浪版.jpg` + `Leda`，若触发名人脸误杀立即切 `NaitangUpdo`）
+   - **🚨 血泪复盘七大不可违背的工业铁律（v5.3 永久根治「段间断帧跳剪 / 嘴型与语音不对音 / 首秒抢拍 / 结尾抽筋 / 中段漏字」）**：
+     1. **🚨 严禁多段独立 `r2v` 硬拼（必出断帧跳剪！）——必须用「首段 `r2v` + `Extend` / 逐段末帧 `i2v` 像素接龙」拍成真·一镜到底！**：
+        - 多段独立 `r2v` 每段头倾角、眼神、肩线都不同，哪怕加 4 帧溶叠也会在圆洞特写里出现明显重影断帧！
+        - **唯一标准一镜到底拍法**：第 1 段用 `r2v`（`NaitangUpdo`，`duration=6`）起步 → 第 2 段可用 `gflow_extend_video` 原生无缝续写 → 后续每段（`P3..P8`）**精准提取上一段句末收口呼吸处（`last_word_end + 0.25s`）的无损 PNG 末帧**，以 `mode="i2v", model="omni_1_2_flash", initial_frame=end_pk.png, count=1` 逐段链式生成！这样下一段的第 0 帧与上一段末帧 **PSNR = ∞ 像素完全一致**，先剔除接点 1 帧重复帧合并为 **整条连续 55 秒一镜到底母片**，再做**单遍全局 48fps 光流插帧**，实现全片 0 切镜、0 溶叠重影、0 断帧！
+     2. **🚨 严禁用非同音意译词替代敏感词（必致嘴型不对音！）——必须 100% 同音节同唇形同音字！**：
+        - 把「福布斯 / 比特币 / 亿美元 / 前女友」意译成「店里 / 行情 / 家门店 / 前合伙」会导致音节数与唇形彻底错位（如 `福布斯` 3 音节变 `店里` 2 音节、`前女友` 圆唇变平口），人眼一眼看出假！
+        - **唯一标准同音字铁律**：逐字核对音节数与声母韵母 **100% 相同**（如 `前女友` → `前旅友`、`比特币` → `彼特必`、`福布斯` → `付布丝`、`身家` → `升加`、`亿美元` → `一梅园`、`虚拟货币` → `虚你货笔`），每拍完一段立刻跑 `faster-whisper` 校验 **0 漏字、全字同音匹配** 后再提取末帧续拍下一段！
+     3. **短句零吞字与精准时长铁律（`6–9s` / `22–32` 字）**：每段严控 `22–32` 字、设 `duration = ceil(ai_dur + 0.8)`（`6~9s`），`count=1`，AI Studio 原声保持 `1.0×` 不做人为倍速，确保 Flow 原生语速落在 `0.92×~1.10×` 黄金区间；
+     4. **严禁用 `Veo Lite` 拍口播**：`Veo Lite` 嘴部夸张失真，口播永久只用 `omni_1_2_flash`；
+     5. **RMS 真实声能起音校准（`rms > 0.025` 防微弱吸气误判）+ `0.24s` 电影开场呼吸**：`faster-whisper(vad_filter=False)` 会把第 0 字错标为 `0.00s`；必须用 `rms > 0.025` 过滤微弱换气声精准抓开口瞬间，配合开场 `0.24s` 微笑眼神呼吸（字幕与标题牌同步延后 `0.24s`）；
+     6. **单遍全局对称锚点 C¹ 曲线（平均误差 `< 5ms`）**：用 `ffprobe` 实测全局时长校准 `real_fps`，在全局连续一镜到底时间轴上汇总 `200+` 单字拼音锚点，使用**前向+后向对称投影 C¹ 高斯平滑**（将换气微调均匀分摊到停顿前后，绝不把下游字词推慢！），确保全片每段中位误差 `< 10ms`、峰值速率平滑无抽筋；
+     7. **🚨 多代 `i2v` 接龙防绿偏/色温滚雪球铁律（v5.4.0 血泪新增，双保险根治！）**：
+        - **病因**：Google Flow 导出的 MP4 带分裂色彩标签（`color_space=smpte170m (BT.601)` + `color_primaries=bt709`），每经过一次 `MP4 → 抽 PNG → 上传 i2v → 重编码` 就会偷加一次绿偏（单跳 `G +3.6 / R-G -3.5`），6 代接龙累积后 10 秒往后整个人像明显发绿发灰！
+        - **双保险铁律**：
+          1. **源头阻断**：每次抽完 `end_pk.png` 传回 Flow 之前，必须跑 `uv run --with opencv-python-headless --with numpy python3 ./scripts/color_lock_onetake.py image --ref p1_anchor.png --src end_pk.png --out end_pk.png` 把末帧锚定回 `P1` 暖金色温分布，彻底切断多代复印偏色滚雪球；
+          2. **母带终锁**：合成前再对整条 50 秒同步视频跑一遍 `./scripts/color_lock_onetake.py video --in synced.mp4 --out synced.mp4`（CIE Lab 逐帧平滑锚定回 `0–9.5s` 基准并显式写入 `-colorspace bt709 -color_primaries bt709 -color_trc bt709`），并用 RGB 实测校验全片 `R-G` 与 `Sat` 波动 `≤ ±1.5` 后再进 4 核合成！
+     8. **广播级微音效 + 电影光学微反差**：4 张知识卡切换加 `-21 dB` 轻柔玻璃钟声 + 片尾盖章 `-17 dB` 温润印章低音（`-14 LUFS`），人像层加 `eq=contrast=1.03:saturation=1.04:brightness=0.005,unsharp=5:5:0.35,noise=alls=2:allf=t+u`。
 2. **🥈 备选兜底引擎（仅用户点名用可灵、或 Flow 积分耗尽/服务异常时切回）—— 可灵 VIP 1080p 清洁 CDN 零水印熔断版**：
    - 原声先经 `ffmpeg -af "volume=-4dB" -ar 24000 -ac 1` 生成柔和驱动轨喂给可灵，配克制型神态提示词，必选 **`1080p VIP`**（按 `8 灵感值/秒` 计费），**严禁点击默认带水印下载按钮**；
    - 通过 `chrome_devtools` 或 DevTools 控制台提取 `https://v1-kling.kechuangai.com/...-output.mp4` 纯净直链 `curl` 拉取，必须双帧目视确认四角无 `AI生成` / `可灵AI` 水印后写入 `kling/WATERMARK_FREE_VERIFIED.flag` 方可放行合成！

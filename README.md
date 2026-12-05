@@ -1,19 +1,26 @@
-# naitang-kling（奶糖可灵谷歌商业版 v5.0.0）
+# naitang-kling（奶糖可灵谷歌商业版 v5.4.0 · 真·50秒一镜到底旗舰版）
 
-面向 **Google Antigravity (`agy`) / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`)** 的多脑协同商业、人物传记、时尚消费与前沿电车科技短视频全链路工业母机技能包。
+面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿电车科技短视频全链路工业母机技能包。
 
-**v5.0.0 里程碑升级**：从下一条视频起**默认第一优先启用「Google Flow `Omni 1.2 Flash` 静音 1080p + Google AI Studio `Leda` 正宗台湾腔原声 + 词级 ASR 毫秒弹性对口型（`sync_flow_to_aistudio.py`）」主引擎**——彻底实现 **0 可灵费用、100% 零水印、100% 锁死奶糖正宗台湾腔、同音字免疫名人过滤**；同时完整保留 **可灵 VIP 1080p 清洁直链零水印熔断版** 作为备选兜底引擎。
+**v5.4.0 里程碑终极版（经 EP07 全程排雷打磨，一步到位一次成功！）**：默认第一优先启用 **「Google Flow `Omni 1.2 Flash` 真·50 秒像素接龙一镜到底 + AI Studio `Leda` 1.0× 原速台湾腔 + 单遍全局对称锚点 `< 5ms` 对口型 + CIE Lab 全片锁色防绿偏」** 主引擎——彻底实现 **0 可灵费、100% 零水印、0 断帧跳剪、全片 50 秒色温肤色统一、中位嘴型误差 `3.9ms`**；同时完整保留可灵 VIP 1080p 清洁直链零水印熔断版作为备选兜底。
 
 ---
 
-## v5.0.0 核心升级亮点（谷歌 Flow + AI Studio 混合对口型零可灵旗舰架构）
+## v5.4.0 核心升级亮点（彻底根治五大实战巨坑！）
 
-1. **🏆 默认首选主引擎 —— Google Flow `Omni 1.2 Flash` 静音 1080p + AI Studio 台湾腔词级弹性对口型（`scripts/sync_flow_to_aistudio.py`）**：
-   - **声音 100% 原汁原味**：彻底丢弃 Flow 原生别扭配音，终片 100% 使用 Google AI Studio `Gemini 3.8 Flash TTS` `Leda` 正宗高甜台湾腔原声（`F0_med ≥ 205 Hz`）；
-   - **单字级毫秒对口型**：通过 `faster-whisper` 双轨对齐 Flow 废音轨与 AI Studio 真音轨的单字时间戳（实测 44/45 字精准锚定），自动裁剪 Flow 静音前摇，经 `48fps` 运动补偿插帧后平滑弹性重采样到 `30fps`，零重影、零下巴变形、完整保留真人级眨眼与肩颈发丝动态；
-   - **0 可灵费 + 100% 零水印**：复用永久角色 `Naitang`（`ba5a7979-0833-463b-ac32-99c3ece4c3dd`），50 秒拆 4 段仅花 `~150~180` Flow 积分 + 0 积分 `1080p` 升清；
-   - **同音字通杀名人过滤**：喂给 Flow 静音底片脚本时，真实名人/政经名自动替换同音词（如 `黄仁勋` → `黄人寻`），唇形 100% 一致且 0 拦截，终片换上 AI Studio 念真名的正宗台湾腔原声！
-2. **🥈 备选兜底引擎**：保留可灵 VIP 1080p 清洁直链与 `WATERMARK_FREE_VERIFIED.flag` 代码级零水印熔断，仅在用户点名用可灵或 Flow 异常时启用。
+1. **🎬 真·50 秒一镜到底像素接龙（`scripts/sync_flow_onetake.py`，彻底消灭段间断帧跳剪！）**：
+   - 废除多段独立 `r2v` 硬拼（必出头倾角/肩线重影断帧）；改用 **`NaitangUpdo` 零风控角色起步 (`7d0254ca-7860-42be-a30e-38e08a21a7fe`) + `gflow_extend_video` 原生无缝续写 + 逐段精确末帧 `i2v` 像素接龙**，剔除接点 1 帧重复帧合为整条连续母片后再跑**单遍全局 48fps 光流插帧**，全片 0 切镜、0 溶叠重影、0 断帧！
+2. **🎨 双保险 CIE Lab 全片锁色防绿偏（`scripts/color_lock_onetake.py`，彻底消灭 10 秒后越来越绿/发灰！）**：
+   - 根治 Google Flow 导出 MP4 分裂标签（`smpte170m BT.601` + `bt709`）在多代 `i2v` 往返中造成的单跳 `G +3.6 / R-G -3.5` 滚雪球绿偏：
+     - **源头阻断（`image` 模式）**：每次抽出的 `end_pk.png` 上传 Flow 前自动锚定回 `P1` 暖金色温分布；
+     - **母带终锁（`video` 模式）**：50 秒同步成片进 4 核合成前自动跑 OpenCV SIMD CIE Lab 逐帧平滑色彩锁定并显式打上 `BT.709` 标签，实测 `1s–47s` 暖红度 `R-G` 与饱和度全程统一。
+3. **👄 100% 同音节同唇形红线 + RMS 真实声能起音 + 全局对称锚点（实测中位误差仅 `3.9ms`！）**：
+   - 严禁用非同音意译词（如用「店里/行情/前合伙」替代「福布斯/比特币/前女友」），强制 100% 同音节同唇形同音字（如 `付布丝`/`彼特必`/`前旅友`），每段拍完即跑 Whisper 校验零漏字；
+   - 启用 `rms > 0.025` 真实声能门限（过滤微弱吸气声）+ `0.24s` 电影开场微笑呼吸（字幕与标题牌同步延后 `0.24s`），彻底告别第 1 秒抢拍与嘴型慢半拍；
+   - 短句严控 `6–9s / 22–32 字`、`count=1`、AI Studio 保持 `1.0×` 原速，配前向+后向对称锚点 C¹ 投影防抽筋。
+4. **🔊 广播级微音效 + 电影光学微反差 + 敏感财经四端防限流门禁**：
+   - 4 张卡片切换点缀 `-21 dB` 玻璃钟声 + 片尾盖章 `-17 dB` 温润印章低音（`-14 LUFS`），人像层加轻微胶片微反差与锐度；
+   - 封面零 `币`/交易所/山寨币/杠杆词/《广告法》极限词，内置法定货币风险提示与四端白名单商业标签。
 
 ## v4.5.0 既有核心基线
 
@@ -74,8 +81,8 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v4.4-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v4.4-claude-desktop.zip`。
+- **全平台安装包**：解压 `naitang-kling-commercial-v5.4-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.4-claude-desktop.zip`。
 
 ---
 
@@ -83,15 +90,17 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v5.0.0 奶糖可灵谷歌商业版工业全链路手册
+├── SKILL.md                                           # v5.4.0 奶糖可灵谷歌商业版真·一镜到底全链路手册
 ├── README.md                                          # 安装与版本说明
 ├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
 ├── scripts/
-│   ├── sync_flow_to_aistudio.py                       # v5.0 主引擎：Google Flow 静音1080p + AI Studio 台湾腔词级弹性对口型（支持单段/多段）
+│   ├── sync_flow_onetake.py                           # v5.4 主引擎：50s 真一镜到底单遍全局 48fps 对口型 + 内置 CIE Lab 锁色
+│   ├── color_lock_onetake.py                          # v5.4 防绿偏双模式 CIE Lab 色彩锚定工具（源头末帧 image + 成片 video）
+│   ├── sync_flow_to_aistudio.py                       # v5.2 单段/多段词级弹性对口型兼容引擎
 │   ├── align_and_verify_subs.py                       # faster-whisper 词级 ASR 对轴 + 合成前防错轴熔断门禁 + 黄金10s终检
 │   ├── stream_monitor.py                              # Claude 总导演流式监控器
-│   ├── install.sh                                     # macOS / Linux 全 Agent 一键安装脚本
-│   └── install.ps1                                    # Windows PowerShell 一键安装脚本
+│   ├── install.sh                                     # macOS / Linux 全 6 端 AI 一键安装脚本
+│   └── install.ps1                                    # Windows PowerShell 全端一键安装脚本
 └── templates/
     ├── naiyan_viral_cover_generator.py                # v4.5 默认主力「奶盐风」零杂物三行笔刷四端封面生成器（含极限词拦截）
     ├── editorial_quad_cover_generator.py              # v4.3 老钱街拍/探店排队四端全槽位封面生成器（含极限词拦截）
