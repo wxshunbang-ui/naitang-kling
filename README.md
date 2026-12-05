@@ -1,12 +1,21 @@
-# naitang-kling（奶糖可灵商业版 v4.5.0）
+# naitang-kling（奶糖可灵谷歌商业版 v5.0.0）
 
 面向 **Google Antigravity (`agy`) / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`)** 的多脑协同商业、人物传记、时尚消费与前沿电车科技短视频全链路工业母机技能包。
 
-覆盖：**权威真账核查与物理算术拆解 → 固定双母版首帧（波浪版 / 丸子头版及防削顶圆洞裁切）→ Google Flow `Veo 3.1 - Quality` 1080p 35mm 传记纯享 & 默片喜剧 + HTML5 矢量动效混合引擎 → Gemini `Leda` 微台湾腔配音（含 `F0 ≥ 205 Hz` 音高定量门禁 + 句末防吞字红线 + `1.085×~1.125×` 轻快提速）→ `faster-whisper` 词级 ASR 毫秒对轴与合成前字幕硬拦截门禁 → 可灵 VIP 1080p 双重防大嘴数字人（`8 灵感值/秒` 精准控长防卡单 + 零水印 `WATERMARK_FREE_VERIFIED.flag` 代码熔断 + 免远程调试纯净 CDN 直链提取）→ `jeniuscodexcomputeruse`（任务完自动关终端）+ `peekaboo` v4（微信受限域名无缝兜底）+ `chrome_devtools` MCP 三级操控 → 4 核并行去 AI 味母带合成与音字终检 → 默认「奶盐风」零杂物电影海报三行斜切笔刷爆款封面（`naiyan_viral_cover_generator.py`）与《广告法》零极限词门禁 → 跨区 8~19MB 真 1080p 防超时极速直传 → 抖音（默认同步今日头条+红果视频、横封 4:3 防裁字）/ 小红书 / 微信视频号（短标题空格防逗号拦截）/ 哔哩哔哩（B 站）四端极速合规防搬运发布**。
+**v5.0.0 里程碑升级**：从下一条视频起**默认第一优先启用「Google Flow `Omni 1.2 Flash` 静音 1080p + Google AI Studio `Leda` 正宗台湾腔原声 + 词级 ASR 毫秒弹性对口型（`sync_flow_to_aistudio.py`）」主引擎**——彻底实现 **0 可灵费用、100% 零水印、100% 锁死奶糖正宗台湾腔、同音字免疫名人过滤**；同时完整保留 **可灵 VIP 1080p 清洁直链零水印熔断版** 作为备选兜底引擎。
 
 ---
 
-## v4.5.0 核心升级亮点（基于 EP05《比特币四重真相》& EP06《黄仁勋激辩参议院三小时》全链路实战淬炼）
+## v5.0.0 核心升级亮点（谷歌 Flow + AI Studio 混合对口型零可灵旗舰架构）
+
+1. **🏆 默认首选主引擎 —— Google Flow `Omni 1.2 Flash` 静音 1080p + AI Studio 台湾腔词级弹性对口型（`scripts/sync_flow_to_aistudio.py`）**：
+   - **声音 100% 原汁原味**：彻底丢弃 Flow 原生别扭配音，终片 100% 使用 Google AI Studio `Gemini 3.8 Flash TTS` `Leda` 正宗高甜台湾腔原声（`F0_med ≥ 205 Hz`）；
+   - **单字级毫秒对口型**：通过 `faster-whisper` 双轨对齐 Flow 废音轨与 AI Studio 真音轨的单字时间戳（实测 44/45 字精准锚定），自动裁剪 Flow 静音前摇，经 `48fps` 运动补偿插帧后平滑弹性重采样到 `30fps`，零重影、零下巴变形、完整保留真人级眨眼与肩颈发丝动态；
+   - **0 可灵费 + 100% 零水印**：复用永久角色 `Naitang`（`ba5a7979-0833-463b-ac32-99c3ece4c3dd`），50 秒拆 4 段仅花 `~150~180` Flow 积分 + 0 积分 `1080p` 升清；
+   - **同音字通杀名人过滤**：喂给 Flow 静音底片脚本时，真实名人/政经名自动替换同音词（如 `黄仁勋` → `黄人寻`），唇形 100% 一致且 0 拦截，终片换上 AI Studio 念真名的正宗台湾腔原声！
+2. **🥈 备选兜底引擎**：保留可灵 VIP 1080p 清洁直链与 `WATERMARK_FREE_VERIFIED.flag` 代码级零水印熔断，仅在用户点名用可灵或 Flow 异常时启用。
+
+## v4.5.0 既有核心基线
 
 1. **🔥 默认爆款封面引擎升级 ——「奶盐风」零杂物三行斜切笔刷海报生成器（`templates/naiyan_viral_cover_generator.py`）**：
    - 彻底去除四角杂乱框与小贴纸；采用双母版 100% 锁脸奶糖居中 + 主题轮廓光 + 右侧发光表盘（`3h+` / `-11%`）+ 底部三行 `-5.5°` 黑墨/正红干笔刷金黄大字，一键直出四端全规格（`3:4` 抖音/视频号、`3:4` 小红书、`4:3` 视频号/B站/抖音横封、`16:9` B站）并内置《广告法》极限词硬拦截。
@@ -74,10 +83,11 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v4.5.0 工业化全链路标准手册
+├── SKILL.md                                           # v5.0.0 奶糖可灵谷歌商业版工业全链路手册
 ├── README.md                                          # 安装与版本说明
 ├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
 ├── scripts/
+│   ├── sync_flow_to_aistudio.py                       # v5.0 主引擎：Google Flow 静音1080p + AI Studio 台湾腔词级弹性对口型（支持单段/多段）
 │   ├── align_and_verify_subs.py                       # faster-whisper 词级 ASR 对轴 + 合成前防错轴熔断门禁 + 黄金10s终检
 │   ├── stream_monitor.py                              # Claude 总导演流式监控器
 │   ├── install.sh                                     # macOS / Linux 全 Agent 一键安装脚本

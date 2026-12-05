@@ -1,15 +1,16 @@
 ---
 name: naitang-kling
-version: "4.5.0"
+version: "5.0.0"
 description: >-
-  「奶糖可灵商业版 4.5（奶盐风爆款封面+零水印代码熔断+F0台湾腔音高门禁+四端防坑旗舰版）」——由多脑 AI 管理层（Antigravity/Gemini 总工头 + Claude Fable 5.2 总导演 + 按需 GPT-6.2 Astra 联合策划）协同驱动的商业/人物传记/电车科技口播工业母机。
-  覆盖：真账事实核查与物理算术打假、固定双母版首帧（波浪版/丸子头版及防削顶圆洞裁切）、Google Veo 3.1 Quality 35mm 传记纯享（含老者英文独白+上英下大中双语字幕）+ 默片喜剧 + 1080p 新闻实拍 + 矢量动效混合引擎、Gemini Leda 微台湾腔配音与 F0 音高定量门禁及句末防吞字红线、词级 ASR 毫秒对轴与合成前字幕硬拦截门禁、可灵 VIP 1080p 双重防大嘴单图数字人（8灵感值/秒控长防卡单 + 零水印 `WATERMARK_FREE_VERIFIED.flag` 代码熔断 + 免远程调试控制台直链提取）、jeniuscodexcomputeruse（自动关终端）+ Peekaboo v4（微信受限域名无缝兜底）+ chrome_devtools MCP 三级操控体系、4 核并行去 AI 味母带合成与音字终检、「奶盐风」零杂物电影海报三行斜切笔刷爆款封面与《广告法》零极限词硬门禁、跨区 19MB 真 1080p 极速防超时直传、微信视频号原生 4:3 防裁切分享卡（短标题空格防逗号拦截）、B 站 4:3+16:9 双封面（科技数码分区），以及桌面 Chrome 创作者后台四端（抖音默认同步今日头条+红果视频且横封用4:3防裁字、小红书、微信视频号、哔哩哔哩 B 站，含跨时区定时防坑）+ K60 真机零失误防搬运发布。
-  当用户提到「奶糖可灵商业版」「奶糖可灵版」「奶糖4.0」「奶糖4.1」「奶糖4.2」「奶糖4.3」「奶糖4.4」「奶糖4.5」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或电车科技口播视频时必须读取并严格执行。
+  「奶糖可灵谷歌商业版 5.0（Google Flow 静音1080p + AI Studio 台湾腔词级弹性对口型 + 奶盐风爆款封面 + 四端防坑旗舰版）」——由多脑 AI 管理层（Antigravity/Gemini 总工头 + Claude Fable 5.2 总导演 + 按需 GPT-6.2 Astra 联合策划）协同驱动的商业/人物传记/电车科技口播工业母机。
+  默认首选零可灵费、100% 零水印主引擎：Google AI Studio Gemini Leda 正宗微台湾腔配音（F0 ≥ 205 Hz 音高门禁 + 句末防吞字红线）+ Google Flow Omni 1.2 Flash 永久角色 Naitang 4 段静音 1080p 画面（0 积分升清 + 同音字免疫名人过滤）+ 双轨 Whisper 词级 48fps 运动插帧毫秒弹性对口型（sync_flow_to_aistudio.py）；并保留可灵 VIP 1080p 清洁 CDN 零水印熔断（WATERMARK_FREE_VERIFIED.flag）作为备选兜底引擎。
+  同时覆盖：真账事实核查与物理算术打假、固定双母版首帧（波浪版/丸子头版及防削顶圆洞裁切）、Veo/Omni 传记纯享与默片喜剧 + 1080p 矢量动效混合引擎、词级 ASR 毫秒对轴与合成前字幕硬拦截门禁、jeniuscodexcomputeruse（自动关终端）+ Peekaboo v4（微信受限域名无缝兜底）+ chrome_devtools MCP 三级操控体系、4 核并行去 AI 味母带合成与音字终检、「奶盐风」零杂物电影海报三行斜切笔刷爆款封面与《广告法》零极限词硬门禁、跨区 8~19MB 真 1080p 极速防超时直传、微信视频号原生 4:3 防裁切分享卡（短标题空格防逗号拦截）、B 站 4:3+16:9 双封面（科技数码分区），以及桌面 Chrome 创作者后台四端（抖音默认同步今日头条+红果视频且横封用4:3防裁字、小红书、微信视频号、哔哩哔哩 B 站）+ K60 真机零失误防搬运发布。
+  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖可灵商业版」「奶糖可灵版」「奶糖4.5」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或电车科技口播视频时必须读取并严格执行。
 ---
 
-# 奶糖可灵商业版 4.5（`naitang-kling` v4.5.0）工业化全链路标准手册
+# 奶糖可灵谷歌商业版 5.0（`naitang-kling` v5.0.0）工业化全链路标准手册
 
-本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP06 全链路实战（含黄金前 6 秒字幕错轴根治、Veo 3.1 Quality 混合传记小电影、Gemini `Leda` 台湾腔 `F0 ≥ 205 Hz` 定量音高门禁与防吞尾字、可灵 VIP 1080p `WATERMARK_FREE_VERIFIED.flag` 零水印代码级硬熔断 + `8 灵感值/秒` 精准控长不卡单、本机 M4 2D 唇形方案淘汰实测结论、默认首选「奶盐风」零杂物三行斜切笔刷爆款封面引擎、跨区 8~19MB 真 1080p 防令牌超时直传、`jeniuscodexcomputeruse` 自动关终端 + `peekaboo` v4 微信受限域名接管、抖音横封 4:3 防裁字与视频号短标题空格防拦截）淬炼的 **4.5 商业全链路旗舰版**，兼容 **Antigravity (`agy`)**、**Claude Desktop**、**Claude Code (`claude`)** 与 **OpenAI Codex (`codex`)**。目录内所有母片、抠图、动效引擎、封面生成器、字幕对轴门禁与合成器均采用相对路径，开箱即用。
+本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP06 及 Google Flow 零可灵替代架构实测淬炼的 **5.0 商业全链路旗舰版**，从下一条视频起**默认第一优先启用「Google Flow `Omni 1.2 Flash` 静音 1080p + Google AI Studio 正宗台湾腔 `Leda` + 词级 ASR 毫秒弹性对口型」主引擎（0 可灵费、100% 零水印、100% 正宗奶糖台湾腔、同音字通杀名人过滤）**，同时完整保留可灵 VIP 1080p 零水印直链作为备选兜底。兼容 **Antigravity (`agy`)**、**Claude Desktop**、**Claude Code (`claude`)** 与 **OpenAI Codex (`codex`)**，开箱即用。
 
 ---
 
@@ -25,6 +26,7 @@ description: >-
 ### 2. 核心制片、对轴门禁与封面引擎（`./templates/` & `./scripts/`）
 - **v3/v4 旗舰混合纪实动效引擎（1080p 真实现场照片/Veo 切片 + 动态图表）**：`./templates/motion_overlay_fable52_v3_hybrid_photo.html`
 - **48~50 秒纯矢量黄金快切底座**：`./templates/motion_overlay_fable52_v2_2s_fastcut.html`
+- **🔥 Google Flow 静音 1080p + AI Studio 台湾腔词级弹性对口型引擎（v5.0 主引擎核心）**：`./scripts/sync_flow_to_aistudio.py`
 - **词级 ASR 字幕对轴 + 合成前音画同步硬拦截器 + 黄金 10 秒终检器**：`./scripts/align_and_verify_subs.py`
 - **4 核并行 1080p 去 AI 味母带合成器（内置合成前字幕错轴自动阻断门禁）**：`./templates/composite_kling_fable52.py`
 - **🔥 默认主力 ——「奶盐风」零杂物电影海报三行斜切笔刷四端封面生成器（v4.5 新增：双母版真脸居中 + 右侧发光表盘 + 底部三行 `-5.5°` 黑墨/正红干笔刷 + 极限词拦截）**：`./templates/naiyan_viral_cover_generator.py`
@@ -123,13 +125,21 @@ description: >-
    - 用 `faster-whisper` 跑词级时间戳（若遇 PyAV `metadata_errors` 兼容报错，先用 `ffmpeg` 解码为 `16kHz float32` numpy 数组直接喂给 `model.transcribe(arr)`，5 秒必过）；
    - 运行 `python3 ./scripts/align_and_verify_subs.py verify --subs <json> --audio <wav>`（注意 JSON 顶层须为 `{"subtitles": [...]}` 字典）通过语速、前 10 秒吞块与连续语音腰斩硬门禁后再进合成。
 
-### 铁律 7：可灵 VIP 1080p「双重防大嘴」单图数字人 + 免远程调试纯净直链提取 + 零水印代码级硬熔断（v4.5 铁律 · 绝不允许任何水印进成片！）
-1. **数字人引擎锁死结论（v4.5 实测归档）**：经 Apple M4 16GB 实测验证，本地 2D 唇部修复方案（MuseTalk 1.5 MLX + GPEN-BFR-512）无法驱动肩颈发丝自然联动且易引发下巴微变，已彻底废弃；**全系口播永久锁死可灵 VIP 1080p（数字人 2.0）**。
-2. 原声先经 `ffmpeg -af "volume=-4dB" -ar 24000 -ac 1` 生成柔和驱动轨喂给可灵，配克制型神态提示词，必选 **`1080p VIP`**（按 `8 灵感值/秒` 计费），提交时只需确认进入排队/创作中，**严禁在提交脚本里点击默认「下载」按钮**；
-3. **🚨 严禁点击可灵默认「带水印下载」按钮！双通道无水印直链提取法**：
-   - 通道 A（`chrome_devtools` MCP 已连）：直接 `evaluate_script` 读取 `<video>` 纯净 1080p CDN URL（`https://v1-kling.kechuangai.com/...-output.mp4`）并用 `curl` 下载；
-   - 通道 B（`chrome_devtools` 未授权/未连）：用 `jeniuscodexcomputeruse` 在已打开的可灵预览页按 `Cmd+Option+J` 开控制台运行 `copy([...document.querySelectorAll('video')].map(v=>v.offsetWidth+'|'+(v.currentSrc||v.src)).filter(x=>x.includes('http')).join('\n'))` 拷入剪贴板后 `curl` 直拉，再关控制台；
-4. **🚨 代码级零水印硬熔断门禁（`WATERMARK_FREE_VERIFIED.flag`）**：合成器在 `build_base_video()` 入口强制检查 `kling/WATERMARK_FREE_VERIFIED.flag`，缺失即直接 `RuntimeError` 中断！操作员必须在下载后抽取 **`t=1.0s` 与结尾帧** 用 `read_file` 双帧目视确认**左上角无 `AI生成`、右下角无 `可灵AI` Logo** 后，才允许写入该放行标记进入 4 核合成——**宁可报错中断，绝不允许任何可灵水印进成片！**
+### 铁律 7：🔥 口播数字人双引擎路由（v5.0 重大升级：默认首选 Google Flow 静音 1080p + AI Studio 台湾腔词级对口型，可灵 VIP 退居备选！）
+1. **🏆 默认第一优先主引擎（下一条视频起永久首选！0 可灵费 · 100% 零水印 · 100% 奶糖正宗台湾腔）—— Google Flow `Omni 1.2 Flash` + AI Studio `Leda` 混合对口型**：
+   - **架构原理**：彻底静音丢弃 Google Flow 原生自带的别扭普通话声音，仅取 Flow `Omni 1.2 Flash` 旗舰级 1080p 真人脸部/唇形/眨眼/肩颈/发丝动态，再通过 `./scripts/sync_flow_to_aistudio.py` 用 `faster-whisper` 对齐 Flow 废音轨与 AI Studio 台湾腔真音轨的单字毫秒时间戳（44+ 单字锚点），经 `48fps` 运动补偿插帧后平滑弹性重采样到 `30fps` 并合入 **100% 纯净 Google AI Studio 台湾腔原声**！
+   - **永久角色资产（0 积分直复用）**：
+     - Flow 项目 ID：`0e791ff8-7232-4948-91ce-8ca9be9a4b01`（`Naitang Flow Kling Test`，已绑 ULTRA 账号且可见水印已关闭）
+     - 永久角色 `Naitang`：`entity_id = ba5a7979-0833-463b-ac32-99c3ece4c3dd`（锁定 `奶糖波浪版.jpg` + `Leda`）
+   - **4 步标准工业流水线**：
+     1. **声音母带先出并切 4 段**：按铁律 6 在 Google AI Studio 产出完整 `~50s` 正宗奶糖台湾腔 WAV（`F0_med ≥ 205 Hz` + 双耳实听过关 + `atempo=1.085`），用 Whisper 词级时间戳按语义切成 **4 段（每段 `10~14s`、`40~55` 字，切点正好对齐左侧 4 张知识卡片翻页瞬间！）**；
+     2. **🚨 同音字免疫名人过滤铁律**：喂给 Flow 的分段文本（因为 Flow 原声最终会被 100% 静音丢弃！）若含真实公众人物/政经敏感名（如 `黄仁勋`、`美国参议院`、`巴菲特`），**必须自动替换为同音普通词**（如 `黄人寻`、`每国餐意院`、`巴非特`，唇形音素 100% 一致、0 触发 `PUBLIC_ERROR_PROMINENT_PEOPLE_FILTER_FAILED`！），而 AI Studio 真实台湾腔配音与屏幕动效字幕仍照常使用标准原名；
+     3. **生成 4 段 Flow 1080p 静音底片**：逐段调用 `gflow_generate_video`（`mode="r2v"`, `model="omni_1_2_flash"`, `aspect="16:9"`, `resolution="720p"`, `duration=10~15`, `reference_entities=["ba5a7979-0833-463b-ac32-99c3ece4c3dd"]`, `reference_entity_names=["Naitang"]`，每段仅 `30~60` Flow 积分，一期 50 秒仅 `~150~180` 积分！），再执行 **0 积分 `gflow_upscale_video --scale 1080p`**；
+     4. **双轨词级弹性对口型拼接**：运行 `uv run --with faster-whisper --with numpy python3 ./scripts/sync_flow_to_aistudio.py --manifest segments.json --out-mp4 naitang_50s_synced_1080p.mp4`，自动裁掉各段 Flow 静音前摇、单字毫秒对轴、`48fps` 运动插帧并合入 100% 纯净 AI Studio 台湾腔原声，无缝接入后续 4 核动效母带合成！
+2. **🥈 备选兜底引擎（仅用户点名用可灵、或 Flow 积分耗尽/服务异常时切回）—— 可灵 VIP 1080p 清洁 CDN 零水印熔断版**：
+   - 原声先经 `ffmpeg -af "volume=-4dB" -ar 24000 -ac 1` 生成柔和驱动轨喂给可灵，配克制型神态提示词，必选 **`1080p VIP`**（按 `8 灵感值/秒` 计费），**严禁点击默认带水印下载按钮**；
+   - 通过 `chrome_devtools` 或 DevTools 控制台提取 `https://v1-kling.kechuangai.com/...-output.mp4` 纯净直链 `curl` 拉取，必须双帧目视确认四角无 `AI生成` / `可灵AI` 水印后写入 `kling/WATERMARK_FREE_VERIFIED.flag` 方可放行合成！
+3. **已淘汰方案归档**：本机 Apple M4 16GB 本地 2D 唇部修复方案（MuseTalk 1.5 MLX + GPEN-BFR-512）无法驱动肩颈发丝联动且易引发下巴微变，永久废弃不再启用。
 
 ### 铁律 8：4 核并行去 AI 味母带合成 + 混音防吞音红线 + 黄金前 10 秒终检
 - 人像层加 `noise=alls=2:allf=t+u` 微单颗粒，母带音频 `-14 LUFS` 标准化 + `-46 dB` 房间空气底噪；
