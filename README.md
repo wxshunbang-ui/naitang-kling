@@ -1,12 +1,23 @@
-# naitang-kling（奶糖可灵谷歌商业版 v5.4.0 · 真·50秒一镜到底旗舰版）
+# naitang-kling（奶糖可灵谷歌商业版 v5.5.0 · 实拍图文/小电影高留存 + 老板全自审旗舰版）
 
-面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿电车科技短视频全链路工业母机技能包。
+面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
 
-**v5.4.0 里程碑终极版（经 EP07 全程排雷打磨，一步到位一次成功！）**：默认第一优先启用 **「Google Flow `Omni 1.2 Flash` 真·50 秒像素接龙一镜到底 + AI Studio `Leda` 1.0× 原速台湾腔 + 单遍全局对称锚点 `< 5ms` 对口型 + CIE Lab 全片锁色防绿偏」** 主引擎——彻底实现 **0 可灵费、100% 零水印、0 断帧跳剪、全片 50 秒色温肤色统一、中位嘴型误差 `3.9ms`**；同时完整保留可灵 VIP 1080p 清洁直链零水印熔断版作为备选兜底。
+**v5.5.0 老板亲定高留存旗舰版（经 EP01–EP08 全程实战淬炼，一步到位一次成功！）**：在 v5.4 真·50 秒像素接龙一镜到底（EP08 实测 230 锚点中位误差 **`3.8ms`**、CIE Lab 全片零绿偏 `R-G = +24.3..+26.7`）基础上，正式升级 **「去枯燥·实拍图文/B-Roll/专属小电影高留存视觉引擎 + 一题一美学自由风格 + 老板视角五关硬核自审铁律」**，彻底告别干巴巴的纯文字数据卡片，交付或自动发布前以挑剔老板视角五关全检零瑕疵再放行！
 
 ---
 
-## v5.4.0 核心升级亮点（彻底根治五大实战巨坑！）
+## v5.5.0 新增核心升级（老板亲定高留存 + 全维度硬核自审！）
+
+1. **🖼️ 去枯燥·实拍图文 / 网络 B-Roll / 专属小电影高留存视觉铁律**：
+   - 严禁全片干巴巴只有纯文字与数据卡片！每期左侧主舞台必须穿插 **4~6 张以上真实搜集的现场实拍图 / 公开新闻与产品高清大图（配 Ken Burns 电影慢推摇镜与去水印处理）或真实 B-Roll 视频素材**，大幅拉升完播率与粉丝转化；
+   - 支持中段或开篇内嵌 **8~15 秒定制奶糖闭嘴默片「小电影」**（`Veo 3.1 - Quality` / `Omni 1.2` 1080p + 宽银幕/AR-HUD + 动态 BGM 推升 `-19 dB → -9 dB` + 原生环境音）；
+   - 打破暗金模板固化，实行 **「一题一视觉美学」**（自由切换 Apple VisionOS 光学毛玻璃 AR-HUD 风、杂志胶片风、暗金财经风、极客赛博风）。
+2. **🧐 老板视角五关硬核自审铁律（交付/四端自动发布前必过，一票否决原地返工！）**：
+   - ① 开场 2 秒 `first2s_12f` 与全片口型误差（`< 8ms`）；② 一镜到底全部段间交界前后 4 帧零跳帧；③ 全片 8 段色温带 + 定量 RGB 零绿偏校验；④ `16frames_master` + 小电影关键帧 + 四端 4 张封面高级感与零极限词核查；⑤ `first15s/mid15s/outro15s` 双耳全程实听（`F0 ≥ 205 Hz` 零吞字）。
+3. **🔧 `sync_flow_onetake.py` 中文数字归一化 + `duration = ceil(ai_dur + 1.2)` 逐段验错**：
+   - 新增 `norm_cn_nums` 自动将阿拉伯数字转为中文数字参与锚点匹配，EP08 实测 230 锚点中位误差压至 **`3.8ms`**；逐段 Whisper 验错防口误/吞尾字，单跳遇人脸误杀顺移 3 帧秒过。
+
+## v5.4.0 既有核心升级（彻底根治五大实战巨坑！）
 
 1. **🎬 真·50 秒一镜到底像素接龙（`scripts/sync_flow_onetake.py`，彻底消灭段间断帧跳剪！）**：
    - 废除多段独立 `r2v` 硬拼（必出头倾角/肩线重影断帧）；改用 **`NaitangUpdo` 零风控角色起步 (`7d0254ca-7860-42be-a30e-38e08a21a7fe`) + `gflow_extend_video` 原生无缝续写 + 逐段精确末帧 `i2v` 像素接龙**，剔除接点 1 帧重复帧合为整条连续母片后再跑**单遍全局 48fps 光流插帧**，全片 0 切镜、0 溶叠重影、0 断帧！
@@ -81,8 +92,8 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v5.4-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.4-claude-desktop.zip`。
+- **全平台安装包**：解压 `naitang-kling-commercial-v5.5-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.5-claude-desktop.zip`。
 
 ---
 
@@ -90,11 +101,11 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v5.4.0 奶糖可灵谷歌商业版真·一镜到底全链路手册
+├── SKILL.md                                           # v5.5.0 奶糖可灵谷歌商业版全链路手册（实拍图文/小电影+老板五关自审）
 ├── README.md                                          # 安装与版本说明
 ├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
 ├── scripts/
-│   ├── sync_flow_onetake.py                           # v5.4 主引擎：50s 真一镜到底单遍全局 48fps 对口型 + 内置 CIE Lab 锁色
+│   ├── sync_flow_onetake.py                           # v5.5 主引擎：50s 真一镜到底单遍全局 48fps 对口型（含中文数字归一化 + CIE Lab 锁色）
 │   ├── color_lock_onetake.py                          # v5.4 防绿偏双模式 CIE Lab 色彩锚定工具（源头末帧 image + 成片 video）
 │   ├── sync_flow_to_aistudio.py                       # v5.2 单段/多段词级弹性对口型兼容引擎
 │   ├── align_and_verify_subs.py                       # faster-whisper 词级 ASR 对轴 + 合成前防错轴熔断门禁 + 黄金10s终检

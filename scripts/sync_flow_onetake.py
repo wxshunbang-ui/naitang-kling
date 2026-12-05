@@ -59,6 +59,28 @@ def py_token(ch: str) -> str:
     return py
 
 
+def norm_cn_nums(s: str) -> str:
+    """Expand common Arabic numbers Whisper emits into exact spoken Chinese syllables for 1:1 pinyin alignment."""
+    import re
+    dmap = "零一二三四五六七八九"
+    def conv(m):
+        n = int(m.group(0))
+        if n == 0: return "零"
+        if n >= 10000: return "".join(dmap[int(c)] for c in m.group(0))
+        out = ""
+        for unit, name in [(1000, "千"), (100, "百"), (10, "十"), (1, "")]:
+            q, n = divmod(n, unit)
+            if q:
+                if unit == 10 and q == 1 and not out:
+                    out += "十"
+                else:
+                    out += dmap[q] + name
+            elif out and n and not out.endswith("零"):
+                out += "零"
+        return out
+    return re.sub(r"\d+", conv, s)
+
+
 def extract_chars_rms(model: WhisperModel, media_path: Path, ss: float = 0.0, dur: float | None = None, rms_thresh: float = 0.025):
     cmd = ["ffmpeg", "-v", "error"]
     if ss > 0:
@@ -79,7 +101,8 @@ def extract_chars_rms(model: WhisperModel, media_path: Path, ss: float = 0.0, du
     chars = []
     for seg in segs:
         for w in (seg.words or []):
-            txt = "".join(ch for ch in w.word.strip() if "\u4e00" <= ch <= "\u9fff" or ch.isdigit())
+            raw = norm_cn_nums(w.word.strip())
+            txt = "".join(ch for ch in raw if "\u4e00" <= ch <= "\u9fff")
             if not txt:
                 continue
             ws, we = float(w.start), float(w.end)
