@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer for 「奶糖可灵谷歌商业版 6.2」(naitang-kling v6.2.0) across:
+# One-click installer for 「奶糖可灵谷歌商业版 6.2.1」(naitang-kling v6.2.1) across:
 # 1. Antigravity Desktop & Antigravity CLI (~/.gemini/config/skills/naitang-kling)
 # 2. Gemini CLI (~/.gemini/skills/naitang-kling)
 # 3. Claude Code CLI & Claude Desktop Cowork (~/.claude/skills/naitang-kling)
@@ -36,7 +36,7 @@ link_target() {
   echo "  [OK] $label -> $dest"
 }
 
-echo "Installing 「奶糖可灵谷歌商业版 6.2」 ($SKILL_NAME v6.2.0)..."
+echo "Installing 「奶糖可灵谷歌商业版 6.2.1」 ($SKILL_NAME v6.2.1)..."
 echo "  [OK] Antigravity Desktop & CLI -> $CANONICAL_DIR"
 link_target "$HOME/.gemini/skills" "Gemini CLI (~/.gemini/skills)"
 link_target "$HOME/.claude/skills" "Claude Code CLI & Claude Desktop (local)"
