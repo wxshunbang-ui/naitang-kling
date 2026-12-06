@@ -1,12 +1,21 @@
-# naitang-kling（奶糖可灵谷歌商业版 v5.5.0 · 实拍图文/小电影高留存 + 老板全自审旗舰版）
+# naitang-kling（奶糖可灵谷歌商业版 v5.6.0 · 奶盐爆款故事封面 + 电影级动态代码视频 + 老板六关自审旗舰版）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
 
-**v5.5.0 老板亲定高留存旗舰版（经 EP01–EP08 全程实战淬炼，一步到位一次成功！）**：在 v5.4 真·50 秒像素接龙一镜到底（EP08 实测 230 锚点中位误差 **`3.8ms`**、CIE Lab 全片零绿偏 `R-G = +24.3..+26.7`）基础上，正式升级 **「去枯燥·实拍图文/B-Roll/专属小电影高留存视觉引擎 + 一题一美学自由风格 + 老板视角五关硬核自审铁律」**，彻底告别干巴巴的纯文字数据卡片，交付或自动发布前以挑剔老板视角五关全检零瑕疵再放行！
+**v5.6.0 视觉爆款全面进化版（经 EP01–EP09 复盘升级！）**：针对「封面吸睛度」与「代码视频动态质感」全面重塑——推出 **`viral_blockbuster_cover_generator.py`（对标「奶盐和朋友」高赞主页墙的故事拼贴 + 立体挤出特粗斜体 + 飞溅干墨笔刷 + 手绘涂鸦爆款封面引擎）**，并将代码视频升级为 **电影暗房动态信息图 Motion Graphics（每 1.5–2s 弹性卡点 + 实时滚动数字 + SVG 自绘曲线 + 荧光笔划重点 + 内嵌实景视频 B-Roll + 专属 1080p 小电影）**，交付/发布前必过 **老板视角六关硬核自审（新增第 0 关爆款封面同屏比对关）**！
 
 ---
 
-## v5.5.0 新增核心升级（老板亲定高留存 + 全维度硬核自审！）
+## v5.6.0 新增核心升级
+
+1. **🔥 奶盐级高赞故事拼贴爆款封面引擎（`templates/viral_blockbuster_cover_generator.py`）**：
+   - 彻底消灭单调灰底空墙与证件照构图！要求封面底图人物头顶贴上沿 `2–5%`、配托腮/指点手势与强烈场景轮廓光，双肩背后塞满高密度故事元素（地标/产品/硬件/K线箭头/发光表盘）；
+   - 升级真特粗黑体（`NotoSansSC-Black 900`）`-9°` 前倾立体挤出字 + 飞溅红墨干笔刷 + 亮黄手绘 `///` / `??` 涂鸦 + 竖版/横版独立底图直出四端 4 张零裁切爆款封面。
+2. **🎬 电影级动态信息图 Motion Graphics 代码视频升级（彻底告别静态 PPT 卡片！）**：
+   - 每 `1.5–2.0s` 与口播节拍同步触发视觉动画：弹性弹簧入场、实时滚动里程表数字、自绘 SVG 曲线与箭头、新闻荧光笔划重点、3D 景深光影暗房，并在左舞台窗口直接内嵌实景动态视频 B-Roll + 中段 10~12s 定制奶糖小电影。
+3. **🧐 老板视角升级为「六关硬核自审」**：新增第 0 关「爆款封面与高赞参考同屏比对关」，封面不够吸睛或代码动效偏静态直接原地重做！
+
+## v5.5.0 既有核心升级
 
 1. **🖼️ 去枯燥·实拍图文 / 网络 B-Roll / 专属小电影高留存视觉铁律**：
    - 严禁全片干巴巴只有纯文字与数据卡片！每期左侧主舞台必须穿插 **4~6 张以上真实搜集的现场实拍图 / 公开新闻与产品高清大图（配 Ken Burns 电影慢推摇镜与去水印处理）或真实 B-Roll 视频素材**，大幅拉升完播率与粉丝转化；
@@ -92,8 +101,8 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v5.5-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.5-claude-desktop.zip`。
+- **全平台安装包**：解压 `naitang-kling-commercial-v5.6-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.6-claude-desktop.zip`。
 
 ---
 
@@ -101,11 +110,11 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v5.5.0 奶糖可灵谷歌商业版全链路手册（实拍图文/小电影+老板五关自审）
+├── SKILL.md                                           # v5.6.0 奶糖可灵谷歌商业版全链路手册（奶盐爆款封面+电影级动效+六关自审）
 ├── README.md                                          # 安装与版本说明
 ├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
 ├── scripts/
-│   ├── sync_flow_onetake.py                           # v5.5 主引擎：50s 真一镜到底单遍全局 48fps 对口型（含中文数字归一化 + CIE Lab 锁色）
+│   ├── sync_flow_onetake.py                           # v5.6 主引擎：50s 真一镜到底单遍全局 48fps 对口型（含中文数字归一化 + CIE Lab 锁色）
 │   ├── color_lock_onetake.py                          # v5.4 防绿偏双模式 CIE Lab 色彩锚定工具（源头末帧 image + 成片 video）
 │   ├── sync_flow_to_aistudio.py                       # v5.2 单段/多段词级弹性对口型兼容引擎
 │   ├── align_and_verify_subs.py                       # faster-whisper 词级 ASR 对轴 + 合成前防错轴熔断门禁 + 黄金10s终检
@@ -113,7 +122,8 @@ naitang-kling/
 │   ├── install.sh                                     # macOS / Linux 全 6 端 AI 一键安装脚本
 │   └── install.ps1                                    # Windows PowerShell 全端一键安装脚本
 └── templates/
-    ├── naiyan_viral_cover_generator.py                # v4.5 默认主力「奶盐风」零杂物三行笔刷四端封面生成器（含极限词拦截）
+    ├── viral_blockbuster_cover_generator.py           # v5.6 默认第一首选：奶盐级高赞故事拼贴+3D立体特粗字+手绘涂鸦爆款封面引擎
+    ├── naiyan_viral_cover_generator.py                # v4.5 经典奶盐风三行笔刷四端封面生成器（含极限词拦截）
     ├── editorial_quad_cover_generator.py              # v4.3 老钱街拍/探店排队四端全槽位封面生成器（含极限词拦截）
     ├── dual_contrast_cover_generator.py               # v4.3 双造型强反差四端全槽位封面生成器（含微信4:3 + B站16:9）
     ├── viral_cover_generator.py                       # 置顶深色拼贴 + 日常暖金书房双层封面生成器
