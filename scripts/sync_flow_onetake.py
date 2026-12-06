@@ -651,7 +651,7 @@ def main():
         hi_mp4 = tmp_p / "hi48.mp4"
         subprocess.run([
             "ffmpeg", "-y", "-v", "error", "-i", str(raw_one),
-            "-vf", f"scale={W}:{H}:flags=lanczos,unsharp=5:5:0.42:3:3:0.0,minterpolate=fps={args.hi_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
+            "-vf", f"scale={W}:{H}:flags=lanczos,minterpolate=fps={args.hi_fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1",
             "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "13", "-pix_fmt", "yuv420p", str(hi_mp4)
         ], check=True)
         n_hi = int(subprocess.check_output([
