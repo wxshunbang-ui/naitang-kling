@@ -353,7 +353,9 @@ def main():
         proc = subprocess.Popen([
             "ffmpeg", "-y", "-v", "error",
             "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(args.out_fps), "-i", "-",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p", str(vid_only)
+            "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p",
+            "-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420p",
+            "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(vid_only)
         ], stdin=subprocess.PIPE)
 
         for p_idx, (p_rgb, n_frames, _pre, _post) in enumerate(part_arrays):

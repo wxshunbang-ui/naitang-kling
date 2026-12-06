@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
-Broadcast CIE Lab Color-Lock Toolkit (naitang-kling v5.4.0)
-Prevents & repairs Google Flow multi-hop i2v BT.601/BT.709 green/cool color drift!
+Broadcast CIE Lab Color-Lock Toolkit (naitang-kling v5.7.0)
+Prevents & repairs Google Flow multi-hop i2v AND FFmpeg BT.601/BT.709 green/olive color drift!
 
 Two modes:
   1. Pre-upload source prevention (RECOMMENDED before EVERY Flow i2v chain hop!):
      uv run --with opencv-python-headless --with numpy python3 color_lock_onetake.py image \
-       --ref p1_anchor.png --src end_p3.png --out end_p3_colorlocked.png
-     -> Locks end_p3.png back to P1's exact warm golden CIE Lab (L*, a*, b*) distribution
-        BEFORE uploading to Flow i2v, breaking the 6-hop xerox green-drift snowball at the root!
+       --ref ~/.gemini/config/skills/naitang-kling/assets/奶糖丸子头版.jpg --src end_p3.png --out end_p3_colorlocked.png
+     -> Locks end_p3.png back to the PRISTINE Master A photo's exact warm rosy CIE Lab (L*, a*, b*)
+        BEFORE uploading to Flow i2v, breaking the xerox green-drift snowball at the root!
 
-  2. Post-sync full-video temporal color-lock (locks 0-50s master to 0-10s P1 anchor):
+  2. Post-sync full-video Master-Anchor temporal color-lock (v5.7.0 TRUE BT.709):
      uv run --with opencv-python-headless --with numpy python3 color_lock_onetake.py video \
-       --in synced_1080p.mp4 --out synced_1080p_colorlocked.mp4 --ref-start 1.0 --ref-end 9.5 --ramp-start 8.5 --ramp-end 10.5
+       --in synced_1080p.mp4 --out synced_1080p_colorlocked.mp4 \
+       --ref-image ~/.gemini/config/skills/naitang-kling/assets/奶糖丸子头版.jpg
+     -> Locks EVERY frame from t=0.0s (including P1!) to the pristine Master A photo AND encodes
+        using true BT.709 color matrix (`scale=in_range=full:out_range=tv:out_color_matrix=bt709`)!
 """
 import argparse, subprocess
 from pathlib import Path
@@ -65,7 +68,7 @@ def lock_image(ref_path: Path, src_path: Path, out_path: Path) -> None:
     print(f"Image color-locked -> {out_path} (ref_lab={rm.round(1)}, src_lab={sm.round(1)})")
 
 
-def lock_video(in_path: Path, out_path: Path, ref_start: float, ref_end: float, ramp_start: float, ramp_end: float) -> None:
+def lock_video(in_path: Path, out_path: Path, ref_start: float, ref_end: float, ramp_start: float, ramp_end: float, ref_image: Path | None = None) -> None:
     info = subprocess.check_output([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
         "-show_entries", "stream=width,height,r_frame_rate", "-of", "csv=p=0", str(in_path)
@@ -90,10 +93,21 @@ def lock_video(in_path: Path, out_path: Path, ref_start: float, ref_end: float, 
         means[f] = lab.reshape(-1, 3).mean(axis=0)
         stds[f] = np.maximum(1.0, lab.reshape(-1, 3).std(axis=0))
 
-    f0 = max(0, int(ref_start * FPS))
-    f1 = min(n_frames, max(f0 + 1, int(ref_end * FPS)))
-    ref_mean = np.median(means[f0:f1], axis=0)
-    ref_std = np.median(stds[f0:f1], axis=0)
+    if ref_image is not None:
+        ref_bgr = cv2.imread(str(ref_image), cv2.IMREAD_COLOR)
+        if ref_bgr is None:
+            raise FileNotFoundError(f"Failed to read ref_image={ref_image}")
+        ref_rgb = cv2.cvtColor(cv2.resize(ref_bgr, (SW, SH), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+        ref_lab = cv2.cvtColor(ref_rgb[0:160, 40:280, :], cv2.COLOR_RGB2LAB).astype(np.float64)
+        ref_mean = ref_lab.reshape(-1, 3).mean(axis=0)
+        ref_std = np.maximum(1.0, ref_lab.reshape(-1, 3).std(axis=0))
+        ramp_start = -1.0
+        ramp_end = -0.5
+    else:
+        f0 = max(0, int(ref_start * FPS))
+        f1 = min(n_frames, max(f0 + 1, int(ref_end * FPS)))
+        ref_mean = np.median(means[f0:f1], axis=0)
+        ref_std = np.median(stds[f0:f1], axis=0)
 
     gx = np.arange(-4, 5, dtype=np.float64)
     kern = np.exp(-0.5 * (gx / 1.5) ** 2)
@@ -105,7 +119,7 @@ def lock_video(in_path: Path, out_path: Path, ref_start: float, ref_end: float, 
     biases = np.zeros((n_frames, 3), dtype=np.float32)
     ramp_dur = max(0.05, ramp_end - ramp_start)
     for f in range(n_frames):
-        w = float(np.clip((f / FPS - ramp_start) / ramp_dur, 0.0, 1.0))
+        w = 1.0 if ref_image is not None else float(np.clip((f / FPS - ramp_start) / ramp_dur, 0.0, 1.0))
         ch_w = np.array([0.85 * w, 1.0 * w, 1.0 * w], dtype=np.float64)
         raw_gain = np.clip(ref_std / np.maximum(1.0, sm_stds[f]), 0.85, 1.32)
         g = 1.0 + ch_w * (raw_gain - 1.0)
@@ -117,15 +131,16 @@ def lock_video(in_path: Path, out_path: Path, ref_start: float, ref_end: float, 
     p_out = subprocess.Popen([
         "ffmpeg", "-y", "-v", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+        "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p",
         "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p",
-        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(tmp_v)
+        "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(tmp_v)
     ], stdin=subprocess.PIPE, bufsize=FRAME_BYTES)
 
     for f in range(n_frames):
         buf = read_exact(p_in.stdout, FRAME_BYTES)
         if len(buf) < FRAME_BYTES:
             break
-        if f < int(ramp_start * FPS):
+        if ref_image is None and f < int(ramp_start * FPS):
             p_out.stdin.write(buf)
         else:
             img = np.frombuffer(buf, dtype=np.uint8).reshape(H, W, 3)
@@ -157,6 +172,7 @@ def main():
     pv = sub.add_parser("video")
     pv.add_argument("--in", dest="inp", required=True)
     pv.add_argument("--out", required=True)
+    pv.add_argument("--ref-image", default=None, help="RECOMMENDED v5.7: Pristine master photo (e.g. 奶糖丸子头版.jpg) to lock ALL frames from t=0.0s!")
     pv.add_argument("--ref-start", type=float, default=1.0)
     pv.add_argument("--ref-end", type=float, default=9.5)
     pv.add_argument("--ramp-start", type=float, default=8.5)
@@ -165,7 +181,7 @@ def main():
     if args.cmd == "image":
         lock_image(Path(args.ref), Path(args.src), Path(args.out))
     else:
-        lock_video(Path(args.inp), Path(args.out), args.ref_start, args.ref_end, args.ramp_start, args.ramp_end)
+        lock_video(Path(args.inp), Path(args.out), args.ref_start, args.ref_end, args.ramp_start, args.ramp_end, Path(args.ref_image) if args.ref_image else None)
 
 
 if __name__ == "__main__":

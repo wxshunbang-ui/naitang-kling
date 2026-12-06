@@ -147,7 +147,7 @@ def match_window(ai_chars, fl_chars, ai_off: float, fl_off: float, pid: str):
     return pts, exact, len(ai_chars)
 
 
-def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: float, ref_end: float, ramp_start: float, ramp_end: float):
+def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: float, ref_end: float, ramp_start: float, ramp_end: float, ref_image: Path | None = None):
     SW, SH = 320, 180
     raw = subprocess.check_output([
         "ffmpeg", "-v", "error", "-i", str(video_path),
@@ -161,8 +161,16 @@ def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: floa
         lab = cv2.cvtColor(arr[f, 0:160, 40:280, :], cv2.COLOR_RGB2LAB).astype(np.float64)
         means[f] = lab.reshape(-1, 3).mean(axis=0)
         stds[f] = np.maximum(1.0, lab.reshape(-1, 3).std(axis=0))
-    f0, f1 = max(0, int(ref_start * out_fps)), min(nf, max(1, int(ref_end * out_fps)))
-    rm, rs = np.median(means[f0:f1], axis=0), np.median(stds[f0:f1], axis=0)
+    if ref_image is not None:
+        ref_bgr = cv2.imread(str(ref_image), cv2.IMREAD_COLOR)
+        if ref_bgr is None:
+            raise FileNotFoundError(f"Failed to read ref_image={ref_image}")
+        ref_rgb = cv2.cvtColor(cv2.resize(ref_bgr, (SW, SH), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)
+        ref_lab = cv2.cvtColor(ref_rgb[0:160, 40:280, :], cv2.COLOR_RGB2LAB).astype(np.float64)
+        rm, rs = ref_lab.reshape(-1, 3).mean(axis=0), np.maximum(1.0, ref_lab.reshape(-1, 3).std(axis=0))
+    else:
+        f0, f1 = max(0, int(ref_start * out_fps)), min(nf, max(1, int(ref_end * out_fps)))
+        rm, rs = np.median(means[f0:f1], axis=0), np.median(stds[f0:f1], axis=0)
     gx = np.arange(-4, 5, dtype=np.float64)
     kern = np.exp(-0.5 * (gx / 1.5) ** 2); kern /= kern.sum()
     sm = np.column_stack([np.convolve(np.pad(means[:, c], 4, mode="edge"), kern, mode="valid") for c in range(3)])
@@ -171,7 +179,7 @@ def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: floa
     biases = np.zeros((n_out, 3), dtype=np.float32)
     rdur = max(0.05, ramp_end - ramp_start)
     for f in range(nf):
-        w = float(np.clip((f / out_fps - ramp_start) / rdur, 0.0, 1.0))
+        w = 1.0 if ref_image is not None else float(np.clip((f / out_fps - ramp_start) / rdur, 0.0, 1.0))
         cw = np.array([0.85 * w, 1.0 * w, 1.0 * w])
         rg = np.clip(rs / np.maximum(1.0, ss[f]), 0.85, 1.32)
         g = 1.0 + cw * (rg - 1.0)
@@ -181,10 +189,11 @@ def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: floa
 
 
 def main():
-    ap = argparse.ArgumentParser(description="naitang-kling v5.4.0 True 50s Unbroken One-Take Lip-Sync + CIE Lab Color-Lock Engine")
+    ap = argparse.ArgumentParser(description="naitang-kling v5.7.0 True 50s Unbroken One-Take Lip-Sync + Master-Anchor True BT.709 CIE Lab Color-Lock Engine")
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--ai-wav", required=True, help="Original 1.0x AI Studio Taiwanese WAV (before lead-in)")
     ap.add_argument("--out-mp4", required=True)
+    ap.add_argument("--ref-image", default=None, help="RECOMMENDED v5.7: Pristine master photo (e.g. 奶糖丸子头版.jpg) to lock ALL frames from t=0.0s!")
     ap.add_argument("--out-fps", type=int, default=30)
     ap.add_argument("--hi-fps", type=int, default=48)
     ap.add_argument("--max-speed", type=float, default=1.45)
@@ -297,12 +306,13 @@ def main():
         med_err = float(np.median([abs(np.interp(ta, t_grid, sm_c) - tf) * 1000.0 for ta, tf in g_pts[1:-1]]))
         print(f"GLOBAL CURVE: anchors={len(g_pts)} | median_lip_err={med_err:.1f}ms", flush=True)
 
-        # 5. Stream synced 30fps video (+ optional built-in CIE Lab temporal color-lock!)
+        # 5. Stream synced 30fps video (+ TRUE BT.709 matrix & Master-Anchor CIE Lab color-lock!)
         pre_v = tmp_p / "pre_color.mp4"
         proc = subprocess.Popen([
             "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(args.out_fps), "-i", "-",
+            "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p",
             "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p",
-            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(pre_v)
+            "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(pre_v)
         ], stdin=subprocess.PIPE)
         mm = np.memmap(hi_rgb, dtype=np.uint8, mode="r", shape=(n_hi, FRAME_BYTES))
         for f in range(n_out):
@@ -314,15 +324,17 @@ def main():
         del mm; hi_rgb.unlink(missing_ok=True)
 
         final_v = pre_v
-        if not args.no_color_lock and len(cfg["clips"]) > 1:
+        ref_img_path = Path(args.ref_image) if args.ref_image else None
+        if not args.no_color_lock and (ref_img_path is not None or len(cfg["clips"]) > 1):
             ref_e = min(9.5, clip_durs[0] - 1.0)
-            gains, biases = compute_lab_lock(pre_v, n_out, args.out_fps, 1.0, ref_e, max(0.0, ref_e - 1.5), ref_e + 0.5)
+            gains, biases = compute_lab_lock(pre_v, n_out, args.out_fps, 1.0, ref_e, max(0.0, ref_e - 1.5), ref_e + 0.5, ref_image=ref_img_path)
             locked_v = tmp_p / "locked_v.mp4"
             p_in = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(pre_v), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=FRAME_BYTES)
             p_out = subprocess.Popen([
                 "ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(args.out_fps), "-i", "-",
+                "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p",
                 "-c:v", "libx264", "-preset", "fast", "-crf", "14", "-pix_fmt", "yuv420p",
-                "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(locked_v)
+                "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", str(locked_v)
             ], stdin=subprocess.PIPE, bufsize=FRAME_BYTES)
             for f in range(n_out):
                 buf = p_in.stdout.read(FRAME_BYTES)

@@ -1,24 +1,24 @@
 ---
 name: naitang-kling
-version: "5.6.0"
+version: "5.7.0"
 description: >-
-  「奶糖可灵谷歌商业版 5.6（奶盐级高赞故事拼贴爆款封面引擎 + 电影级动态信息图 Motion Graphics + 实拍图文/内嵌视频B-Roll/专属小电影 + 老板视角六关硬核自审 + Google Flow 真·50秒一镜到底 <5ms 对口型 + CIE Lab 全片锁色旗舰版）」——由多脑 AI 管理层协同驱动的商业/人物传记/前沿科技口播工业母机。
-  v5.6.0 老板亲定两大重磅升级：1）真·爆款封面铁律（对标「奶盐和朋友」千赞至 4.1 万赞主页墙）——严禁平淡灰底证件照空墙封面！封面人物必须头顶贴画幅上沿 `2–5%`、配托腮/指点手势与强烈场景色轮廓光，双肩背后必须填满强故事性电影拼贴元素（地标/产品/硬件/人物/K线箭头/发光数据表盘/3D图标），叠加真特粗黑体（`NotoSansSC-Black 900`）`-10°` 前倾立体挤出字 + 飞溅干墨红黑笔刷 + 手绘黄线/问号涂鸦（`viral_blockbuster_cover_generator.py`）；2）电影级动态代码视频（告别静态 PPT 卡片！）——左舞台实行每 `1.5~2.0s` 节拍级动态动效（弹性弹簧入场 + 实时滚动数字里程表 + 自绘 SVG 曲线箭头 + 新闻荧光笔划重点 + 3D 景深光影暗房 + 左舞台内嵌实景动态视频 B-Roll + 10~12s 全屏定制奶糖小电影），并升级为老板视角六关硬核自审（新增第 0 关「爆款封面与奶盐参考同屏比对关」）。
-  同时全量继承：Google AI Studio Gemini Leda 1.0x 原速微台湾腔（F0 ≥ 205 Hz + 防吞尾字）+ Google Flow Omni 1.2 Flash `NaitangUpdo` 真一镜到底像素接龙（`sync_flow_onetake.py` + `color_lock_onetake.py` 双保险防绿偏，中位误差 3.8~4.5ms）+ 可灵 VIP 1080p 零水印兜底 + 四端官方后台全自动发布（抖音同步今日头条+红果短剧且横封4:3、小红书、微信视频号、B站）。
-  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖5.5」「奶糖5.6」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或前沿科技口播视频时必须读取并严格执行。
+  「奶糖可灵谷歌商业版 5.7（老板钦定丸子头A电影级光学精修永久首帧 + 真·BT.709广电色彩零失真母片绝对锁色 + 奶盐级高赞故事拼贴爆款封面引擎 + 电影级动态信息图 Motion Graphics + 老板视角六关硬核自审 + Google Flow 真·50秒一镜到底 <5ms 对口型旗舰版）」——由多脑 AI 管理层协同驱动的商业/人物传记/前沿科技口播工业母机。
+  v5.7.0 老板亲定色彩零失真重磅升级：1）永久默认首帧母版切换为老板 2026-12-05 亲定的「奶糖丸子头版 · 电影级光学精修版（A版）」（`./assets/奶糖丸子头版.jpg`，`R-G=30.3, Lab_a=136.4, Lab_b=146.3`，白皙粉润肤色 + 高级焦糖香槟暖棕书房）；2）彻底根治 EP08–EP10 偏绿发闷双元凶——升级 `sync_flow_onetake.py` 与 `color_lock_onetake.py` 支持 `--ref-image` 全片（含 P1 自身）绝对母片 CIE Lab 锁色，所有 FFmpeg rawvideo/overlay 管线强制执行真 RGB 合成与显式 BT.709 矩阵转换（`overlay=0:0:shortest=1:format=rgb,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd,format=yuv420p`），并在老板自审第 3 关新增成片首帧及全片 `R-G ≥ 27.5` 且 `Lab_a ≥ 134.8` 绝对红线！
+  同时全量继承：奶盐级爆款故事拼贴封面（`viral_blockbuster_cover_generator.py`）+ 电影级动态信息图 Motion Graphics（每 1.5–2s 节拍动效 + 左舞台内嵌实景视频 B-Roll + 专属小电影）+ Google AI Studio Gemini Leda 1.0x 原速微台湾腔（F0 ≥ 205 Hz + 防吞尾字）+ Google Flow Omni 1.2 Flash `NaitangUpdo` 真一镜到底像素接龙（中位误差 3.4~7.2ms）+ 可灵 VIP 1080p 零水印兜底 + 四端官方后台全自动发布（抖音同步今日头条+红果短剧且横封4:3、小红书、微信视频号、B站）。
+  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖5.5」「奶糖5.6」「奶糖5.7」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或前沿科技口播视频时必须读取并严格执行。
 ---
 
-# 奶糖可灵谷歌商业版 5.6（`naitang-kling` v5.6.0）工业化全链路标准手册
+# 奶糖可灵谷歌商业版 5.7（`naitang-kling` v5.7.0）工业化全链路标准手册
 
-本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP09 全链血泪排雷淬炼的 **5.6 奶盐级爆款封面 + 电影级动态信息图 Motion Graphics + 老板六关自审旗舰版**，默认第一优先启用 **「Google Flow `Omni 1.2 Flash` 真·50 秒像素接龙一镜到底 + AI Studio `Leda` 1.0x 原速台湾腔 + `< 5ms` 全局对口型 + CIE Lab 零绿偏 + 电影级节拍动效/实拍图文/内嵌视频 B-Roll/定制小电影 + `viral_blockbuster_cover_generator.py` 奶盐级故事拼贴爆款封面」** 主引擎。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
+本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP10 全链实战排雷淬炼的 **5.7 广电真 BT.709 色彩零失真 + 老板钦定丸子头 A 精修永久首帧 + 奶盐级爆款封面 + 电影级动态信息图 + 老板六关自审旗舰版**，默认第一优先启用 **「老板钦定 `奶糖丸子头版.jpg`（A 光学精修母版）+ Google Flow `Omni 1.2 Flash` 真·50 秒像素接龙一镜到底 + AI Studio `Leda` 1.0x 原速台湾腔 + `< 5ms` 全局对口型 + 母片绝对 CIE Lab 锁色 & 真 BT.709 矩阵 + 电影级节拍动效/实拍图文/内嵌视频 B-Roll/定制小电影 + `viral_blockbuster_cover_generator.py` 奶盐级故事拼贴爆款封面」** 主引擎。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
 
 ---
 
 ## 一、内置永久品牌资产与工业模板清单（相对路径，随包便携）
 
 ### 1. 永久锁死视觉资产（`./assets/`）
-- **视频首帧默认主力 ——「奶糖波浪版」（波浪版 / 奶糖1号）**：`./assets/奶糖波浪版.jpg`（`1920×1080` 侧分大波浪披肩发 + 柔粉挂脖 + 暖金双台灯书房，默认所有新视频首选）
-- **视频首帧轮换备选 ——「奶糖丸子头版」（丸子版 / 盘发版 / 奶糖2号）**：`./assets/奶糖丸子头版.jpg`（`1920×1080` 高颅顶利落丸子头 + 柔粉挂脖 + 暖金双台灯书房，期数多了调剂新鲜感或点名使用）
+- **🏆 永久默认首选首帧（老板 2026-12-05 亲定）——「奶糖丸子头版 · 电影级光学精修版（A版）」（丸子版 / 盘发版 / 奶糖2号）**：`./assets/奶糖丸子头版.jpg`（同 `naitang_canonical_face_updo_variant.jpg`；`1920×1080` 高颅顶利落丸子头 + 柔粉挂脖 + 暖金双台灯书房，经电影级光学精修校色，目标色域指纹 `R-G = 30.3, Lab_a = 136.4, Lab_b = 146.3`，零绿偏零灰蒙，白皙粉润肤色 + 焦糖香槟暖棕书房；**以后所有新视频默认永久使用此版作为首帧与全片绝对 CIE Lab 色锚**，配丸子头防削顶圆洞框 `[530, 0, 1390, 860]`）
+- **视频首帧轮换备选 ——「奶糖波浪版」（波浪版 / 奶糖1号）**：`./assets/奶糖波浪版.jpg`（`1920×1080` 侧分大波浪披肩发 + 柔粉挂脖 + 暖金双台灯书房，仅在期数多了调剂新鲜感或点名时轮换使用）
 - **多平台唯一官方头像 ——「外滩蓝调真实三件套正居中无灯杆版」**：`./assets/奶糖多平台官方头像_外滩蓝调版.jpg`（`1080×1080`，人物 50% 正居圆心、白针织反光托脸、左外滩石栏开阔江面、右真实重叠陆家嘴三件套 `f/1.8` 散景，全网永久统一）
 - **多平台官方主页头图 ——「暖金算账书房光学颗粒版」**：`./assets/奶糖官方主页头图_暖金算账书房_16x9.jpg`（`1920×1080`，黄铜台灯 + 计算器 + 放大镜 + 利润账本 + 胶片颗粒质感）
 - **发丝级高清人物抠图（置顶深色拼贴封面专用）**：`./assets/naitang_wavy_sticker.png`、`./assets/naitang_updo_sticker.png`
@@ -148,11 +148,12 @@ description: >-
      4. **严禁用 `Veo Lite` 拍口播**：`Veo Lite` 嘴部夸张失真，口播永久只用 `omni_1_2_flash`；
      5. **RMS 真实声能起音校准（`rms > 0.025` 防微弱吸气误判）+ `0.24s` 电影开场呼吸**：`faster-whisper(vad_filter=False)` 会把第 0 字错标为 `0.00s`；必须用 `rms > 0.025` 过滤微弱换气声精准抓开口瞬间，配合开场 `0.24s` 微笑眼神呼吸（字幕与标题牌同步延后 `0.24s`）；
      6. **单遍全局对称锚点 C¹ 曲线 + 中文数字归一化（EP08 实测中位误差仅 `3.8ms`！）**：`sync_flow_onetake.py` 内置 `norm_cn_nums` 自动把阿拉伯数字（`160`/`515`）归一化为中文数字（`一百六`/`五百一十五`），防止数字句漏配锚点；用 `ffprobe` 实测全局时长校准 `real_fps`，在全局连续一镜到底时间轴上汇总 `220+` 单字拼音锚点，使用**前向+后向对称投影 C¹ 高斯平滑**，确保全片每段中位误差 `< 8ms`、峰值速率平滑无抽筋；
-     7. **🚨 多代 `i2v` 接龙防绿偏/色温滚雪球铁律（v5.4.0 血泪新增，双保险根治！）**：
-        - **病因**：Google Flow 导出的 MP4 带分裂色彩标签（`color_space=smpte170m (BT.601)` + `color_primaries=bt709`），每经过一次 `MP4 → 抽 PNG → 上传 i2v → 重编码` 就会偷加一次绿偏（单跳 `G +3.6 / R-G -3.5`），6 代接龙累积后 10 秒往后整个人像明显发绿发灰！
-        - **双保险铁律**：
-          1. **源头阻断**：每次抽完 `end_pk.png` 传回 Flow 之前，必须跑 `uv run --with opencv-python-headless --with numpy python3 ./scripts/color_lock_onetake.py image --ref p1_anchor.png --src end_pk.png --out end_pk.png` 把末帧锚定回 `P1` 暖金色温分布，彻底切断多代复印偏色滚雪球；
-          2. **母带终锁**：合成前再对整条 50 秒同步视频跑一遍 `./scripts/color_lock_onetake.py video --in synced.mp4 --out synced.mp4`（CIE Lab 逐帧平滑锚定回 `0–9.5s` 基准并显式写入 `-colorspace bt709 -color_primaries bt709 -color_trc bt709`），并用 RGB 实测校验全片 `R-G` 与 `Sat` 波动 `≤ ±1.5` 后再进 4 核合成！
+     7. **🚨 真·BT.709 广电色彩零失真 + 母片绝对锁色铁律（v5.7.0 根治 EP08/09/10 首帧发绿发闷双元凶！）**：
+        - **双病因**：① Google Flow `Omni 1.2 Flash` 导出的 MP4 自带 `smpte170m`（BT.601）轻度偏绿（连第 1 段 `P1` 刚出炉 `R-G` 就掉 `-2.4`），旧脚本错把已偏绿的 `P1` 当锁色锚点；② 更致命的是，FFmpeg 合成脚本里的 `overlay=0:0:shortest=1,format=yuv420p` 与 rawvideo 管道默认用 **BT.601** 矩阵转码却只打了 `-colorspace bt709` 元数据标签，造成 **BT.601 像素套 BT.709 标签**，直接把粉润暖棕旋转成**橄榄绿/发灰发黄**（`R-G` 从 `30.3` 暴跌到 `19.5–22.4`）！
+        - **三道铁律彻底根治**：
+          1. **首帧与源头绝对锚定**：每次抽完 `end_pk.png` 传回 Flow 之前，**必须以老板钦定的 `./assets/奶糖丸子头版.jpg`（A 光学精修母版）为唯一 `--ref`**：`uv run --with opencv-python-headless --with numpy python3 ./scripts/color_lock_onetake.py image --ref ./assets/奶糖丸子头版.jpg --src end_pk.png --out end_pk.png`；
+          2. **全片母片绝对锁色（含 `P1` 自身！）**：调 `sync_flow_onetake.py` 时必传 **`--ref-image ./assets/奶糖丸子头版.jpg`**（或对成片跑 `color_lock_onetake.py video --ref-image ./assets/奶糖丸子头版.jpg`），从 `t=0.000s` 起将全片 100% 拉回母版粉润暖金真色彩，且所有 rawvideo 管道强制附加 `-vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709:flags=accurate_rnd,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709`；
+          3. **合成器真 RGB + 显式 BT.709 矩阵红线**：4 核合成最终压制严禁裸写 `overlay=0:0:shortest=1,format=yuv420p`！**必须写作**：`"[0:v]scale=in_color_matrix=bt709:flags=accurate_rnd,format=rgb24,eq=contrast=1.02:saturation=1.03:brightness=0.003,unsharp=5:5:0.35,noise=alls=2:allf=t+u[bg];[bg][1:v]overlay=0:0:shortest=1:format=rgb,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd,format=yuv420p[vout]"`，确保母带终版与母版零色差（`ΔE < 0.5`）！
      8. **广播级微音效 + 电影光学微反差**：4 张知识卡切换加 `-21 dB` 轻柔玻璃钟声 + 片尾盖章 `-17 dB` 温润印章低音（`-14 LUFS`），人像层加 `eq=contrast=1.03:saturation=1.04:brightness=0.005,unsharp=5:5:0.35,noise=alls=2:allf=t+u`。
 2. **🥈 备选兜底引擎（仅用户点名用可灵、或 Flow 积分耗尽/服务异常时切回）—— 可灵 VIP 1080p 清洁 CDN 零水印熔断版**：
    - 原声先经 `ffmpeg -af "volume=-4dB" -ar 24000 -ac 1` 生成柔和驱动轨喂给可灵，配克制型神态提示词，必选 **`1080p VIP`**（按 `8 灵感值/秒` 计费），**严禁点击默认带水印下载按钮**；
@@ -166,7 +167,7 @@ description: >-
   0. **🔥 第 0 关 · 爆款封面「奶盐和朋友」同屏比对关（严禁丑封面放行！）**：把 4 张封面与 `奶盐和朋友` 爆款基准逐项核查——**头顶距画幅顶边是否 ≤ 6%（严禁上方大片空墙）？双肩背后是否塞满强故事性电影拼贴元素（地标/产品/数据箭头/图标，严禁单调灰蓝纯色背景）？人物是否带自然托腮/指点动作与场景轮廓光（严禁死板证件照）？大字是否用真特粗黑体 `-10°` 立体挤出 + 干墨飞溅红黑笔刷 + 零裁字零极限词？** 任一项不达标直接重做封面！
   1. **开场 2 秒与口型零偏差关**：抽帧检查 `first2s_12f.jpg`（`0.24s` 微笑呼吸 + 开口唇形精准对齐）+ 核查全局锚点统计（中位误差 `< 8ms`、零抢拍/零滞后/零抽筋）；
   2. **一镜到底全接点零跳帧关**：拼接全部段间交界前后 4 帧网格图（`joins_grid.jpg`），肉眼核验 0 头倾角跳变、0 溶叠重影；
-  3. **全片色温与肤色防绿偏关**：拼接 8 段色温对比带（`8segs_color.jpg`）+ 定量 RGB 实测校验（全片 `R-G` 与 `Sat` 波动 `≤ ±2.0`），确保片头到片尾 0 绿偏、0 亮度断层；
+  3. **全片首帧真色彩与防绿偏绝对红线关（v5.7.0 升级硬门槛！）**：对**最终压出的成品 MP4（绝不只测中间文件！）**抽取首帧与 8 段色温带（`8segs_color.jpg`）跑定量 RGB/Lab 实测，**必须同时满足：① 全片与首帧 `R-G ≥ 27.5` 且 `Lab_a ≥ 134.8`（贴合 A 光学精修母版 `R-G=30.3, a=136.4`）；② 8 段间 `R-G` 波动 `≤ ±1.8`**！凡出现 BT.601 矩阵偏绿（`R-G < 27.5` 或 `Lab_a < 134.8`）一律当场打回重压！
   4. **动态代码视频丰富度与高级感关**：逐格抽查 `16frames_master.jpg` + 小电影关键帧，确认**每 2 秒画面有明显动态变化（数字滚动/SVG 自绘曲线/荧光笔/视频 B-Roll）而非死板静态 PPT**、圆洞人像居中无黑边无削顶、零文字重叠遮挡、零第三方水印；
   5. **双耳全片音字终检关**：截取 `first18s / mid20s / outro18s` WAV 用 `read_file` 全程实听，确认 100% 奶糖清甜台湾腔（`F0 ≥ 205 Hz`）、0 吞字、0 错音、BGM 动态推升与人声层次通透！
 
