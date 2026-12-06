@@ -198,6 +198,8 @@ def main():
     ap.add_argument("--hi-fps", type=int, default=48)
     ap.add_argument("--max-speed", type=float, default=1.45)
     ap.add_argument("--no-color-lock", action="store_true")
+    ap.add_argument("--allow-closed-mouth", action="store_true", help="Bypass closed-mouth ventriloquist pre-flight gate")
+    ap.add_argument("--head2s-max-ms", type=float, default=45.0, help="Hard max lip-sync error allowed in first 2.5s (ms)")
     args = ap.parse_args()
 
     cfg = json.loads(Path(args.manifest).read_text())
@@ -246,8 +248,38 @@ def main():
         ], check=True)
         total_fl = probe_vid_dur(raw_one)
 
+        # 1.5 Pre-flight Closed-Mouth Ventriloquist Gate (v5.8.1: catches Flow clips speaking with sealed lips!)
+        for idx, c in enumerate(cfg["clips"]):
+            cp = trimmed[idx]
+            raw_a = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(cp), "-vn", "-ar", "16000", "-ac", "1", "-f", "f32le", "-"])
+            aud_a = np.frombuffer(raw_a, dtype=np.float32)
+            cap = cv2.VideoCapture(str(cp))
+            cfps = cap.get(cv2.CAP_PROP_FPS) or 24.0
+            mframes = []
+            while True:
+                ok, fr = cap.read()
+                if not ok: break
+                fh, fw = fr.shape[:2]
+                mframes.append(cv2.cvtColor(fr[int(fh * 0.42):int(fh * 0.54), int(fw * 0.45):int(fw * 0.55)], cv2.COLOR_BGR2GRAY).astype(np.float32))
+            cap.release()
+            consec_bad = 0
+            bad_spans = []
+            for t0 in np.arange(0.0, max(0.0, len(mframes) / cfps - 0.25), 0.5):
+                a0, a1 = int(t0 * 16000), min(len(aud_a), int((t0 + 0.5) * 16000))
+                rms_v = float(np.sqrt(np.mean(aud_a[a0:a1] ** 2))) if a1 > a0 else 0.0
+                f0, f1 = int(t0 * cfps), min(len(mframes) - 1, int((t0 + 0.5) * cfps))
+                mot_v = float(np.mean([float(np.mean(np.abs(mframes[k + 1] - mframes[k]))) for k in range(f0, max(f0, f1))])) if f1 > f0 else 0.0
+                if rms_v > 0.035 and mot_v < 1.35:
+                    consec_bad += 1
+                    if consec_bad >= 2:
+                        bad_spans.append(f"{t0 - 0.5:.1f}-{t0 + 0.5:.1f}s (rms={rms_v:.3f}, mot={mot_v:.2f})")
+                else:
+                    consec_bad = 0
+            if bad_spans and not args.allow_closed_mouth:
+                raise RuntimeError(f"CLOSED-MOUTH VENTRILOQUIST GATE FAILED on clip {c.get('id', idx)}: {', '.join(bad_spans)}. Regenerate this Flow clip!")
+
         # 2. Global single-char pinyin anchors across all windows
-        g_raw = [(0.0, 0.0)]
+        g_matched = []
         for w in cfg["windows"]:
             ci = int(w["clip_idx"])
             sub_s = float(w.get("sub_start", 0.0))
@@ -256,8 +288,19 @@ def main():
             ai_ch, _, _ = extract_chars_rms(model, cin_wav, ss=float(w["ai_start"]), dur=float(w["ai_end"]) - float(w["ai_start"]))
             fl_ch, _, _ = extract_chars_rms(model, raw_one, ss=fl_off, dur=sub_e - sub_s)
             pts, _, _ = match_window(ai_ch, fl_ch, float(w["ai_start"]), fl_off, w["id"])
-            g_raw.extend(pts)
-        g_raw.append((total_dur, total_fl))
+            g_matched.extend(pts)
+
+        # v5.8.1 ZERO-PRE-ROLL-CLIFF FIX:
+        # Never blindly pin (0.0, 0.0) when Flow P1 has a longer silent pre-roll than AI lead_in (e.g. 1.30s vs 0.24s)!
+        # Pinning (0.0, 0.0) created a 5x impossible jump that max_speed clamped into a 300-700ms lag across the first 2 seconds
+        # AND dragged Frame 0 onto mid-blink frames! Start smoothly at ~1.2x leading directly into the very first spoken syllable:
+        if g_matched and g_matched[0][0] > 0.02 and g_matched[0][1] > g_matched[0][0] + 0.06:
+            ta0, tf0 = g_matched[0]
+            t_fl_start = max(0.0, tf0 - min(1.25 * ta0, ta0 + 0.12))
+            print(f"[HEAD-SYNC FIX] Trimmed silent Flow pre-roll: t_ai=0.000s -> t_fl={t_fl_start:.3f}s (first anchor {ta0:.3f}s -> {tf0:.3f}s)", flush=True)
+        else:
+            t_fl_start = 0.0
+        g_raw = [(0.0, t_fl_start)] + g_matched + [(total_dur, total_fl)]
 
         g_pts = [g_raw[0]]
         for ta, tf in g_raw[1:]:
@@ -303,8 +346,17 @@ def main():
         for f in range(1, n_out):
             if sm_c[f] < sm_c[f - 1]: sm_c[f] = sm_c[f - 1]
         sm_c = np.clip(sm_c, 0.0, total_fl)
-        med_err = float(np.median([abs(np.interp(ta, t_grid, sm_c) - tf) * 1000.0 for ta, tf in g_pts[1:-1]]))
-        print(f"GLOBAL CURVE: anchors={len(g_pts)} | median_lip_err={med_err:.1f}ms", flush=True)
+        errs_all = [(ta, tf, abs(np.interp(ta, t_grid, sm_c) - tf) * 1000.0) for ta, tf in g_pts[1:-1]]
+        med_err = float(np.median([e for _, _, e in errs_all]))
+        p95_err = float(np.percentile([e for _, _, e in errs_all], 95))
+        head_errs = [(ta, tf, e) for ta, tf, e in errs_all if ta <= 2.5]
+        head_max = max((e for _, _, e in head_errs), default=0.0)
+        print(f"GLOBAL CURVE: anchors={len(g_pts)} | median_lip_err={med_err:.1f}ms | head2s_max_err={head_max:.1f}ms | p95_err={p95_err:.1f}ms", flush=True)
+        if head_max > args.head2s_max_ms:
+            for ta, tf, e in head_errs:
+                if e > 25.0:
+                    print(f"  [HEAD-ERR] t_ai={ta:.3f}s target_fl={tf:.3f}s mapped_fl={np.interp(ta, t_grid, sm_c):.3f}s err={e:.1f}ms", flush=True)
+            raise RuntimeError(f"HEAD-2S LIP-SYNC HARD GATE FAILED: head2s_max_err={head_max:.1f}ms > {args.head2s_max_ms:.1f}ms!")
 
         # 5. Stream synced 30fps video (+ TRUE BT.709 matrix & Master-Anchor CIE Lab color-lock!)
         pre_v = tmp_p / "pre_color.mp4"
