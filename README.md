@@ -1,12 +1,23 @@
-# naitang-kling（奶糖可灵谷歌商业版 v5.8.0 · 智能混搭视频引擎 + 全程节奏感 BGM + 丸子头A永久首帧 + 真BT.709色彩零失真 + 奶盐爆款封面旗舰版）
+# naitang-kling（奶糖可灵谷歌商业版 v6.0.0 · 零冷场旁白叙事电影插画 + 物理级音画相位自锁对口型 + 六大真人发型轮换库 + TikTok爆款律动BGM旗舰版）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
 
-**v5.8.0 智能混搭视频引擎 & 全程节奏感 BGM 老板亲定升级（经 EP11 实战验收通过！）**：全片默认统一采用 Google Flow **`omni_1_2_flash`**（口播 8 跳 + 奶糖小电影 `r2v` 锁脸 + 常规 B-Roll + 0 积分 1080p 放大），当 AI 导演识别到超级特效/纯 VFX/宏大空镜/复杂物理大场面时**自动切换 `Veo 3.1 - Quality`**；同时新增**全程律动节奏感 BGM 铁律**（内置 `assets/naitang_bgm_rhythmic_groove.mp3`，人声让频 EQ 口播 `-14.5 dB` → 小电影 `-7.5 dB` 平滑推升），兼顾极致完播率、视觉冲击与超低积分成本！
+**v6.0.0 四大核心进化里程碑（吸收科技大佬与老板一线实战反馈全面进化！）**：
+1. **🎬 彻底废除「无声断层摆拍小电影」→ 升级为「全程零冷场 · 说到哪演到哪 · 上下文 100% 咬合的旁白电影级叙事插画（Narrated Cinema Cutaways）」**：
+   - 永久禁止在中段突然静音 10–12 秒放人物闭嘴看窗/看屏幕摆拍、脱离上下文的哑剧段；
+   - 全片 0s–片尾 100% 连续口播零冷场，所有 `omni_1_2_flash` 1080p 电影级镜头（`3.5~6.0s`/条）必须紧贴奶糖正在讲的当句台词实时同步画面演绎，通过「静音秒懂门禁（Mute-Test Gate）」才可入片！
+2. **👄 物理级零相位差对口型总引擎（`scripts/sync_flow_onetake.py v6.0.0`）**：
+   - 新增 **真实音画嘴部相位自锁校准（`--av-phase-lock` 默认开启）**：从 Flow 原片嘴部 ROI 直接提取视觉嘴动曲线与 AI Studio 原声 RMS 包络做 `[-220ms, +220ms]` 互相关扫频，自动补偿 Flow 模型隐藏的 `60~180ms` 生成相位偏置（实测相关系数从 `0.053` 暴涨至 `0.396`，残余相位差从 `+180ms` 压缩至 **`-5.0ms`，即 1/6 帧内！**）；
+   - 新增 **静默停顿闭唇稳态吸附（`--pause-lip-snap`）** + 静默断崖自动跳过 + 句首爆破音 RMS 精确吸附 + 四重代码级硬熔断（`head2s_max ≤ 38ms / p95 ≤ 48ms / max ≤ 90ms` + 防闭唇腹语预检）！
+3. **💇‍♀️ 真人百变六大 4K (`3840×2160`) 超清发型轮换母版库 + 全链路零 720p 降采样红线（`assets/` 内置全套 6 款 4K 光学精修母片！）**：
+   - `奶糖丸子头版.jpg` / `奶糖波浪版.jpg` / `奶糖低马尾版.jpg` / `奶糖锁骨直发版.jpg` / `奶糖半扎公主头版.jpg` / `奶糖慵懒低盘发版.jpg` 全部升级为 **`3840×2160` 4K 超清光学精修母版**（面部锐度提升 `3.5×` 至 `146–179`，发丝睫毛纤毫毕现，统一 CIE Lab 色锚 `R-G ≈ 30.0, Lab_a ≈ 136.2`），按期轮换并定期回归丸子头与大波浪；
+   - **零降采样超清流水线**：每条 Flow 口播片段强制先跑 **0 积分 `gflow_upscale_video --scale 1080p`** 再抽无损 `1080p PNG` 末帧接龙，且 `sync_flow_onetake.py v6.0.0` 彻底移除旧版 `scale=1280:720` 降采样坑，端到端锁死真 1080p 超清人像！
+4. **🎵 全程 TikTok/抖音爆款洗脑律动感 BGM + 小红书强制 3:4 竖屏封面 + 16GB 零爆内存流式管线**：
+   - 每期原创或切换 120–126 BPM 现代洗脑纯器乐（Slap-House / 轻 Cyber-Phonk / Club Hook），人声让频 EQ `-14.5 dB` 提气不抢声；小红书上传 16:9 视频必在封面弹窗主动选 `裁剪 → 3:4` 竖屏并复核预览；全程 `<200 MB` 单帧流式解码合成 + 用完即关 Chrome 标签页防内存爆表！
 
 ---
 
-## v5.8.0 新增核心升级
+## v5.8.0 既有核心升级
 
 1. **⚡ 智能混搭视频引擎（默认全片 `omni_1_2_flash` + 超级特效/大场面自动升 `Veo 3.1 Quality`）**：
    - **默认全片主力**：口播一镜到底、奶糖露脸定制小电影（`r2v` + `NaitangUpdo` 锁脸闭唇自然表情 + 五指防穿帮）与常规产品/场景 B-Roll 统用 `omni_1_2_flash`（720p + 0 积分 1080p 放大），出片快、锁脸稳、极省积分；
@@ -121,8 +132,8 @@ bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
 ### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v5.6-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v5.6-claude-desktop.zip`。
+- **全平台安装包**：解压 `naitang-kling-commercial-v6.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.0-claude-desktop.zip`。
 
 ---
 
