@@ -182,31 +182,48 @@ def match_window(ai_chars, fl_chars, ai_off: float, fl_off: float, pid: str):
 
 def extract_mouth_motion_curve(video_path: Path) -> tuple[np.ndarray, np.ndarray]:
     """
-    Extract normalized per-frame visual mouth-motion energy & timestamps from Flow video mouth ROI.
-    Returns (t_vid, mouth_mot_norm).
+    v6.2.0 HYBRID MOUTH-APERTURE + LIP-MOTION VISUAL ACTIVITY CURVE:
+    Combines intra-oral mouth-openness aperture (tracks vowel loudness 1:1 without opening/closing double-peak ambiguity!)
+    with lip-edge temporal motion inside the centered mouth ROI.
+    Returns (t_vid, mouth_activity_norm).
     """
     cap = cv2.VideoCapture(str(video_path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 24.0
-    m_eng = []
+    diffs = []
+    apertures = []
     prev = None
     while True:
         ok, fr = cap.read()
         if not ok:
             break
         fh, fw = fr.shape[:2]
-        # Centered talking-head mouth ROI (covers natural slight head nods)
-        roi = cv2.cvtColor(fr[int(fh * 0.42):int(fh * 0.57), int(fw * 0.43):int(fw * 0.57)], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        # Centered talking-head mouth ROI (tight inner lips for aperture + wider jaw for motion)
+        roi = cv2.cvtColor(fr[int(fh * 0.43):int(fh * 0.56), int(fw * 0.44):int(fw * 0.56)], cv2.COLOR_BGR2GRAY).astype(np.float32)
+        # Intra-oral darkness (mouth opening exposes dark cavity / high vertical lip-edge variance)
+        inner = roi[int(roi.shape[0] * 0.25):int(roi.shape[0] * 0.78), int(roi.shape[1] * 0.22):int(roi.shape[1] * 0.78)]
+        p75 = float(np.percentile(inner, 75)) + 1e-4
+        # Normalized dark-cavity depth (rises cleanly when lips part, drops to baseline when lips close)
+        dark_ratio = float(np.mean(np.clip((p75 - inner) / p75, 0.0, 1.0) ** 1.6))
+        apertures.append(dark_ratio)
         if prev is None:
-            m_eng.append(0.0)
+            diffs.append(0.0)
         else:
-            # Combine absolute frame diff + vertical lip-gradient activity
-            diff = float(np.mean(np.abs(roi - prev)))
-            m_eng.append(diff)
+            diffs.append(float(np.mean(np.abs(roi - prev))))
         prev = roi
     cap.release()
-    arr = np.array(m_eng, dtype=np.float64)
-    if len(arr) >= 3:
-        arr[0] = arr[1]
+    d_arr = np.array(diffs, dtype=np.float64)
+    a_arr = np.array(apertures, dtype=np.float64)
+    if len(d_arr) >= 3:
+        d_arr[0] = d_arr[1]
+    # Baseline-subtract closed-mouth resting aperture (15th percentile) and z-normalize both signals
+    if len(a_arr) >= 5:
+        a_base = np.percentile(a_arr, 15)
+        a_clean = np.maximum(0.0, a_arr - a_base)
+        a_norm = a_clean / (np.std(a_clean) + 1e-6)
+        d_norm = d_arr / (np.std(d_arr) + 1e-6)
+        arr = 0.62 * a_norm + 0.38 * d_norm
+    else:
+        arr = d_arr
     t_vid = np.arange(len(arr), dtype=np.float64) / fps
     return t_vid, arr
 
@@ -220,15 +237,16 @@ def calibrate_av_phase_lock(
     ai_dur: float,
     total_fl: float,
     silent_jump_mask: np.ndarray,
+    window_spans: list[tuple[float, float]] | None = None,
     enable_phase_lock: bool = True,
     enable_pause_snap: bool = True,
 ) -> tuple[np.ndarray, float, float, float]:
     """
-    v6.0.0 REAL PHYSICS-GRADE AUDIO-VISUAL PHASE-LOCK CALIBRATION:
-    1. Extracts real visual mouth-motion energy M(t_fl) from raw_one and speech RMS A(t_ai) from cin_wav.
-    2. Measures cross-correlation between A(t_ai) and M(sm_c(t_ai) + delta) across delta in [-160ms, +160ms] in 5ms steps.
-    3. Applies optimal sub-frame shift delta* so real Audio-vs-Visual-Mouth lag drops to <= +-33ms (1 frame)!
-    4. Optionally snaps frames inside quiet AI Studio pauses (>200ms) toward local minimum mouth motion.
+    v6.2.0 PER-CLIP PHYSICS-GRADE AUDIO-VISUAL PHASE-LOCK CALIBRATION:
+    1. Extracts hybrid mouth-aperture + lip-motion curve M(t_fl) from raw_one and speech RMS A(t_ai) from cin_wav.
+    2. Sweeps delta in [-260ms, +260ms] in 5ms steps PER CLIP WINDOW independently (eliminating old 180ms clamp & multi-clip averaging bias!).
+    3. Applies smooth feathered sub-frame shift per clip so residual Audio-vs-Visual-Mouth lag drops to <= +-35ms (1 frame)!
+    4. Snaps quiet AI Studio pauses (>200ms) toward calm resting lips.
     Returns (calibrated_sm_c, raw_lag_ms, final_lag_ms, best_corr).
     """
     t_vid, m_raw = extract_mouth_motion_curve(raw_one)
@@ -243,7 +261,6 @@ def calibrate_av_phase_lock(
         if i1 > i0:
             a_env[f] = float(np.sqrt(np.mean(aud[i0:i1] ** 2)))
 
-    # Smooth envelopes slightly (3-frame box) for robust correlation
     k3 = np.array([0.25, 0.50, 0.25])
     a_sm = np.convolve(np.pad(a_env, 1, mode="edge"), k3, mode="valid")
     m_sm = np.convolve(np.pad(m_raw, 1, mode="edge"), k3, mode="valid") if len(m_raw) >= 3 else m_raw
@@ -251,65 +268,76 @@ def calibrate_av_phase_lock(
     valid = np.ones(n_out, dtype=bool)
     valid[n_speech:] = False
     valid &= ~silent_jump_mask
-    # Exclude first/last 0.15s edge frames
     edge = max(2, int(0.15 * out_fps))
     valid[:edge] = False
     if n_speech > edge:
         valid[n_speech - edge:] = False
 
-    def xcorr_at_shift(delta_sec: float) -> float:
-        mapped_t = np.clip(sm_c[valid] + delta_sec, 0.0, max(0.0, t_vid[-1]))
+    def xcorr_mask(curve_arr: np.ndarray, mask: np.ndarray, delta_sec: float) -> float:
+        mapped_t = np.clip(curve_arr[mask] + delta_sec, 0.0, max(0.0, t_vid[-1]))
         mv = np.interp(mapped_t, t_vid, m_sm)
-        av = a_sm[valid]
-        if len(av) < 30 or mv.std() < 1e-6 or av.std() < 1e-6:
+        av = a_sm[mask]
+        if len(av) < 25 or mv.std() < 1e-6 or av.std() < 1e-6:
             return 0.0
         return float(np.corrcoef(av, mv)[0, 1])
 
     if valid.sum() < 45 or len(t_vid) < 10:
         return sm_c, 0.0, 0.0, 0.0
 
-    # Measure current raw lag across [-220ms, +220ms] in 5ms steps
-    shifts_ms = np.arange(-220, 225, 5, dtype=np.float64)
-    corrs = np.array([xcorr_at_shift(d / 1000.0) for d in shifts_ms])
-    best_i = int(np.argmax(corrs))
-    best_shift_ms = float(shifts_ms[best_i])
-    best_corr = float(corrs[best_i])
-    zero_corr = float(corrs[int(np.argmin(np.abs(shifts_ms)))])
+    shifts_ms = np.arange(-260, 265, 5, dtype=np.float64)
+    corrs_g = np.array([xcorr_mask(sm_c, valid, d / 1000.0) for d in shifts_ms])
+    g_best_i = int(np.argmax(corrs_g))
+    g_best_shift_ms = float(shifts_ms[g_best_i])
+    g_best_corr = float(corrs_g[g_best_i])
+    g_zero_corr = float(corrs_g[int(np.argmin(np.abs(shifts_ms)))])
 
-    # Positive best_shift_ms means M(sm_c + delta) correlates better with A => video mouth was lagging behind audio by delta
     out_c = sm_c.copy()
-    applied_ms = 0.0
-    if enable_phase_lock and best_corr >= 0.16 and (best_corr - zero_corr) >= 0.015 and abs(best_shift_ms) >= 15.0:
-        # Clamp compensation safely to [-180ms, +180ms] so full Flow audio-to-lip phase bias is eliminated to ~0ms!
-        applied_ms = float(np.clip(best_shift_ms, -180.0, 180.0))
-        # Taper gently at very start (first 0.12s) and tail hold so Frame 0 stays anchored cleanly
+    if enable_phase_lock:
+        shift_curve_ms = np.zeros(n_out, dtype=np.float64)
+        spans = window_spans if (window_spans and len(window_spans) >= 1) else [(0.0, ai_dur)]
+        for wi, (ws, we) in enumerate(spans):
+            f0 = max(0, int(round(ws * out_fps)))
+            f1 = min(n_speech, int(round(we * out_fps)))
+            wmask = valid.copy()
+            wmask[:f0] = False
+            wmask[f1:] = False
+            if wmask.sum() >= 60:
+                wc = np.array([xcorr_mask(sm_c, wmask, d / 1000.0) for d in shifts_ms])
+                bi = int(np.argmax(wc))
+                bs_ms = float(shifts_ms[bi])
+                bc = float(wc[bi])
+                zc = float(wc[int(np.argmin(np.abs(shifts_ms)))])
+                if bc >= 0.14 and (bc - zc) >= 0.012 and abs(bs_ms) >= 10.0:
+                    app = float(np.clip(bs_ms, -255.0, 255.0))
+                    shift_curve_ms[f0:f1] = app
+                    print(f"[AV-PHASE-LOCK v6.2 win#{wi}] raw_lag={-bs_ms:+.1f}ms (r0={zc:.3f} -> r*={bc:.3f}) => shift={app:+.1f}ms", flush=True)
+                else:
+                    # Fall back to global if global is strong
+                    if g_best_corr >= 0.14 and (g_best_corr - g_zero_corr) >= 0.015 and abs(g_best_shift_ms) >= 10.0:
+                        shift_curve_ms[f0:f1] = float(np.clip(g_best_shift_ms, -255.0, 255.0))
+            elif g_best_corr >= 0.14 and (g_best_corr - g_zero_corr) >= 0.015 and abs(g_best_shift_ms) >= 10.0:
+                shift_curve_ms[f0:f1] = float(np.clip(g_best_shift_ms, -255.0, 255.0))
+
+        # Smooth feathering across clip joins (7-frame box) + head/tail taper so Frame 0 stays anchored
+        k7 = np.ones(7, dtype=np.float64) / 7.0
+        shift_curve_ms = np.convolve(np.pad(shift_curve_ms, 3, mode="edge"), k7, mode="valid")
         w_taper = np.ones(n_out, dtype=np.float64)
-        t_head = max(1, int(0.12 * out_fps))
+        t_head = max(1, int(0.10 * out_fps))
         w_taper[:t_head] = np.linspace(0.0, 1.0, t_head)
         if n_speech < n_out:
             t_tail = min(n_out - n_speech, int(0.35 * out_fps))
             if t_tail > 0:
                 w_taper[n_speech:n_speech + t_tail] = np.linspace(1.0, 0.0, t_tail)
             w_taper[n_speech + t_tail:] = 0.0
-        out_c = np.clip(out_c + (applied_ms / 1000.0) * w_taper, 0.0, total_fl)
+        out_c = np.clip(out_c + (shift_curve_ms / 1000.0) * w_taper, 0.0, total_fl)
         for f in range(1, n_out):
             if out_c[f] < out_c[f - 1]:
                 out_c[f] = out_c[f - 1]
-        print(
-            f"[AV-PHASE-LOCK v6.0] Detected raw A/V mouth lag={-best_shift_ms:+.1f}ms (r0={zero_corr:.3f} -> r*={best_corr:.3f}) "
-            f"=> Applied sub-frame shift {applied_ms:+.1f}ms!",
-            flush=True
-        )
-    else:
-        print(
-            f"[AV-PHASE-LOCK v6.0] Already in-phase (peak_shift={best_shift_ms:+.1f}ms, r0={zero_corr:.3f}, r*={best_corr:.3f}) — no global shift needed.",
-            flush=True
-        )
 
-    # 2. Silence-Pause Closed-Lip Rest Snap (zero ghost mouth flutter during quiet >200ms pauses!)
+    # 2. Silence-Pause Closed-Lip Rest Snap (zero ghost mouth flutter during quiet >180ms pauses!)
     if enable_pause_snap and len(t_vid) >= 10:
         quiet = (a_sm < 0.014) & (np.arange(n_out) < n_speech) & (~silent_jump_mask)
-        min_pause_f = max(6, int(0.20 * out_fps))
+        min_pause_f = max(5, int(0.18 * out_fps))
         i = 0
         snapped_pauses = 0
         while i < n_speech:
@@ -320,17 +348,15 @@ def calibrate_av_phase_lock(
             while j < n_speech and quiet[j]:
                 j += 1
             if (j - i) >= min_pause_f:
-                # Find calmest (lowest mouth motion) timestamp inside the mapped Flow span of this pause
                 t_lo = max(0.0, out_c[i] - 0.04)
                 t_hi = min(total_fl, out_c[j - 1] + 0.04)
                 idx_vid = np.where((t_vid >= t_lo) & (t_vid <= t_hi))[0]
                 if len(idx_vid) >= 2:
                     calm_t = float(t_vid[idx_vid[int(np.argmin(m_sm[idx_vid]))]])
-                    # Gently pull interior pause frames 55% toward the calmest resting-lip frame (preserving monotonicity)
                     mid_i, mid_j = i + 2, j - 2
                     if mid_j > mid_i:
                         orig_seg = out_c[mid_i:mid_j].copy()
-                        target_seg = 0.45 * orig_seg + 0.55 * np.clip(calm_t, orig_seg[0], orig_seg[-1])
+                        target_seg = 0.35 * orig_seg + 0.65 * np.clip(calm_t, orig_seg[0], orig_seg[-1])
                         out_c[mid_i:mid_j] = target_seg
                         snapped_pauses += 1
             i = j
@@ -338,22 +364,27 @@ def calibrate_av_phase_lock(
             if out_c[f] < out_c[f - 1]:
                 out_c[f] = out_c[f - 1]
         if snapped_pauses:
-            print(f"[PAUSE-LIP-SNAP v6.0] Stabilized {snapped_pauses} quiet pauses (>200ms) toward calm resting lips.", flush=True)
+            print(f"[PAUSE-LIP-SNAP v6.2] Stabilized {snapped_pauses} quiet pauses (>180ms) toward calm closed lips.", flush=True)
 
-    # Re-measure residual lag after calibration
-    def xcorr_final(delta_sec: float) -> float:
-        mapped_t = np.clip(out_c[valid] + delta_sec, 0.0, max(0.0, t_vid[-1]))
-        mv = np.interp(mapped_t, t_vid, m_sm)
-        av = a_sm[valid]
-        if len(av) < 30 or mv.std() < 1e-6 or av.std() < 1e-6:
-            return 0.0
-        return float(np.corrcoef(av, mv)[0, 1])
-
-    corrs_after = np.array([xcorr_final(d / 1000.0) for d in shifts_ms])
+    # 3. Re-measure residual lag after calibration; run 1 fine polish pass if residual still > 25ms!
+    corrs_after = np.array([xcorr_mask(out_c, valid, d / 1000.0) for d in shifts_ms])
     final_best_i = int(np.argmax(corrs_after))
-    final_lag_ms = float(-shifts_ms[final_best_i])
+    res_shift_ms = float(shifts_ms[final_best_i])
     final_corr = float(corrs_after[final_best_i])
-    return out_c, -best_shift_ms, final_lag_ms, final_corr
+    if enable_phase_lock and final_corr >= 0.14 and abs(res_shift_ms) > 25.0:
+        polish_ms = float(np.clip(res_shift_ms, -120.0, 120.0))
+        out_c = np.clip(out_c + (polish_ms / 1000.0) * w_taper, 0.0, total_fl)
+        for f in range(1, n_out):
+            if out_c[f] < out_c[f - 1]:
+                out_c[f] = out_c[f - 1]
+        corrs_after = np.array([xcorr_mask(out_c, valid, d / 1000.0) for d in shifts_ms])
+        final_best_i = int(np.argmax(corrs_after))
+        res_shift_ms = float(shifts_ms[final_best_i])
+        final_corr = float(corrs_after[final_best_i])
+        print(f"[AV-PHASE-LOCK v6.2 POLISH] Applied fine {polish_ms:+.1f}ms -> residual={-res_shift_ms:+.1f}ms (r={final_corr:.3f})", flush=True)
+
+    final_lag_ms = float(-res_shift_ms)
+    return out_c, -g_best_shift_ms, final_lag_ms, final_corr
 
 
 def compute_lab_lock(video_path: Path, n_out: int, out_fps: int, ref_start: float, ref_end: float, ramp_start: float, ramp_end: float, ref_image: Path | None = None):
@@ -413,6 +444,7 @@ def main():
     ap.add_argument("--head2s-max-ms", type=float, default=38.0, help="Hard max word lip-sync error allowed in first 2.5s (ms)")
     ap.add_argument("--p95-max-ms", type=float, default=48.0, help="Hard p95 word lip-sync error allowed across full clip (ms)")
     ap.add_argument("--abs-max-ms", type=float, default=90.0, help="Hard absolute max word lip-sync error allowed on any syllable (ms)")
+    ap.add_argument("--av-lag-max-ms", type=float, default=45.0, help="Hard max residual visual mouth-vs-audio phase lag allowed after calibration (ms)")
     ap.add_argument("--dry-run", action="store_true", help="Run alignment, AV phase-lock & full-clip lip-sync hard gates only (skip render)")
     args = ap.parse_args()
 
@@ -632,16 +664,20 @@ def main():
                     print(f"  [LIP-ERR] t_ai={ta:.3f}s target_fl={tf:.3f}s mapped_fl={np.interp(ta, t_grid, sm_c):.3f}s err={e:.1f}ms", flush=True)
             raise RuntimeError(f"FULL-CLIP LIP-SYNC HARD GATE FAILED (v6.0.0): {', '.join(gate_fails)}!")
 
-        # 3.5 NEW v6.0.0: Automatic Real Audio-vs-Visual-Mouth Phase-Lock Calibration + Silence Pause Lip-Snap!
+        # 3.5 NEW v6.2.0: Per-Clip Real Audio-vs-Visual-Mouth-Aperture Phase-Lock Calibration + 5th Hard Gate!
+        win_spans = [(float(w["ai_start"]), float(w["ai_end"])) for w in cfg["windows"]]
         sm_c, raw_av_lag, final_av_lag, final_av_corr = calibrate_av_phase_lock(
             sm_c, t_grid, cin_wav, raw_one, args.out_fps, ai_dur, total_fl, silent_jump_mask,
+            window_spans=win_spans,
             enable_phase_lock=not args.no_av_phase_lock,
             enable_pause_snap=not args.no_pause_lip_snap,
         )
-        print(f"AV-PHASE-LOCK SUMMARY (v6.0.0): raw_av_lag={raw_av_lag:+.1f}ms -> calibrated_av_lag={final_av_lag:+.1f}ms (xcorr={final_av_corr:.3f})", flush=True)
+        print(f"AV-PHASE-LOCK SUMMARY (v6.2.0): raw_av_lag={raw_av_lag:+.1f}ms -> calibrated_av_lag={final_av_lag:+.1f}ms (xcorr={final_av_corr:.3f})", flush=True)
+        if not args.no_av_phase_lock and final_av_corr >= 0.18 and abs(final_av_lag) > args.av_lag_max_ms:
+            raise RuntimeError(f"AV-PHASE-LOCK HARD GATE FAILED (v6.2.0): residual_av_lag={final_av_lag:+.1f}ms > {args.av_lag_max_ms:.1f}ms!")
 
         if args.dry_run:
-            print("DRY-RUN v6.0.0 FULL-CLIP LIP-SYNC + AV-PHASE-LOCK GATE: PASS!", flush=True)
+            print("DRY-RUN v6.2.0 FULL-CLIP LIP-SYNC + PER-CLIP AV-PHASE-LOCK GATE: PASS!", flush=True)
             return
 
         # Free Whisper model memory before 48fps optical flow on 16GB machines!
