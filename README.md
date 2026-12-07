@@ -1,10 +1,20 @@
-# naitang-kling（奶糖可灵谷歌商业版 v6.5.0 · 四合一混合素材 & Claude Fable 5.2 无限制引流特效 + 1.10×轻快提速 & ±35ms防跳字毫秒三同步 + 百变穿搭凸显G罩杯4K母片 + 25基因活体封面总导演 + 奶盐极简钩子5话题 + jeniuscodexcomputeruse极速四端发布旗舰版）
+# naitang-kling（奶糖可灵谷歌商业版 v6.6.0 · EP27复盘五条永久铁律焊死版 + 四合一混合动态电影特效 + 1.10×提速 & +75ms零帧差锁嘴型 + 百变穿搭凸显G罩杯4K母片 + 25基因活体封面 + 奶盐极简钩子5话题 + jeniuscodexcomputeruse极速四端发布旗舰版）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
 
 ---
 
-## 🔥 v6.5.0 七大旗舰实战进化里程碑（经《奶糖拆生意》与《总裁陛下》EP01–EP27 全网打磨定版！）
+## 🚨 v6.6.0 最高优先级升级：EP27 复盘「五条永久红线铁律」代码级焊死（开工必读 · 交片必逐条附「已检查 / 结果」！）
+
+1. **口型必须同步（严禁声音比嘴型早或晚两三帧）**：`scripts/sync_flow_onetake.py v6.6.0` 默认开启 `--visual-lead-ms 75.0`（2.25帧）视觉张嘴前移补偿 + `[lead-35ms, lead+35ms]` 亚帧精细锁相，彻底消除 Flow 模型原生视觉张口滞后；交片前由 `scripts/boss_5_iron_gates.py audit` 导出 6 处起音 `[t-2f..t+2f]` 连续 5 帧核验条，确认发声当帧嘴已张开到位（偏差 `≤ ±1帧`）。
+2. **数字必须准确（每个数据必有权威出处 · 全片前后一致）**：开工前建立 `data_sources_ledger.json` 登记所有数字的一手官方原件 URL 与摘录；配音×字幕×动态卡片×封面四处数字与单位必须 100% 前后一致。
+3. **数字动画必须又快又准（配音念到数字时画面数字必须已经到位 · 严禁出现 `"0 亿"`）**：模板与代码门禁永久封杀从 `0` 起滚的慢速计数器动画；配音念到数字第 1 个字瞬间，画面上的完整目标数字必须已 100% 定格到位，严禁任何一帧出现 `"0 亿"`。
+4. **绝对不准造假（官方文件只能用真截图 · 名人照片只能用网上真实原图 · 一律不准 AI 合成）**：SEC 文件、财报、公告等官方文件**只能用官网/原 PDF 真截图**（严禁 HTML 伪造公文或 AI 合成假文件）；现实名人照片**只能用网上下载的真实摄影原图抠图合成**（严禁 AI 生图重绘假名人脸），由 `assets_provenance.json` 强制溯源校验。
+5. **字幕零错字（定稿原文强制回填 + 交片前逐字检查一遍）**：`scripts/boss_5_iron_gates.py align-subs` 强制将审定后的 `script.txt` 原文字符 1:1 映射回填到 Whisper 时间轴上（严禁裸用 ASR 识别字避免 `"造星舰"` 变 `"射星舰"`），交片前逐字比对并通读确保 0 错别字，并在交付报告顶部附上《五条永久铁律交片自检表》！
+
+---
+
+## 🔥 v6.5–v6.6 七大旗舰架构基线
 
 1. **🎬 每集强制「四合一混合素材」视觉轰炸 + ⚡ `Claude Fable 5.2 High` 无限制电影级引流特效引擎（内置 EP27 全套模板）**：
    - 彻底废除纯静态图片 PPT 干讲，也彻底清空“高奢风/粉系丝绸”等任何固定风格束缚！
@@ -53,8 +63,8 @@ cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.s
 
 ### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
 
-- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.5.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.5.0-claude-desktop.zip`。
+- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.6.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.6.0-claude-desktop.zip`。
 
 ---
 
@@ -75,7 +85,8 @@ naitang-kling/
 │       ├── replica_01..07_*.jpg & replica_landscape_*.jpg   # 9 张 100% 奶糖真脸横竖黄金基准样张
 │       └── gene_bank_25_archetypes/                         # G01..G25 全量 25 款无脸爆款骨架基因库
 ├── scripts/
-│   ├── sync_flow_onetake.py                                 # v6.5 主引擎：1.10x提速兼容 + ±35ms亚帧锁相 + 英文缩写展开 + 二次词级硬门禁
+│   ├── sync_flow_onetake.py                                 # v6.6 主引擎：+75ms视觉张嘴前移零帧差 + ±35ms亚帧锁相 + 英文缩写展开
+│   ├── boss_5_iron_gates.py                                 # v6.6 五条永久铁律代码级硬门禁 + 定稿字幕强制回填器 + 自检表生成器
 │   ├── color_lock_onetake.py                                # 多代 i2v 防绿偏双模式 CIE Lab 色彩锚定工具
 │   ├── sync_flow_to_aistudio.py                             # 单段/多段词级弹性对口型兼容引擎
 │   ├── align_and_verify_subs.py                             # faster-whisper 词级对轴与合成前防错轴门禁

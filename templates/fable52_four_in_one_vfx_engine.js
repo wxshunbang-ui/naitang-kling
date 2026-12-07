@@ -544,7 +544,8 @@
     dot.style.opacity = cp > 0 ? "1" : "0";
     const dp = seg(t, Q.near10 - .1, .3);
     pose($("mkt-drop"), dp * 3, "scale(" + outBack(dp).toFixed(4) + ")");
-    text($("mkt-num"), "~" + fmt.format(Math.round(1500 * outExpo(seg(t, Q.evap + .12, 1.0)) / 10) * 10));
+    // Iron Rule #3: target number is ALREADY 100% settled on screen when spoken (NEVER roll up from "0 亿"!)
+    text($("mkt-num"), "~1,500");
     shock(1624, 712, t, Q.plunge + .12, .6, 140, "255,70,40", 4);
     sparks(1680, 742, t, Q.plunge + .12, .6, 14, 77, "255,90,50", 300);
     shock(1700, 820, t, Q.evap + 1.05, .5, 150, "255,90,60", 3);
@@ -553,7 +554,8 @@
   function cut1b(t, age) {
     const p = outCubic(age / .45);
     pose($("c1b-deal"), p, "translateX(" + (-46 * (1 - p)) + "px)");
-    text($("deal-num"), (3.4 * outExpo(seg(t, Q.deal34 - .4, .9))).toFixed(1));
+    // Iron Rule #3: instant exact target value (zero "0.0 万亿" roll-up!)
+    text($("deal-num"), "3.4");
     const lp = seg(t, Q.allStock - .12, .35);
     pose($("deal-line"), lp, "translateX(" + (-14 * (1 - outCubic(lp))) + "px)");
     const ts = Q.allStock + .82, sp = seg(t, ts, .18);
@@ -589,17 +591,17 @@
     pose($("nexus"), np * 3, "scale(" + outBack(np).toFixed(4) + ")");
     zoom($("nexus"), 1.03 + .04 * age / 8.2, 50, 45);
     show($("nexus-cap"), seg(age, .5, .35)); show($("nexus-top"), seg(age, .5, .35));
-    // counters stay masked ("~??") until the voice starts each clause, and land on the spoken number
-    const r20 = seg(t, Q.t20in + .15, Math.max(.5, Q.t20 - Q.t20in)), r46 = seg(t, Q.t46in + .15, Math.max(.5, Q.t46 - Q.t46in + .05));
-    const v20 = 20 * outCubic(r20), v46 = 46.1 * outCubic(r46);
-    text($("eq-n-tsla"), r20 > 0 ? "~" + Math.round(v20) : "~??"); text($("eq-n-spcx"), r46 > 0 ? "~" + v46.toFixed(1) : "~??");
-    $("eq-n-tsla").parentElement.style.opacity = r20 > 0 ? "1" : ".42"; $("eq-n-spcx").parentElement.style.opacity = r46 > 0 ? "1" : ".42";
-    $("eq-tsla").querySelector(".slab p").style.opacity = seg(t, Q.t20in + .15, .3).toFixed(3);
-    $("eq-spcx").querySelector(".slab p").style.opacity = seg(t, Q.t46in + .15, .3).toFixed(3);
-    const bp = outCubic(seg(age, .45, .6));
+    // Iron Rule #3: exact target percentages already settled when spoken (zero 0% roll-up!)
+    const r20 = seg(t, Q.t20in - .1, .18), r46 = seg(t, Q.t46in - .1, .18);
+    const v20 = 20, v46 = 46.1;
+    text($("eq-n-tsla"), "~20"); text($("eq-n-spcx"), "~46.1");
+    $("eq-n-tsla").parentElement.style.opacity = (.55 + .45 * r20).toFixed(3); $("eq-n-spcx").parentElement.style.opacity = (.55 + .45 * r46).toFixed(3);
+    $("eq-tsla").querySelector(".slab p").style.opacity = "1";
+    $("eq-spcx").querySelector(".slab p").style.opacity = "1";
+    const bp = outCubic(seg(age, .25, .35));
     pose($("bars"), bp, "translateY(" + (26 * (1 - bp)) + "px)");
     $("bar-tsla").style.width = (v20 / 60 * 100).toFixed(3) + "%"; $("bar-spcx").style.width = (v46 / 60 * 100).toFixed(3) + "%";
-    text($("bar-v-tsla"), r20 > 0 ? "~" + Math.round(v20) + "%" : "—"); text($("bar-v-spcx"), r46 > 0 ? "~" + v46.toFixed(1) + "%" : "—");
+    text($("bar-v-tsla"), "~20%"); text($("bar-v-spcx"), "~46.1%");
     $("eq-foot").style.opacity = seg(t, Q.t46in + .3, .4).toFixed(3);
     // golden control conduits: thin to Tesla (20%), heavy to SpaceX (46.1%)
     const live = smooth(seg(age, .7, .5));
@@ -645,20 +647,21 @@
     const out = 1 - seg(t, sc.b - .2, .2);
     const p = outCubic(age / .45);
     pose($("c2a-vote"), p * out, "translateX(" + (-46 * (1 - p)) + "px)");
-    const lit = Math.max(1, Math.round(10 * seg(t, Q.classB + .3, Math.max(.3, Q.ten + .3 - Q.classB - .3))));
+    // Iron Rule #3: 10 votes, 83.7%, and 340亿 already settled at full accuracy (NEVER show "0" / "0.0" / "0 亿"!)
+    const lit = 10;
     $$("#pips i").forEach((el, i) => el.classList.toggle("on", i < lit));
-    text($("vote-n"), String(lit));
-    const rv = 83.7 * outExpo(seg(t, Q.v83 - .5, 1.0));
-    $("ring-arc").setAttribute("stroke-dasharray", rv.toFixed(2) + " 100"); $("ring-arc").style.opacity = rv > .4 ? "1" : "0";
-    text($("ring-num"), rv.toFixed(1));
-    show($("c2a-vote").querySelector(".ringrow"), .22 + .78 * seg(t, Q.v83 - .7, .35));
-    shock(136, 796, t, Q.v83 + .5, .6, 150, "255,207,107", 4);
-    const q = outCubic(seg(t, Q.onePct - .32, .45));
+    text($("vote-n"), "10");
+    const rv = 83.7;
+    $("ring-arc").setAttribute("stroke-dasharray", rv.toFixed(2) + " 100"); $("ring-arc").style.opacity = "1";
+    text($("ring-num"), "83.7");
+    show($("c2a-vote").querySelector(".ringrow"), 1);
+    shock(136, 796, t, Q.v83, .6, 150, "255,207,107", 4);
+    const q = outCubic(seg(t, Q.onePct - .32, .35));
     pose($("c2a-swing"), q * out, "translateX(" + (46 * (1 - q)) + "px)");
     // needle hunts between -1% and +1%
     const sw = Math.sin((t - Q.onePct) * 3.3) * Math.min(1, Math.max(0, t - Q.onePct + .3));
     $("needle").style.transform = "translateX(" + (sw * .38 * $("ruler").clientWidth).toFixed(1) + "px)";
-    text($("swing-num"), String(Math.round(340 * outExpo(seg(t, Q.b340 - .3, .85)))));
+    text($("swing-num"), "340");
     shock(1716, 764, t, Q.b340 + .55, .6, 140, "255,207,107", 4);
     sparks(1716, 764, t, Q.b340 + .55, .6, 16, 33, "255,190,70", 320);
   }
