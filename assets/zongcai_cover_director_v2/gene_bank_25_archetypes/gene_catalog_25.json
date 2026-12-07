@@ -1,0 +1,202 @@
+[
+  {
+    "id": "G01",
+    "slug": "gta6_neon_whitebrush",
+    "category": "S级·品牌本命色潮酷海报",
+    "description": "★老板最爱① 霓虹紫粉×3D粉蓝渐变字×纯白反白刷嵌玫红字",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G01_gta6_neon_whitebrush_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G01_gta6_neon_whitebrush.jpg"
+  },
+  {
+    "id": "G02",
+    "slug": "nvidia_limegreen_4tier",
+    "category": "S级·品牌本命色潮酷海报",
+    "description": "★老板最爱② 荧光绿干刷引导条×纯白巨字×绿金四层递进",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G02_nvidia_limegreen_4tier_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G02_nvidia_limegreen_4tier.jpg"
+  },
+  {
+    "id": "G03",
+    "slug": "nasdaq_23h_neonclock",
+    "category": "S级·品牌本命色潮酷海报",
+    "description": "霓虹蓝巨型23h时钟仪盘×超大琥珀金倾斜数字款",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G03_nasdaq_23h_neonclock_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G03_nasdaq_23h_neonclock.jpg"
+  },
+  {
+    "id": "G04",
+    "slug": "ai_cyan3d_pills",
+    "category": "S级·品牌本命色潮酷海报",
+    "description": "冰青3D立体AI破框放大×左肩科技胶囊标签列款",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G04_ai_cyan3d_pills_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G04_ai_cyan3d_pills.jpg"
+  },
+  {
+    "id": "G05",
+    "slug": "ai_bulb_neonframe",
+    "category": "S级·品牌本命色潮酷海报",
+    "description": "手绘发光小灯泡×冰蓝全息框×青色立体字款",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G05_ai_bulb_neonframe_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G05_ai_bulb_neonframe.jpg"
+  },
+  {
+    "id": "G06",
+    "slug": "btc_darkgold_redq",
+    "category": "A级·高反差冲击警报",
+    "description": "暗夜黑客碎裂金币×明黄白字×巨型朱砂红毛笔问号款",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G06_btc_darkgold_redq_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G06_btc_darkgold_redq.jpg"
+  },
+  {
+    "id": "G07",
+    "slug": "anthropic_top_headline",
+    "category": "A级·反常规破局构图",
+    "description": "上下颠倒破局款：顶部黑黄爆炸头版大字+人物托下巴居下",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G07_anthropic_top_headline_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G07_anthropic_top_headline.jpg"
+  },
+  {
+    "id": "G08",
+    "slug": "india_japan_split_pk",
+    "category": "A级·双雄红蓝分屏对决",
+    "description": "左右红蓝双国地标撕裂分屏PK×黄白嵌红字+黑底绿副标",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G08_india_japan_split_pk_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G08_india_japan_split_pk.jpg"
+  },
+  {
+    "id": "G09",
+    "slug": "jensen_redblue_party_pk",
+    "category": "A级·双雄红蓝分屏对决",
+    "description": "美式左蓝右红政经对决分屏+左肩大佬右前女主同框款",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G09_jensen_redblue_party_pk_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G09_jensen_redblue_party_pk.jpg"
+  },
+  {
+    "id": "G10",
+    "slug": "jensen_breaking_redtag",
+    "category": "A级·高反差冲击警报",
+    "description": "鲜红毛刷『突发！』警报贴纸+双人同框+荧光黄绿四层刷",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G10_jensen_breaking_redtag_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G10_jensen_breaking_redtag.jpg"
+  },
+  {
+    "id": "G11",
+    "slug": "buffett_dual_crimson",
+    "category": "A级·人物传记双人同框",
+    "description": "右肩大佬琥珀古籍同框+暗红棕飞白毛刷托底暖金大字",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G11_buffett_dual_crimson_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G11_buffett_dual_crimson.jpg"
+  },
+  {
+    "id": "G12",
+    "slug": "four_tycoons_silhouettes",
+    "category": "A级·反常规破局构图",
+    "description": "背后4位大佬黑金神秘剪影矩阵+2.2倍巨型黄金数字+黄底条",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G12_four_tycoons_silhouettes_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G12_four_tycoons_silhouettes.jpg"
+  },
+  {
+    "id": "G13",
+    "slug": "young_billionaire_48k",
+    "category": "B级·高赞财富拆账钩子",
+    "description": "4.8万赞全场冠军：四层递进+最底部明黄小刷条埋第二钩子",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G13_young_billionaire_48k_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G13_young_billionaire_48k.jpg"
+  },
+  {
+    "id": "G14",
+    "slug": "house_drop_11k_yellowbar",
+    "category": "B级·高赞财富拆账钩子",
+    "description": "1.1万赞爆款：明柠檬黄干刷嵌红字+黑刷白黄字+黄Z下划线",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G14_house_drop_11k_yellowbar_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G14_house_drop_11k_yellowbar.jpg"
+  },
+  {
+    "id": "G15",
+    "slug": "transformer_flowchart",
+    "category": "C级·底部图解与漫画叙事",
+    "description": "工业实景+食指向上指物互动手势+底部科技蓝产业链流程图",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G15_transformer_flowchart_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G15_transformer_flowchart.jpg"
+  },
+  {
+    "id": "G16",
+    "slug": "asset_3cards_infographic",
+    "category": "C级·底部图解与漫画叙事",
+    "description": "左上小房贴纸+中段三色词+最底部『存钱/买房/炒股』三插画卡",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G16_asset_3cards_infographic_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G16_asset_3cards_infographic.jpg"
+  },
+  {
+    "id": "G17",
+    "slug": "social_security_minicomic",
+    "category": "C级·底部图解与漫画叙事",
+    "description": "头顶震惊闪电大问号+明黄刷+底部『日历打叉➔金猪碎裂』因果漫画",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G17_social_security_minicomic_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G17_social_security_minicomic.jpg"
+  },
+  {
+    "id": "G18",
+    "slug": "cpi_royalblue_brush",
+    "category": "B级·宏观与市场风暴",
+    "description": "宝蓝干刷配黄白字+红黑底条嵌红数字+国旗国会山宏观风",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G18_cpi_royalblue_brush_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G18_cpi_royalblue_brush.jpg"
+  },
+  {
+    "id": "G19",
+    "slug": "us_stock_crash_crimson",
+    "category": "B级·宏观与市场风暴",
+    "description": "酒红丝绒礼服+纽交所暴跌红屏+红黑金双层警戒干刷大字",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G19_us_stock_crash_crimson_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G19_us_stock_crash_crimson.jpg"
+  },
+  {
+    "id": "G20",
+    "slug": "national_team_3dgold",
+    "category": "B级·宏观与市场风暴",
+    "description": "鎏金红边3D立体『国家队救市』+冰蓝白字嵌金字金融大片",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G20_national_team_3dgold_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G20_national_team_3dgold.jpg"
+  },
+  {
+    "id": "G21",
+    "slug": "cash_king_redsubbar",
+    "category": "B级·高赞财富拆账钩子",
+    "description": "美金戴金皇冠+明黄主字+中间鲜红毛刷白字副标条+盾牌徽章",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G21_cash_king_redsubbar_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G21_cash_king_redsubbar.jpg"
+  },
+  {
+    "id": "G22",
+    "slug": "margin_good_popword",
+    "category": "B级·宏观与市场风暴",
+    "description": "红绿双K线对冲+金福袋印章+明黄满刷黑字+『好』字破框放大",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G22_margin_good_popword_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G22_margin_good_popword.jpg"
+  },
+  {
+    "id": "G23",
+    "slug": "kill_line_pinkstroke",
+    "category": "C级·波普漫画涂鸦风",
+    "description": "左上红荧光指示箭头+超大亮黄引号热词+底行白字玫粉描边",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G23_kill_line_pinkstroke_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G23_kill_line_pinkstroke.jpg"
+  },
+  {
+    "id": "G24",
+    "slug": "pension_pop_qq",
+    "category": "C级·波普漫画涂鸦风",
+    "description": "右肩明黄黑边漫画『??』贴纸+超粗黑描边波普白字+黄绿刷底",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G24_pension_pop_qq_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G24_pension_pop_qq.jpg"
+  },
+  {
+    "id": "G25",
+    "slug": "wealth_crown_skyline",
+    "category": "B级·高赞财富拆账钩子",
+    "description": "暖金书房手绘金币涂鸦+核心字右上小皇冠+天际线名车托底",
+    "skeleton_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/facemasked_skeletons/G25_wealth_crown_skyline_skeleton.jpg",
+    "raw_path": "/Users/jiangshun/.gemini/config/skills/naitang-kling/assets/zongcai_cover_director_v2/gene_bank_25_archetypes/raw_reference_crops/G25_wealth_crown_skyline.jpg"
+  }
+]

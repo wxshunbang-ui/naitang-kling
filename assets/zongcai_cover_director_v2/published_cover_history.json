@@ -1,0 +1,58 @@
+[
+  {
+    "prefix": "demo_broadcom",
+    "gene_id": "G02",
+    "hue_bucket": "lime_green",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "demo_broadcom",
+    "gene_id": "G02",
+    "hue_bucket": "lime_green",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "demo_broadcom",
+    "gene_id": "G02",
+    "hue_bucket": "lime_green",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/cover_system_naiyan_1to1_replica/landscape_wechat_demo/demo_broadcom_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "ep26",
+    "gene_id": "G01",
+    "hue_bucket": "neon_magenta_purple",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "ep26",
+    "gene_id": "G01",
+    "hue_bucket": "ice_cyan_blue",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "ep26",
+    "gene_id": "G01",
+    "hue_bucket": "ice_cyan_blue",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep26_nio_firefly/covers/ep26_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "ep27",
+    "gene_id": "G01",
+    "hue_bucket": "amber_gold",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep27_tesla_spacex_collapse/covers/ep27_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep27_tesla_spacex_collapse/covers/ep27_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  },
+  {
+    "prefix": "ep27",
+    "gene_id": "G01",
+    "hue_bucket": "amber_gold",
+    "cover_3x4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep27_tesla_spacex_collapse/covers/ep27_cover_3x4_dy_xhs_sph.jpg",
+    "cover_4x3": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep27_tesla_spacex_collapse/covers/ep27_cover_4x3_sph_wechat_forward_dy_bili.jpg"
+  }
+]

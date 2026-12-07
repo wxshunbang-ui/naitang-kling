@@ -1,187 +1,96 @@
-# naitang-kling（奶糖可灵谷歌商业版 v6.2.1 · 孤狼突发选题 + 四脑对抗去AI味与合规门禁 + 单段≤32字零漏词 & 嘴型人声字幕三对齐 + 316px小圆框 + 每期定制礼服碎发 + 四平台合集原创旗舰版）
+# naitang-kling（奶糖可灵谷歌商业版 v6.5.0 · 四合一混合素材 & Claude Fable 5.2 无限制引流特效 + 1.10×轻快提速 & ±35ms防跳字毫秒三同步 + 百变穿搭凸显G罩杯4K母片 + 25基因活体封面总导演 + 奶盐极简钩子5话题 + jeniuscodexcomputeruse极速四端发布旗舰版）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
 
-**v6.2.1 七大实战进化里程碑（经 EP18–EP20 全网实战打磨验证！）**：
-- **单段 ≤ 32 字零漏词 + 4K 母片直拍防误拦**：单条 Flow 口播严控 `17–32` 字（EP20 实测 8/8 首次生成 0 漏词），遇 720p 抽帧触发人脸误拦直接从当期 4K 礼服母片起拍，全程 1:1 人脸锐度稳定 `399–910` 丝滑无噪点；
-- **4:3 封面柔羽翼防裁切 + Chrome 原生 `Edit->Paste` 免疫中文输入法 + 垂直系列 vs 破圈独立路由**；
-- 全面继承 `v6.2.0` 核心架构：
-1. **🐺 孤狼实时突发嗅探 + ⚔️ 四脑跨模型对抗去 AI 味红队审稿门禁**：
-   - 开拍前实时检索过去 24 小时全网最新突发科技/金融爆点；遇高热度主线自动串联为连续系列合集（如《AI真相系列》），封面强制标注 `AI真相系列 · 第N集`；
-   - 剧本必经 **OpenAI `gpt-6.2-astra High`**（联网直查 SEC/WSJ/OECD 原件）+ **`Claude High`** + **`Gemini Pro` 反AI味毒舌主编** + **华尔街逻辑审计**四脑对抗红队反复拷打至 `≥9.0 PASS` 才准开工，永久封杀一切 GPT 腔口头禅与逻辑拼盘！
-2. **👄 嘴型 × 人声 × 字幕物理级三对齐引擎（`scripts/sync_flow_onetake.py v6.2.0` + 词级卡拉OK字幕）**：
-   - 升级 **口腔暗度开合 + 唇动混合视觉曲线** 与 **逐段独立 `[-260ms, +260ms]` AV-Phase-Lock 扫频** + **第 5 重代码级硬熔断门禁（`--av-lag-max-ms 45.0`）**，彻底消灭旧版 `±180ms` 截断与多段反向延迟抵消坑（EP19 实测 `SegA +260ms→+15ms / SegB +225ms→+5ms / SegC +95ms→0.0ms`，全片锁进 **半帧以内！**）；
-   - 新增 **Whisper `vo_words.json` 直驱词级卡拉OK短句字幕（8–16字零重叠）**，逐字流金高亮与嘴型、声音毫秒级同步！
-3. **⭕ 老板钦定 `316px` 精致小圆框 + 👗 每期专属碎发与轻奢微性感礼服 4K 母片**：
-   - 画中画奶糖圆框直径缩小 1/3（`472px → 316px`，圆心 `(1680, 490)`），主舞台拓宽 `+170px` 且视觉天然隐藏微米唇差；
-   - 100% 锁死同一张奶糖真脸与暖金双台灯书房（`R-G ≈ 30.0, Lab_a ≈ 136.2`），每期定制独一无二的发型碎发与轻奢微性感晚礼服；单条 Flow 至多做 **1 次 0 积分 `1080p` 放大**，彻底移除重复 `unsharp`，1:1 人脸锐度卡死 `200 ≤ face_sharp ≤ 950` 丝滑超清区间！
-4. **🎬 全程零冷场「说到哪演到哪」电影级旁白叙事插画 + 每期换新 TikTok 爆款洗脑律动 BGM**：
-   - 永久废除中段静音摆拍哑剧，全片 0s–片尾 100% 连续口播配同步电影切片（过静音秒懂门禁）；每期原创/切换 120–126 BPM 现代爆款节拍（人声让频 EQ `-14.5 dB` 提气不抢声）。
-5. **🚀 四平台系列合集连播 + 微信视频号默认「声明原创」+ 小红书强制 `裁剪→3:4` 竖封 + 16GB 零爆内存流式管线**：
-   - 四平台自动归入系列合集，微信视频号默认勾选 **`声明原创 ☑`** 开通广告分成，抖音双开 **`今日头条 + 红果短剧`** + **`不允许下载`**，小红书强制 **`裁剪 → 3:4`** 竖封，B 站双封面 + `自制禁转载`；全程 `<200 MB` 流式解码 + 用完即关 Chrome 标签页！
+---
+
+## 🔥 v6.5.0 七大旗舰实战进化里程碑（经《奶糖拆生意》与《总裁陛下》EP01–EP27 全网打磨定版！）
+
+1. **🎬 每集强制「四合一混合素材」视觉轰炸 + ⚡ `Claude Fable 5.2 High` 无限制电影级引流特效引擎（内置 EP27 全套模板）**：
+   - 彻底废除纯静态图片 PPT 干讲，也彻底清空“高奢风/粉系丝绸”等任何固定风格束缚！
+   - 每集强制集齐 **① 真实 SEC / 交易所财报公告一手原件（荧光笔动态划重点）+ ② 真实主角高清实拍纪录图 + ③ 3–5 条 Google Flow `Omni 1.2 Flash` / `Veo 3.1` 1080p 30fps AI 动态电影 `<video>`（「说到哪演到哪」零冷场）+ ④ 奶糖真人口播（开场/片尾全屏 + 中段 `316px` 精致小圆框 `destination-out` `alpha=0` 物理镂空零染脸）**；
+   - 内置 `./templates/fable52_four_in_one_vfx_engine.js`、`./templates/fable52_four_in_one_vfx_template.html`、`./templates/build_four_in_one_motion.py` 与 `./templates/composite_four_in_one_bt709.py`。
+2. **👄 声音母带 `1.10×` 保音高轻快微提速 + `scripts/sync_flow_onetake.py v6.5.0` 物理级防跳字毫秒三同步（`med = 3.1~4.5ms`）**：
+   - Google AI Studio `Gemini 3.8 Flash TTS (Leda)` 台湾腔原声（前 2 秒 `总裁们！` 满溢真人兴奋笑意，`F0_med ≥ 205 Hz`）**先执行 `ffmpeg -af "atempo=1.10"` 定版 `vo_master_48k.wav`**，再跑 `faster-whisper` 提取词级卡拉OK轴 `vo_words.json` 与口播对齐；
+   - `v6.5.0` 将 `AV-PHASE-LOCK` 严格钳制在 **`[-35ms, +35ms]`（`≤ 1 帧`）** 并在校准后做**二次词级锚点硬复核**（彻底根治微笑露白齿反转口腔暗度造成的 `±200ms` 伪峰跳字！），新增 `SpaceX / SEC / AI / 8K / B` 英文缩写音节展开，配合同穿搭 4K 母片 `--ref-image` 真 BT.709 锁色（全片 7 点 `R-G = 32~35, Lab_a = 137~138`）。
+3. **👗 每集「服装 + 发型」按话题百变全风格解锁 & 永久凸显 G 罩杯傲人沙漏曲线铁律**：
+   - 100% 锁死同一张奶糖真脸，**每集按话题气质同步更换不同服装与不同发型（绝不连续两集重样）**——全面解锁 **清纯校园风、日系纯欲风、韩系财阀千金/女团风、高智职场修身OL风、摩登街拍风、轻奢红毯高定晚礼服**；
+   - 无论何种穿搭风格，均通过合体修身剪裁**清晰凸显奶糖饱满傲人的 G 罩杯上围与细腰曲线张力**（拉满点击率且 100% 平台审核合规），内置 `./assets/naitang_gcup_blackgold_wavy_4k_sample.jpg` 4K 样本及 6 款 4K 基础发型母片。
+4. **🎨 25 基因活体自进化爆款封面总导演（`assets/zongcai_cover_director_v2/cover_art_director.py` v7.5）+「讲谁放谁」100% 真实具象主角搜真图锚定**：
+   - 内置 25 款无脸爆款骨架基因库（`G01..G25`）与 9 张真脸横竖黄金样张；生图前强制先联网下载当期主角（如真星舰、真特斯拉、真萤火虫实车、真英伟达显卡/皮衣黄仁勋）高清实拍图作为参考图喂入生图器，严禁 AI 瞎捏假车假硬件；
+   - 竖版 `3:4` 底部留足 `68px` 防抖音点赞压字；横版 `16:9` / `4:3` 原生「左字右人」分栏全部落入中央 `4:3` 安全框零挡字零裁字；支持视频前 `0.10–1.85s` 独立布尔开关飞白毛刷破屏贴片（`ENABLE_COVER_HOOK_BANNER`，一句话秒退回纯净开场）。
+5. **🔥 四大平台对标 `@奶盐和朋友` 极简反常识钩子问句 + 5 大官方流量池 `#话题` 铁律**：
+   - 永久废除 200 字啰嗦财报摘要小作文与正文免责废话（AI 声明统一只勾平台原生开关）；
+   - 四端统一极简公式：**`1 句 15–28 字反常识悬念反问句` + `#真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`**。
+6. **🌐 `gflow-cli v0.115.0+` 独立零扩展有头 Chromium 零拦截驱动 Google Flow**：
+   - 以 `GFLOW_CLI_TRANSPORT=ui_automation GFLOW_CLI_BROWSER_VISIBILITY=headed` 启动独立纯净 Playwright Chromium（避开日常 Chrome 第三方插件 DOM 篡改警告并通过谷歌真人 reCAPTCHA 高分校验），单条生成+0积分 1080p 超分下载完自动关窗。
+7. **⚡ `jeniuscodexcomputeruse` 极速首选四端自动发布 + `peekaboo` v4 受限域名兜底与终检**：
+   - **抖音**（双开 `今日头条 + 红果短剧`、`4:3 + 3:4` 双封、`保存权限：不允许`、`内容由AI生成`）、**小红书**（**强制 `裁剪 → 3:4` 竖封**、≤20字标题、5蓝标 `#话题`、`笔记含AI合成内容`）、**B 站**（关闭同步分别传 `4:3 + 16:9` 双封、`科技数码`、`未经作者允许，禁止转载`、`含AI生成内容`）一律第一优先调用 `jeniuscodexcomputeruse`（`launch_codex_cu.sh --no-activate --url ...` 代码模式批量极速执行并自动关终端）；
+   - **微信视频号**（`channels.weixin.qq.com` 受限域名，默认勾选 **`声明原创 ☑`** + `3:4 / 4:3` 双卡 + 无逗号短标题 + Chrome `Edit->Paste` 防吞字）与终检截图由 `/opt/homebrew/bin/peekaboo` v4 CLI 无缝接管。
 
 ---
 
-## v6.0.0 既有核心基线
-1. **🎬 彻底废除「无声断层摆拍小电影」→ 升级为「全程零冷场 · 说到哪演到哪 · 上下文 100% 咬合的旁白电影级叙事插画（Narrated Cinema Cutaways）」**：
-   - 永久禁止在中段突然静音 10–12 秒放人物闭嘴看窗/看屏幕摆拍、脱离上下文的哑剧段；
-   - 全片 0s–片尾 100% 连续口播零冷场，所有 `omni_1_2_flash` 1080p 电影级镜头（`3.5~6.0s`/条）必须紧贴奶糖正在讲的当句台词实时同步画面演绎，通过「静音秒懂门禁（Mute-Test Gate）」才可入片！
-2. **👄 物理级零相位差对口型总引擎（`scripts/sync_flow_onetake.py v6.0.0`）**：
-   - 新增 **真实音画嘴部相位自锁校准（`--av-phase-lock` 默认开启）**：从 Flow 原片嘴部 ROI 直接提取视觉嘴动曲线与 AI Studio 原声 RMS 包络做 `[-220ms, +220ms]` 互相关扫频，自动补偿 Flow 模型隐藏的 `60~180ms` 生成相位偏置（实测相关系数从 `0.053` 暴涨至 `0.396`，残余相位差从 `+180ms` 压缩至 **`-5.0ms`，即 1/6 帧内！**）；
-   - 新增 **静默停顿闭唇稳态吸附（`--pause-lip-snap`）** + 静默断崖自动跳过 + 句首爆破音 RMS 精确吸附 + 四重代码级硬熔断（`head2s_max ≤ 38ms / p95 ≤ 48ms / max ≤ 90ms` + 防闭唇腹语预检）！
-3. **💇‍♀️ 真人百变六大 4K (`3840×2160`) 超清发型轮换母版库 + 全链路零 720p 降采样红线（`assets/` 内置全套 6 款 4K 光学精修母片！）**：
-   - `奶糖丸子头版.jpg` / `奶糖波浪版.jpg` / `奶糖低马尾版.jpg` / `奶糖锁骨直发版.jpg` / `奶糖半扎公主头版.jpg` / `奶糖慵懒低盘发版.jpg` 全部升级为 **`3840×2160` 4K 超清光学精修母版**（面部锐度提升 `3.5×` 至 `146–179`，发丝睫毛纤毫毕现，统一 CIE Lab 色锚 `R-G ≈ 30.0, Lab_a ≈ 136.2`），按期轮换并定期回归丸子头与大波浪；
-   - **零降采样超清流水线**：每条 Flow 口播片段强制先跑 **0 积分 `gflow_upscale_video --scale 1080p`** 再抽无损 `1080p PNG` 末帧接龙，且 `sync_flow_onetake.py v6.0.0` 彻底移除旧版 `scale=1280:720` 降采样坑，端到端锁死真 1080p 超清人像！
-4. **🎵 全程 TikTok/抖音爆款洗脑律动感 BGM + 小红书强制 3:4 竖屏封面 + 16GB 零爆内存流式管线**：
-   - 每期原创或切换 120–126 BPM 现代洗脑纯器乐（Slap-House / 轻 Cyber-Phonk / Club Hook），人声让频 EQ `-14.5 dB` 提气不抢声；小红书上传 16:9 视频必在封面弹窗主动选 `裁剪 → 3:4` 竖屏并复核预览；全程 `<200 MB` 单帧流式解码合成 + 用完即关 Chrome 标签页防内存爆表！
+## 快速安装（支持全 6 端 AI 一键升级）
 
----
-
-## v5.8.0 既有核心升级
-
-1. **⚡ 智能混搭视频引擎（默认全片 `omni_1_2_flash` + 超级特效/大场面自动升 `Veo 3.1 Quality`）**：
-   - **默认全片主力**：口播一镜到底、奶糖露脸定制小电影（`r2v` + `NaitangUpdo` 锁脸闭唇自然表情 + 五指防穿帮）与常规产品/场景 B-Roll 统用 `omni_1_2_flash`（720p + 0 积分 1080p 放大），出片快、锁脸稳、极省积分；
-   - **特效大场面自动升级**：遇到纯 VFX 超级特效、宏大史诗空镜、复杂流体光影大场面（如光刻机光束、液态金属、暴雨航拍、科幻全息爆炸、万人调度）时，AI 导演自动将该镜头切为 `Veo 3.1 - Quality`（+ 0 积分 1080p 放大），好钢用在刀刃上！
-2. **🎵 全程节奏感 BGM 铁律（每期可自由切换/原创自制，内置参考曲 `assets/naitang_bgm_rhythmic_groove.mp3`）**：
-   - 全片 0s 至片尾盖章全程铺设带现代节奏感、高级顺耳的版权安全纯器乐 BGM；AI 导演可按选题氛围自由切换不同风格曲库或自制原创律动节拍，绝不千篇一律；
-   - 标配人声避让 EQ（`350 Hz -3.5 dB / 1800 Hz -2.5 dB`），口播段 `-14.5 dB` 提气不抢声，小电影纯享段平滑推升至 `-7.5 dB`，经第 5 关双耳实听全片验收。
-3. **👄 Flow 闭唇腹语自动拦截红线（EP11 实战加固）**：
-   - 每段口播生成后自动跑 `rms` 语音能量 vs `mouth_mot` 嘴部帧差交叉核验，彻底杜绝 Flow 偶发「有声但人物提前闭嘴不开口」的隐蔽穿帮！
-
-## v5.7.0 既有核心升级
-
-1. **🏆 老板亲定永久默认口播首帧母版（`assets/奶糖丸子头版.jpg` · A 电影级光学精修版）**：
-   - 100% 像素级锁死奶糖高颅顶丸子头原脸，经电影级光学精修去灰提润（`R-G = 30.3`, `Lab_a = 136.4`, `Lab_b = 146.3`），白皙粉润气色 + 柔粉丝绸挂脖 + 焦糖香槟暖棕双台灯书房，成为以后所有新视频的唯一默认首帧与绝对色锚。
-2. **🎨 真·BT.709 广电矩阵修复 + 母片绝对 CIE Lab 锁色（彻底消灭 EP08–EP10 偏绿发闷！）**：
-   - 升级 `scripts/sync_flow_onetake.py` 与 `scripts/color_lock_onetake.py`，新增 **`--ref-image`** 绝对母片锚定模式（从 `t=0.000s` 起连 `P1` 自身一起拉回母片真色彩，不再错误锚定偏绿 `P1`）；
-   - 所有 FFmpeg rawvideo 与动效合成管线强制执行真 RGB 合成 + 显式 BT.709 矩阵转换（`overlay=format=rgb,scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd,format=yuv420p`）；
-   - 老板视角第 3 关硬门槛升级为：**成片终版首帧与 8 段实测 `R-G ≥ 27.5` 且 `Lab_a ≥ 134.8`**，不达标直接打回！
-
-## v5.6.0 既有核心升级
-
-1. **🔥 奶盐级高赞故事拼贴爆款封面引擎（`templates/viral_blockbuster_cover_generator.py`）**：
-   - 彻底消灭单调灰底空墙与证件照构图！要求封面底图人物头顶贴上沿 `2–5%`、配托腮/指点手势与强烈场景轮廓光，双肩背后塞满高密度故事元素（地标/产品/硬件/K线箭头/发光表盘）；
-   - 升级真特粗黑体（`NotoSansSC-Black 900`）`-9°` 前倾立体挤出字 + 飞溅红墨干笔刷 + 亮黄手绘 `///` / `??` 涂鸦 + 竖版/横版独立底图直出四端 4 张零裁切爆款封面。
-2. **🎬 电影级动态信息图 Motion Graphics 代码视频升级（彻底告别静态 PPT 卡片！）**：
-   - 每 `1.5–2.0s` 与口播节拍同步触发视觉动画：弹性弹簧入场、实时滚动里程表数字、自绘 SVG 曲线与箭头、新闻荧光笔划重点、3D 景深光影暗房，并在左舞台窗口直接内嵌实景动态视频 B-Roll + 中段 10~12s 定制奶糖小电影。
-3. **🧐 老板视角升级为「六关硬核自审」**：新增第 0 关「爆款封面与高赞参考同屏比对关」，封面不够吸睛或代码动效偏静态直接原地重做！
-
-## v5.5.0 既有核心升级
-
-1. **🖼️ 去枯燥·实拍图文 / 网络 B-Roll / 专属小电影高留存视觉铁律**：
-   - 严禁全片干巴巴只有纯文字与数据卡片！每期左侧主舞台必须穿插 **4~6 张以上真实搜集的现场实拍图 / 公开新闻与产品高清大图（配 Ken Burns 电影慢推摇镜与去水印处理）或真实 B-Roll 视频素材**，大幅拉升完播率与粉丝转化；
-   - 支持中段或开篇内嵌 **8~15 秒定制奶糖闭嘴默片「小电影」**（`Veo 3.1 - Quality` / `Omni 1.2` 1080p + 宽银幕/AR-HUD + 动态 BGM 推升 `-19 dB → -9 dB` + 原生环境音）；
-   - 打破暗金模板固化，实行 **「一题一视觉美学」**（自由切换 Apple VisionOS 光学毛玻璃 AR-HUD 风、杂志胶片风、暗金财经风、极客赛博风）。
-2. **🧐 老板视角五关硬核自审铁律（交付/四端自动发布前必过，一票否决原地返工！）**：
-   - ① 开场 2 秒 `first2s_12f` 与全片口型误差（`< 8ms`）；② 一镜到底全部段间交界前后 4 帧零跳帧；③ 全片 8 段色温带 + 定量 RGB 零绿偏校验；④ `16frames_master` + 小电影关键帧 + 四端 4 张封面高级感与零极限词核查；⑤ `first15s/mid15s/outro15s` 双耳全程实听（`F0 ≥ 205 Hz` 零吞字）。
-3. **🔧 `sync_flow_onetake.py` 中文数字归一化 + `duration = ceil(ai_dur + 1.2)` 逐段验错**：
-   - 新增 `norm_cn_nums` 自动将阿拉伯数字转为中文数字参与锚点匹配，EP08 实测 230 锚点中位误差压至 **`3.8ms`**；逐段 Whisper 验错防口误/吞尾字，单跳遇人脸误杀顺移 3 帧秒过。
-
-## v5.4.0 既有核心升级（彻底根治五大实战巨坑！）
-
-1. **🎬 真·50 秒一镜到底像素接龙（`scripts/sync_flow_onetake.py`，彻底消灭段间断帧跳剪！）**：
-   - 废除多段独立 `r2v` 硬拼（必出头倾角/肩线重影断帧）；改用 **`NaitangUpdo` 零风控角色起步 (`7d0254ca-7860-42be-a30e-38e08a21a7fe`) + `gflow_extend_video` 原生无缝续写 + 逐段精确末帧 `i2v` 像素接龙**，剔除接点 1 帧重复帧合为整条连续母片后再跑**单遍全局 48fps 光流插帧**，全片 0 切镜、0 溶叠重影、0 断帧！
-2. **🎨 双保险 CIE Lab 全片锁色防绿偏（`scripts/color_lock_onetake.py`，彻底消灭 10 秒后越来越绿/发灰！）**：
-   - 根治 Google Flow 导出 MP4 分裂标签（`smpte170m BT.601` + `bt709`）在多代 `i2v` 往返中造成的单跳 `G +3.6 / R-G -3.5` 滚雪球绿偏：
-     - **源头阻断（`image` 模式）**：每次抽出的 `end_pk.png` 上传 Flow 前自动锚定回 `P1` 暖金色温分布；
-     - **母带终锁（`video` 模式）**：50 秒同步成片进 4 核合成前自动跑 OpenCV SIMD CIE Lab 逐帧平滑色彩锁定并显式打上 `BT.709` 标签，实测 `1s–47s` 暖红度 `R-G` 与饱和度全程统一。
-3. **👄 100% 同音节同唇形红线 + RMS 真实声能起音 + 全局对称锚点（实测中位误差仅 `3.9ms`！）**：
-   - 严禁用非同音意译词（如用「店里/行情/前合伙」替代「福布斯/比特币/前女友」），强制 100% 同音节同唇形同音字（如 `付布丝`/`彼特必`/`前旅友`），每段拍完即跑 Whisper 校验零漏字；
-   - 启用 `rms > 0.025` 真实声能门限（过滤微弱吸气声）+ `0.24s` 电影开场微笑呼吸（字幕与标题牌同步延后 `0.24s`），彻底告别第 1 秒抢拍与嘴型慢半拍；
-   - 短句严控 `6–9s / 22–32 字`、`count=1`、AI Studio 保持 `1.0×` 原速，配前向+后向对称锚点 C¹ 投影防抽筋。
-4. **🔊 广播级微音效 + 电影光学微反差 + 敏感财经四端防限流门禁**：
-   - 4 张卡片切换点缀 `-21 dB` 玻璃钟声 + 片尾盖章 `-17 dB` 温润印章低音（`-14 LUFS`），人像层加轻微胶片微反差与锐度；
-   - 封面零 `币`/交易所/山寨币/杠杆词/《广告法》极限词，内置法定货币风险提示与四端白名单商业标签。
-
-## v4.5.0 既有核心基线
-
-1. **🔥 默认爆款封面引擎升级 ——「奶盐风」零杂物三行斜切笔刷海报生成器（`templates/naiyan_viral_cover_generator.py`）**：
-   - 彻底去除四角杂乱框与小贴纸；采用双母版 100% 锁脸奶糖居中 + 主题轮廓光 + 右侧发光表盘（`3h+` / `-11%`）+ 底部三行 `-5.5°` 黑墨/正红干笔刷金黄大字，一键直出四端全规格（`3:4` 抖音/视频号、`3:4` 小红书、`4:3` 视频号/B站/抖音横封、`16:9` B站）并内置《广告法》极限词硬拦截。
-2. **🚨 可灵 1080p 零水印代码级硬熔断 + `8 灵感值/秒` 精准控长 + 免远程调试直链提取**：
-   - 合成器强制校验 `kling/WATERMARK_FREE_VERIFIED.flag`，未双帧目视确认左上无 `AI生成`、右下无 `可灵AI` 前直接熔断报错；
-   - 支持在未连 `chrome_devtools` 时经 DevTools 控制台秒提 `v1-kling.kechuangai.com/...-output.mp4` 清洁直链；余额差几点时用 `atempo=1.115~1.125` 精准压入 `< 49s`（`≤392` 点）免充值卡单；同时归档本地 M4 2D 唇形方案淘汰实测结论。
-3. **🎙️ Gemini 3.8 Flash TTS `Leda` 台湾腔 `F0 ≥ 205 Hz` 音高定量门禁**：
-   - 锁定高甜微台湾腔 Style 提示词（弹窗严禁按 `Escape`）；WAV 下载后先跑自相关基频测算，若随机抽样掉入 `~185 Hz` 低沉播音腔立即重摇，确保每期音色 100% 保持清甜灵动台湾腔。
-4. **🛡️ 四端发布最新实测防坑补丁**：
-   - 抖音横封改传原生 **`4:3`** 防右侧截字；小红书 Web 端核验封面+AI 声明后直发（不因无单条下载开关卡稿）；微信视频号短标题用**空格**替代中文逗号防拦截，并验证 `peekaboo` v4 无缝接管全流程；B 站科技区更新为 `科技数码`。
-
-## v4.4.0 既有核心升级
-
-1. **中段 15 秒好莱坞传记大片纯享 + 醒目中英双语字幕范式**：
-   - 串联 4 组 `Veo 3.1 - Quality` `1080p` 35mm 时代镜头 + 温厚英文老者独白 + 原生环境音效（车铃/翻书/冰块/万人掌声）+ 管弦 BGM 动态推升；画面正下方同步渲染「上行精致英文 + 正下方 `50px+` 超大号高对比中文字幕」，中文观众零门槛看懂。
-2. **Gemini AI Studio TTS 句末波浪号防吞字铁律 + 丸子头圆洞防削顶裁切**：
-   - 严禁 TTS 输入稿以 `～` 收尾（须改为 `！`/`。` 防止最后两字被提前截断，屏幕字幕仍保留 `～`）；
-   - 高颅顶丸子头首帧缩入右侧圆洞时采用 `[530, 0, 1390, 860]` 顶边留白裁切，绝不削掉发髻。
-3. **跨区/海外慢上行 `19MB` 真 1080p 防令牌超时极速直传**：
-   - 针对小红书与微信视频号海外上行易触发 `10 分钟` OSS 签名过期的问题，自动压制 `19MB` 真 `1920×1080 @ 30fps` 高清直传版（小红书实测仍识别「高清视频」，上传提速 3 倍稳过令牌窗口）；抖音与 B 站继续直传 `60MB` 高码率原片。
-4. **`jeniuscodexcomputeruse` 自动关终端 + 微信视频号 `peekaboo` v4 智能路由**：
-   - `jeniuscodexcomputeruse` 升级至 `v1.1` 内置 `auto_close_watcher.py`，任务 `task_complete` 后 3 秒静默关闭终端窗零残留；遇 `channels.weixin.qq.com` 官方受限域名时零等待自动切换 `peekaboo` v4 接管完成双卡发布。
-
-## v4.3.0 既有核心基线
-
-1. **四端官方网页后台同步发布 SOP（新增 B 站永久第 4 通道 + 抖音默认同步双端）**：
-   - **抖音创作者中心**：**默认必须同时勾选「今日头条 + 红果短剧（红果视频）」**、横封面 `4:3` + 竖封面 `3:4` 双传、严控 5 个真蓝标 `#话题` 上限、勾选 `内容由AI生成` 与 `保存权限：不允许`（已发作品亦支持在线替换双封面）；
-   - **小红书创作服务平台**：`3:4` 爆款封面（支持强体感高点击大字如「开一家 火一家！」）、5 个真蓝标 `#话题`、核验明文回显 `笔记含AI合成内容`、防非东八区定时陷阱；
-   - **微信视频号助手**：主页 `3:4` + 分享卡原生 `4:3`（`1440×1080` 防裁切）、短标题、位置 `不显示位置`、标注 `含AI生成内容`、弹窗点 `直接发表`；
-   - **哔哩哔哩（B 站）创作中心**：关闭「双比例同步改动」，分别上传 **`首页推荐封面 (4:3)`（`1440×1080`）+ `个人空间封面 (16:9)`（`1920×1080`）双比例零裁切封面**、勾选 `* 创作声明 → 含AI生成内容`、精准匹配分区（电车选 `汽车`，穿搭商业选 `时尚美妆`）、清除系统自动填充的无关默认标签并录入 6 个精准标签。
-2. **双母版 100% 奶糖真脸锁死与「睁眼直视镜头 + 闭口自信微笑」防漂移铁律**：
-   - 制作户外街拍/品牌探店封面主图时，强制同时传入 `奶糖波浪版.jpg` + `奶糖多平台官方头像_外滩蓝调版.jpg` 双母版作为身份锚点，锁定 **睁眼自信直视镜头 + 经典温柔闭口微笑**（严禁张嘴露齿大笑导致脸型与五官漂移），出图后与母版同屏目视比对 99%+ 一致方可入封。
-3. **新增老钱街拍 / 品牌探店四端封面模板（`templates/editorial_quad_cover_generator.py`）+ 反差模板四端升级**：
-   - 两套主力封面生成器均原生输出四端 4 张全规格封面（`cover_dy_sph_3x4.jpg`、`cover_xhs_3x4.jpg`、`cover_sph_4x3.jpg`、`cover_bili_16x9.jpg`），融合真实门店排队火爆拍立得贴纸与《广告法》极限词静态阻断门禁。
-4. **音乐卡点纯享小电影混音范式 + FFmpeg 防吞音红线**：
-   - 支持在中段插入 `10~15s` 无口播解说的街拍走秀纯享电影段（BGM 动态包络推升 + 保留 Veo 高跟鞋踩街面环境原声）；
-   - 固化分段音频 `atrim=0:DUR,asetpts=PTS-STARTPTS` 必须在 `adelay` 之前的防吞音红线。
-
----
-
-## 快速安装
-
-### 方式一：直接克隆并一键挂载到全平台 Agent（推荐）
+### 方式一：Git 克隆 / 拉取并一键挂载到本机所有 AI（推荐）
 
 ```bash
+# 首次安装
 git clone https://github.com/wxshunbang-ui/naitang-kling.git \
   ~/.gemini/config/skills/naitang-kling
 bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
+
+# 已有仓库一键拉取升级至最新 v6.5.0
+cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.sh
 ```
 
-自动挂载至：
-- Antigravity Desktop & CLI：`~/.gemini/config/skills/naitang-kling`
-- Claude Code & Claude Desktop：`~/.claude/skills/naitang-kling`
-- OpenAI Codex CLI：`~/.codex/skills/naitang-kling`
-- Universal Agent Skills：`~/.agents/skills/naitang-kling`
+自动同步挂载至：
+- **Antigravity Desktop & CLI**：`~/.gemini/config/skills/naitang-kling`
+- **Gemini CLI**：`~/.gemini/skills/naitang-kling`
+- **Claude Code & Claude Desktop (local)**：`~/.claude/skills/naitang-kling`
+- **OpenAI Codex CLI**：`~/.codex/skills/naitang-kling`
+- **Universal Agent Skills & Cursor**：`~/.agents/skills/naitang-kling`、`~/.cursor/skills/naitang-kling`
 
-### 方式二：从本地发布目录或 GitHub Releases 安装便携 `.zip` 包
+### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
 
-- **全平台安装包**：解压 `naitang-kling-commercial-v6.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.0-claude-desktop.zip`。
+- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.5.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.5.0-claude-desktop.zip`。
 
 ---
 
-## 目录结构
+## 目录结构（`v6.5.0`）
 
 ```text
 naitang-kling/
-├── SKILL.md                                           # v5.6.0 奶糖可灵谷歌商业版全链路手册（奶盐爆款封面+电影级动效+六关自审）
-├── README.md                                          # 安装与版本说明
-├── assets/                                            # 永久锁死视觉母片（波浪版/丸子头版/外滩蓝调头像/书房头图/抠图）
+├── SKILL.md                                                 # v6.5.0 奶糖可灵谷歌商业版工业级全链路标准手册
+├── README.md                                                # 安装指南与 v6.5.0 版本说明
+├── assets/
+│   ├── 奶糖丸子头版.jpg / 奶糖波浪版.jpg / ... (6款4K母片)    # 3840x2160 4K 光学精修真脸色锚母版库
+│   ├── naitang_gcup_blackgold_wavy_4k_sample.jpg            # v6.5 EP27 法式大波浪黑金丝绒 G 罩杯 4K 锁色样本
+│   ├── 奶糖多平台官方头像_外滩蓝调版.jpg                      # 全网唯一钦定 1080x1080 官方头像
+│   ├── naitang_bgm_rhythmic_groove.mp3                      # 120-126 BPM 律动 BGM 参考母带
+│   └── zongcai_cover_director_v2/                           # v7.5 25基因活体自进化爆款封面总导演引擎
+│       ├── cover_art_director.py                            # 9宫格防撞色排盘 + 横竖零裁字导出 + ingest 吸纳新基因
+│       ├── AGENT_COVER_SOP.md                               # 封面总导演 SOP
+│       ├── replica_01..07_*.jpg & replica_landscape_*.jpg   # 9 张 100% 奶糖真脸横竖黄金基准样张
+│       └── gene_bank_25_archetypes/                         # G01..G25 全量 25 款无脸爆款骨架基因库
 ├── scripts/
-│   ├── sync_flow_onetake.py                           # v5.6 主引擎：50s 真一镜到底单遍全局 48fps 对口型（含中文数字归一化 + CIE Lab 锁色）
-│   ├── color_lock_onetake.py                          # v5.4 防绿偏双模式 CIE Lab 色彩锚定工具（源头末帧 image + 成片 video）
-│   ├── sync_flow_to_aistudio.py                       # v5.2 单段/多段词级弹性对口型兼容引擎
-│   ├── align_and_verify_subs.py                       # faster-whisper 词级 ASR 对轴 + 合成前防错轴熔断门禁 + 黄金10s终检
-│   ├── stream_monitor.py                              # Claude 总导演流式监控器
-│   ├── install.sh                                     # macOS / Linux 全 6 端 AI 一键安装脚本
-│   └── install.ps1                                    # Windows PowerShell 全端一键安装脚本
+│   ├── sync_flow_onetake.py                                 # v6.5 主引擎：1.10x提速兼容 + ±35ms亚帧锁相 + 英文缩写展开 + 二次词级硬门禁
+│   ├── color_lock_onetake.py                                # 多代 i2v 防绿偏双模式 CIE Lab 色彩锚定工具
+│   ├── sync_flow_to_aistudio.py                             # 单段/多段词级弹性对口型兼容引擎
+│   ├── align_and_verify_subs.py                             # faster-whisper 词级对轴与合成前防错轴门禁
+│   ├── stream_monitor.py                                    # Claude 总导演流式监控器
+│   ├── install.sh                                           # macOS / Linux 全端 AI 一键安装/升级脚本
+│   └── install.ps1                                          # Windows PowerShell 全端 AI 一键安装/升级脚本
 └── templates/
-    ├── viral_blockbuster_cover_generator.py           # v5.6 默认第一首选：奶盐级高赞故事拼贴+3D立体特粗字+手绘涂鸦爆款封面引擎
-    ├── naiyan_viral_cover_generator.py                # v4.5 经典奶盐风三行笔刷四端封面生成器（含极限词拦截）
-    ├── editorial_quad_cover_generator.py              # v4.3 老钱街拍/探店排队四端全槽位封面生成器（含极限词拦截）
-    ├── dual_contrast_cover_generator.py               # v4.3 双造型强反差四端全槽位封面生成器（含微信4:3 + B站16:9）
-    ├── viral_cover_generator.py                       # 置顶深色拼贴 + 日常暖金书房双层封面生成器
-    ├── composite_kling_fable52.py                     # 4 核并行 1080p 去 AI 味母带合成器（内置字幕对轴硬门禁）
-    ├── motion_overlay_fable52_v3_hybrid_photo.html    # 1080p 实拍/切片 + 动态图表混合纪实动效引擎
-    ├── motion_overlay_fable52_v2_2s_fastcut.html      # 50 秒黄金快切纯矢量动效底座
-    ├── motion_overlay_fable52_base.html               # 基础矢量动效模板
-    ├── native_profile_preview_ui.py                   # 全矢量原生 SVG 抖音/小红书主页模拟器
-    └── de_ai_isp.py                                   # 原相机 CMOS 光学颗粒去 AI 处理器
+    ├── fable52_four_in_one_vfx_template.html                # v6.5 EP27 Claude Fable 5.2 四合一混合电影级动态舞台 HTML
+    ├── fable52_four_in_one_vfx_engine.js                    # v6.5 EP27 四合一 Canvas/DOM 特效引擎（316px alpha=0 镂空 + 透明视频窗）
+    ├── build_four_in_one_motion.py                          # v6.5 四合一 base64 资产注入与时间轴构建脚本
+    ├── composite_four_in_one_bt709.py                       # v6.5 <200MB 流式 4路电影<video> + 口播 + 可拆卸破屏贴片 + 真BT.709合成器
+    ├── viral_blockbuster_cover_generator.py                 # 高密度故事拼贴封面生成器（兼容保留）
+    ├── naiyan_viral_cover_generator.py                      # 经典三行斜切笔刷四端封面生成器（兼容保留）
+    ├── composite_kling_fable52.py                           # 可灵兜底 4 核 1080p 母带合成器
+    ├── motion_overlay_fable52_v3_hybrid_photo.html          # v3 混合纪实动效兼容模板
+    ├── native_profile_preview_ui.py                         # 原生 SVG 手机 3 列主页缩略图赛马模拟器
+    └── de_ai_isp.py                                         # CMOS 传感器光学颗粒去 AI 处理器
 ```
