@@ -62,6 +62,7 @@ def norm_cn_nums(s: str) -> str:
     s = re.sub(r"(?i)(?<![A-Za-z])SEC(?![A-Za-z])", "艾斯依西", s)
     s = re.sub(r"(?i)(?<![A-Za-z])SE(?![A-Za-z])", "艾斯依", s)
     s = re.sub(r"(?i)(?<![A-Za-z])AI(?![A-Za-z])", "诶爱", s)
+    s = re.sub(r"(?i)(?<![A-Za-z])L(?=[0-9二三四])", "艾尔", s)
     s = re.sub(r"(?i)(?<![A-Za-z])X(?![A-Za-z])", "艾克", s)
     s = re.sub(r"(?i)(?<![A-Za-z])C(?![A-Za-z])", "西", s)
     s = re.sub(r"(?i)(?<![A-Za-z])K(?![A-Za-z])", "凯", s)

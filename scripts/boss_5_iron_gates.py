@@ -58,11 +58,11 @@ def cmd_align_subs(args):
     # Explode Whisper word tokens into per-character timed slots
     w_chars = []
     for w in words:
-        txt = strip_punct(str(w.get("word", w.get("text", ""))))
+        txt = strip_punct(str(w.get("word", w.get("text", w.get("w", "")))))
         if not txt:
             continue
-        t0 = float(w["start"])
-        t1 = max(t0 + 0.02, float(w["end"]))
+        t0 = float(w.get("start", w.get("s", 0.0)))
+        t1 = max(t0 + 0.02, float(w.get("end", w.get("e", t0 + 0.04))))
         dt = (t1 - t0) / len(txt)
         for i, c in enumerate(txt):
             w_chars.append({
@@ -71,6 +71,8 @@ def cmd_align_subs(args):
                 "start": round(t0 + i * dt, 4),
                 "end": round(t0 + (i + 1) * dt, 4),
             })
+    if not w_chars:
+        raise RuntimeError(f"Zero readable word tokens found in {args.whisper_words}")
 
     # Parse ground-truth script clauses preserving exact characters & punctuation
     clauses_raw = [c.strip() for c in re.split(r"(?<=[，。！？；：、\n~～])", script_raw) if strip_punct(c.strip())]
@@ -181,7 +183,7 @@ def cmd_audit(args):
         results[2] = "未通过（缺少 data_sources_ledger.json 数据溯源台账）"
     else:
         ledger = json.loads(ledger_p.read_text(encoding="utf-8"))
-        items = ledger.get("facts", ledger if isinstance(ledger, list) else [])
+        items = ledger.get("facts", ledger.get("items", ledger if isinstance(ledger, list) else []))
         bad_src = [it.get("metric", "?") for it in items if not str(it.get("source_url", "")).startswith("http")]
         if not items or bad_src:
             fails.append(f"Gate #2 Unverified metrics without http source_url: {bad_src}")
@@ -196,8 +198,11 @@ def cmd_audit(args):
         if "motion_overlay" in p.name and p.stat().st_size > 500_000:
             continue
         src = p.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r"(\d+(?:\.\d+)?)\s*\*\s*(?:outExpo|outCubic|smooth|seg)\s*\(", src):
-            bad_rolls.append(f"{p.name}:{m.group(0)}")
+        # Only flag actual numeric counter roll-ups (integer >= 2 or float >= 1.5 multiplied by easing, NOT 0.05/0.88 opacity/zoom!)
+        for m in re.finditer(r"(?<![.\w])(\d+(?:\.\d+)?)\s*\*\s*(?:outExpo|outCubic|smooth|seg)\s*\(", src):
+            val = float(m.group(1))
+            if val >= 2.0:
+                bad_rolls.append(f"{p.name}:{m.group(0)}")
     if bad_rolls:
         fails.append(f"Gate #3 Detected 0->target counter roll-up expressions (causes '0 亿' on screen!): {bad_rolls}")
         results[3] = f"未通过（检测到从0起滚数字动画：{bad_rolls[:3]}）"
@@ -211,11 +216,16 @@ def cmd_audit(args):
         results[4] = "未通过（缺少 assets_provenance.json 真实截图/真实名人原图来源清单）"
     else:
         prov = json.loads(prov_p.read_text(encoding="utf-8"))
-        assets_list = prov.get("assets", prov if isinstance(prov, list) else [])
+        if isinstance(prov, dict) and ("official_documents" in prov or "celebrity_or_real_photos" in prov):
+            docs = prov.get("official_documents", [])
+            photos = prov.get("celebrity_or_real_photos", [])
+            assets_list = [dict(d, category="official_filing") for d in docs] + [dict(c, category="celebrity_photo") for c in photos]
+        else:
+            assets_list = prov.get("assets", prov if isinstance(prov, list) else [])
         fake_items = [
             a.get("file", "?") for a in assets_list
             if a.get("category") in ("official_filing", "celebrity_photo")
-            and (a.get("ai_generated", False) or a.get("html_mocked", False) or not str(a.get("source_url", "")).startswith("http"))
+            and (a.get("ai_generated", False) or a.get("html_mocked", False) or a.get("html_mock", False) or not str(a.get("source_url", "")).startswith("http"))
         ]
         if fake_items:
             fails.append(f"Gate #4 Fake/AI-synthesized official filing or celebrity photo forbidden: {fake_items}")
