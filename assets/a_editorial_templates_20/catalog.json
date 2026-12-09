@@ -1,0 +1,106 @@
+{
+  "collection": "A版·大刊百变风 20套新增高定模板库 (M01–M20)",
+  "unlimited_original_rule": "Not limited to these 20 + original 6 templates; freely invent brand-new bespoke high-fashion editorial templates matching each episode topic whenever an even better visual concept fits (must obey: 100% locked Naitang face, strict zero blazer/jacket, fuller G+ deep-V haute couture dress, varied pose/angle, chic bilingual typography >=2.5x scale contrast, zero roadside-shop top headers, zero AI celebrity faces, dual 3:4 + 4:3 covers).",
+  "templates": [
+    {
+      "id": "M01",
+      "file": "M01_polaroid_gallery.jpg",
+      "name": "拍立得画廊悬浮框"
+    },
+    {
+      "id": "M02",
+      "file": "M02_torn_paper_collage.jpg",
+      "name": "斜切手撕铜版纸拼贴"
+    },
+    {
+      "id": "M03",
+      "file": "M03_vinyl_album_sleeve.jpg",
+      "name": "黑胶唱片豪华封套"
+    },
+    {
+      "id": "M04",
+      "file": "M04_fluted_glass_refraction.jpg",
+      "name": "建筑百叶玻璃折射"
+    },
+    {
+      "id": "M05",
+      "file": "M05_french_new_wave_poster.jpg",
+      "name": "法式新浪潮电影海报"
+    },
+    {
+      "id": "M06",
+      "file": "M06_ginza_neon_night.jpg",
+      "name": "东京银座霓虹夜刊"
+    },
+    {
+      "id": "M07",
+      "file": "M07_sothebys_auction_catalogue.jpg",
+      "name": "苏富比艺术拍卖图录"
+    },
+    {
+      "id": "M08",
+      "file": "M08_blueprint_spec_sheet.jpg",
+      "name": "工业蓝图精密标尺"
+    },
+    {
+      "id": "M09",
+      "file": "M09_pantone_swatch_card.jpg",
+      "name": "潘通色卡高级潮刊"
+    },
+    {
+      "id": "M10",
+      "file": "M10_vanity_mirror_reflection.jpg",
+      "name": "镜面虚实双影构图"
+    },
+    {
+      "id": "M11",
+      "file": "M11_leica_circular_aperture.jpg",
+      "name": "徕卡圆窗取景框"
+    },
+    {
+      "id": "M12",
+      "file": "M12_botanical_glasshouse_sunbeam.jpg",
+      "name": "热带温室光影画报"
+    },
+    {
+      "id": "M13",
+      "file": "M13_brutalist_concrete_ribbon.jpg",
+      "name": "粗野清水混凝土封条"
+    },
+    {
+      "id": "M14",
+      "file": "M14_gold_foil_invitation.jpg",
+      "name": "黑金烫金晚宴请柬"
+    },
+    {
+      "id": "M15",
+      "file": "M15_dualtone_split_screen.jpg",
+      "name": "冷暖高反差垂直切屏"
+    },
+    {
+      "id": "M16",
+      "file": "M16_kodak_35mm_film_strip.jpg",
+      "name": "35mm柯达胶片齿孔"
+    },
+    {
+      "id": "M17",
+      "file": "M17_wall_street_scrapbook_circle.jpg",
+      "name": "华尔街剪报红笔圈重点"
+    },
+    {
+      "id": "M18",
+      "file": "M18_apple_liquid_glass_night.jpg",
+      "name": "苹果暗夜液态玻璃"
+    },
+    {
+      "id": "M19",
+      "file": "M19_haute_couture_perfume_ad.jpg",
+      "name": "顶奢高定香水广告大片"
+    },
+    {
+      "id": "M20",
+      "file": "M20_first_class_boarding_pass.jpg",
+      "name": "头等舱登机牌创意"
+    }
+  ]
+}
