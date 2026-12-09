@@ -1,13 +1,13 @@
 ---
 name: naitang-kling
-version: "6.7.0"
+version: "6.8.0"
 description: >-
-  「奶糖可灵谷歌商业版 6.7.0（EP27复盘五条永久红线铁律焊死版：1.口型+75ms视觉张嘴前移零帧差同步；2.全片数字一手出处台账前后100%一致；3.数字动画念到即到位严禁出现"0亿"；4.官方SEC/财报文件100%官网真截图&现实名人照片100%真实网图严禁AI合成造假；5.定稿原文强制贴轴+逐字通读零错字 + 四合一混合素材 & Claude Fable 5.2无限制引流特效 + 1.10x轻快提速 + 百变穿搭凸显G罩杯4K母片 + 25基因活体封面 + 奶盐极简钩子5话题 + jeniuscodexcomputeruse极速四端发布旗舰版）」——由多脑 AI 管理层协同驱动的商业/人物传记/前沿科技口播工业母机。
-  🚨 开工必读与交片必附死命令（永久生效）：每期开工前必须先读取项目目录 `PROJECT_PERMANENT_RULES.md`；每期交片（及发布前）必须运行 `scripts/boss_5_iron_gates.py audit` 并在回复顶部逐条附上《五条永久铁律交片自检表》（逐条写明「已检查 / 结果」：1.口型零早晚帧差同步；2.数字有权威出处且前后一致；3.念到数字时已100%到位绝无"0亿"；4.官方文件真截图&名人照片真实网图零AI合成造假；5.字幕零错字），任何一条未过关必须先改好再交！
-  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖6.0」「奶糖6.1」「奶糖6.2」「奶糖6.4」「奶糖6.5」「奶糖6.6」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业或前沿科技口播视频时必须读取并严格执行。
+  「奶糖可灵谷歌商业版 6.8.0（EP27–EP45 全量复盘 20 条永久红线铁律焊死旗舰版：1–5.口型+75ms零帧差/一手数据台账/数字念到即到位零0亿/官网真截图+真名人原图零造假/定稿字幕零错字；6–12.默认A版大刊百变风好评定型+中英洋气大刊字体+百变姿势角度+严禁路边土味顶字+严禁穿外套+饱满G+深V露沟；13–17.三大爆款赛道+无限制Claude Fable 5.2 High+真TikTok律动BGM(-12 LUFS/-10.5 dB)+开屏0.1s强冲击钩子+品牌实体100%真款保真；18–20.Google Flow降频防冻三招+微信视频号3:4/4:3双封强制双传+TTS语速5.20–5.60字/秒硬门禁 + Cua Driver 替代 Peekaboo + jeniuscodexcomputeruse极速四端发布）」——由多脑 AI 管理层协同驱动的商业/科技/电车/清醒财富口播工业母机。
+  🚨 开工必读与交片必附死命令（永久生效）：每期开工前必须先读取项目目录 `PROJECT_PERMANENT_RULES.md`；每期交片（及发布前）必须运行 `scripts/boss_5_iron_gates.py audit` 并在回复顶部逐条附上《五条永久铁律交片自检表》（逐条写明「已检查 / 结果」），任何一条未过关必须先改好再交！
+  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖6.0」「奶糖6.1」「奶糖6.2」「奶糖6.4」「奶糖6.5」「奶糖6.6」「奶糖6.7」「奶糖6.8」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业、电车或前沿科技口播视频时必须读取并严格执行。
 ---
 
-# 奶糖可灵谷歌商业版 6.7.0（`naitang-kling` v6.7.0）工业化全链路标准手册
+# 奶糖可灵谷歌商业版 6.8.0（`naitang-kling` v6.8.0）工业化全链路标准手册
 
 > **🚨 最高优先级死命令（EP27 复盘五条永久红线铁律 · 开工前必读 · 交片必逐条附「已检查 / 结果」！）**：
 > 以后每一期视频开工前，**必须第一步先读一遍项目根目录的 `PROJECT_PERMANENT_RULES.md`**；每一期交片时，**必须运行 `./scripts/boss_5_iron_gates.py audit` 并附上以下 5 条的自检结果（逐条写「已检查 / 结果」），没过关的先原地改好再交**：
@@ -19,7 +19,7 @@ description: >-
 > 6. **问题6 · 老板钦定双版封面官方命名（永久默认「A版·大刊百变风」· 按需切「B版·海报飞白风」）**：每期竖封（`3:4`）与原生横封（`16:9` + `4:3`）**默认永久执行 `A版·大刊百变风`**（100% `image-generator` 原生一体直出，在 `cover_redesign_glam_diverse_6/` 与 `cover_ab_showdown_20/A_layout/` 六大高级大刊构图中轮换，0 撞色 0 撞构图、100% 奶糖真脸近景、饱满 G+ 深V露沟穿搭、极简 1–2 行干净大字零遮挡、零 AI 名人脸）；**仅当老板点名 `「B版·海报飞白风」`/`「用海报飞白风」`/`「这期封面用B版」` 时**，当期切回 **`B版·海报飞白风`**（`cover_ab_showdown_20/B_layout/`：品牌色电影海报 + 左上霓虹胶囊 + 底部 `-7.2°` 三行飞白反白红字 + 饱满深V礼服），下期自动恢复默认 `A版·大刊百变风`！
 > 7. **问题7 · 极简一句话钩子描述（彻底删除一切废话小作文！）**：四大平台作品描述/正文/简介**只写 1 句 15–28 字强悬念反问句 + 5 个高权重 `#话题`**，严禁写长段财报摘要、数据剧透或“不构成投资建议”等废话（AI 声明统一只勾平台原生开关）！
 
-本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP27 实战淬炼全面定版的 **v6.7.0 零硬伤旗舰版**。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
+本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP45 实战淬炼、完整焊死 **20 条老板永久红线铁律** 的 **v6.8.0 零硬伤终极旗舰版**（EP37–EP45 全新 `A版·大刊百变风` 封面获老板好评定型，底层已全面升级 `Cua Driver` 替代已卸载的 `Peekaboo`）。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
 
 ---
 
@@ -77,36 +77,23 @@ description: >-
 
 | 席位 | 担当模型 / 调用指令 | 核心权责 |
 | :--- | :--- | :--- |
-| **总工头 & 终审调度** | **Antigravity (Gemini 4)** | 孤狼实时热点嗅探、驱动 `gflow` / `peekaboo` / `jeniuscodexcomputeruse`、双耳听审 WAV、跑 `sync_flow_onetake.py v6.2.0` 五重门禁与 16GB 流式合成、老板六关严审及四端发布。 |
+| **总工头 & 终审调度** | **Antigravity (Gemini 4)** | 孤狼实时热点嗅探、驱动 `gflow` / `cua-driver` / `jeniuscodexcomputeruse`、双耳听审 WAV、跑 `sync_flow_onetake.py v6.2.0` 五重门禁与 16GB 流式合成、老板六关严审及四端发布。 |
 | **红队核查 & 事实审计** | **OpenAI `gpt-6.2-astra High`** (`codex exec --ephemeral --skip-git-repo-check --sandbox read-only -c model_reasoning_effort="high"`) | 联网直查 SEC EDGAR / WSJ / OECD 一手原件，严打时序倒挂、财报/会计准则误差与数据张冠李戴。 |
 | **反AI味总编 & 爆款节奏** | **Claude High** (`cat script \| claude -p --effort high --tools "" -- "<prompt>"`) | 逐句清零 AI 味腔调与逻辑断层、校验 SOX/GAAP 商业机制深度、打磨 3 秒爆款开场钩子与 60 秒评论区站队结尾（≥9.0 PASS 方可开工！）。 |
 | **流量增长 & 逻辑审计 Subagents** | **Gemini `pro` Subagents** | 千万粉操盘手视角拷打完播率/点击率/评论转化率，华尔街视角核验底层因果链条。 |
 
 ### 🆕 桌面与浏览器操控极速调度铁律（v6.5 老板特别强调 · 严禁退回慢速手点！）
 1. **⚡ 默认第一优先走 `jeniuscodexcomputeruse`（OpenAI Codex CLI `native_computer` / `SkyComputerUseClient` · 代码模式批量极速执行 + 自动关终端！）**：
-   - 凡需自动化操控 **抖音（`creator.douyin.com`）、小红书（`creator.xiaohongshu.com`）、B 站（`member.bilibili.com`）**、Google AI Studio 或本机 62+ 预授权 Mac 应用，**一律第一优先读取 `~/.gemini/config/skills/jeniuscodexcomputeruse/SKILL.md`，调用 `scripts/launch_codex_cu.sh --no-activate --url "<target_url>" --prompt-file <prompt.txt>` 批量极速执行（配合 `schedule` 监控 `inspect_latest_rollout.py`），严禁在这些非受限网页上弃用 `jeniuscodexcomputeruse` 退回 `peekaboo` 慢速一帧一帧单步手点！**
+   - 凡需自动化操控 **抖音（`creator.douyin.com`）、小红书（`creator.xiaohongshu.com`）、B 站（`member.bilibili.com`）**、Google AI Studio 或本机 62+ 预授权 Mac 应用，**一律第一优先读取 `~/.gemini/config/skills/jeniuscodexcomputeruse/SKILL.md`，调用 `scripts/launch_codex_cu.sh --no-activate --url "<target_url>" --prompt-file <prompt.txt>` 批量极速执行（配合 `schedule` 监控 `inspect_latest_rollout.py`），严禁在这些非受限网页上弃用 `jeniuscodexcomputeruse` 退回慢速一帧一帧单步手点！**
    - **🆕 Google Flow 生图与拍视频专用无拦截通道（`gflow-cli v0.115.0+`）**：日常桌面 Chrome 若装有 AI 网页注入扩展会被 `flow.google.com` 报 DOM 篡改警告；统一使用 `GFLOW_CLI_TRANSPORT=ui_automation GFLOW_CLI_BROWSER_VISIBILITY=headed gflow ...` 拉起**独立零扩展有头 Playwright Chromium**（过谷歌真人 reCAPTCHA 高分校验，单条下完自动关窗零占内存）！
    - **ASCII 短路径铁律**：上传文件前先拷贝至纯英文短路径（如 `/tmp/ep04_video.mp4`、`/tmp/ep04_dy_3x4.jpg`），规避 macOS `Cmd+Shift+G` 中文输入法吞字坑。
    - **🆕 任务结束自动关终端铁律（v4.4 新增）**：`launch_codex_cu.sh` 默认挂载后台 `auto_close_watcher.py`，在 rollout 写入 `task_complete` 后 3 秒自动退出该窗 `codex` 并静默关闭该精确终端窗口（绝不留满屏闲置终端）；验收完毕也可顺手调 `close_codex_cu.sh --all` 兜底核清。
-   - **🆕 受限域名秒切 `peekaboo` v4 路由（v4.4 血泪复盘）**：`SkyComputerUseClient` 官方域名黑名单会拦截 `channels.weixin.qq.com`（微信视频号助手）等站点并报错 `Computer Use is not allowed on the current browser URL`。遇到此类受限页面时**零迟疑直接切 `/opt/homebrew/bin/peekaboo` v4 CLI 接管**，丝滑走完上传、双封面编辑、下拉选框与发表！
+   - **🆕 受限域名秒切 `Cua Driver`（`cua-driver`）路由**：`SkyComputerUseClient` 官方域名黑名单会拦截 `channels.weixin.qq.com`（微信视频号助手）等站点并报错 `Computer Use is not allowed on the current browser URL`。遇到此类受限页面时**零迟疑直接切 `cua-driver` MCP / `/Users/jiangshun/.local/bin/cua-driver` 接管**，后台零抢焦丝滑走完上传、双封面编辑、下拉选框与发表！
 2. **日常网页自动化（Chrome 开启远程调试时）—— 优先走 `chrome_devtools` MCP**：
    - 网页导航、DOM 填表、穿透 Shadow DOM、提取 `<video>` 1080p 直链直接 `curl` 秒下，一律优先 `chrome_devtools` MCP（`--autoConnect --channel=stable`）。
-3. **macOS 原生文件选择框上传/下载 —— 配合 `peekaboo` v4 秒级直传**：
-   - 当 `chrome_devtools` 点击上传按钮弹出 macOS `NSOpenPanel` 文件框时，统一使用 **`peekaboo` v4 标准按键流**（注意：`peekaboo hotkey` 已在 v4 移除，必须用 `peekaboo press`）：
-     ```bash
-     printf "%s" "$ABS_FILE_PATH" | pbcopy
-     /opt/homebrew/bin/peekaboo app switch --to "Google Chrome" --foreground
-     sleep 0.25
-     /opt/homebrew/bin/peekaboo press cmd+shift+g --foreground
-     sleep 0.45
-     /opt/homebrew/bin/peekaboo press cmd+a cmd+v --delay 120 --foreground
-     sleep 0.35
-     /opt/homebrew/bin/peekaboo press return --foreground
-     sleep 0.7
-     /opt/homebrew/bin/peekaboo press return --foreground
-     ```
-     全程 `1.5 秒` 精准选中上传，严禁让用户手动拖文件！
-    - **🆕 多 Chrome 实例冲突精准锚定（v4.5 新增）**：若本机存在后台 Playwright 无头 Chrome 进程导致 `open -a "Google Chrome"` 或 `peekaboo` 报 `Multiple apps match 'Google Chrome'`，用 `ps -eo pid,command | grep "Google Chrome.app"` 找到交互式 Chrome 进程号，并传 `--app "PID:<pid>"` 精准观察与操控，严禁误触无头进程。
+3. **macOS 原生文件选择框上传/下载 —— 配合 `Cua Driver`（`cua-driver`）秒级直传**：
+   - 当网页弹出 macOS `NSOpenPanel` 文件框时，优先使用 `cua-driver` MCP 的 `browser_set_input_files` 或 `run_steps`（`clipboard_write` + `hotkey cmd+shift+g` + `hotkey cmd+v` + `press_key return`）在后台秒级精准选中上传，严禁让用户手动拖文件！
+   - **多 Chrome 实例精准锚定**：使用 `cua-driver` 的 `list_windows` 获取交互式 Chrome 精确 `pid` / `window_id` 并传入 `run_steps`/`click`，严禁误触后台无头进程。
 4. **本机非交互调用 `claude` CLI 防阻塞铁律**：
    - 必须带 `--permission-mode bypassPermissions --settings '{"hooks":{}}' --strict-mcp-config --mcp-config '{"mcpServers":{}}'` 且在变长参数 `--add-dir <DIR>` 后加 `-- "<prompt>"` 并重定向 `</dev/null`；Playwright 渲染统一指定 `channel="chrome"` 直接复用本机 Chrome，避免缺少 `chrome-headless-shell` 报错。
 
@@ -247,7 +234,7 @@ description: >-
 - **🚨 四大平台标题与正文彻底去啰嗦整改铁律（老板亲传 `@奶盐和朋友` 爆款标杆 · 永久生效！）**：
   - **❌ 永久严禁写 100–200 字的数据罗列小作文或正文免责废话！**（AI 声明与风险提示统一通过平台原生勾选框开启，绝不写进正文污染版面、剧透完播！）
   - **✅ 四端统一极简公式**：**`1–2 句 15–28 字直击人心的悬念反问句` + `#真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`**（例：`贾跃亭是怎么把千亿帝国一路输到今天的？ #真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`）！
-获用户明确授权发布时，**⚡ 强制第一优先使用 `jeniuscodexcomputeruse`（`launch_codex_cu.sh --no-activate --url ...`，Codex `SkyComputerUseClient` 代码模式批量极速执行，完成后自动关闭终端；严禁在抖音/小红书/B站上弃用 `jeniuscodexcomputeruse` 改用 `peekaboo` 慢速单步点！）**，仅在 `SkyComputerUseClient` 硬拦截的受限域名（**微信视频号 `channels.weixin.qq.com`**）才切 `/opt/homebrew/bin/peekaboo` v4 CLI 兜底，并用 `peekaboo see` 做终检截图核验；以后每次制作新视频**默认四端同步发布（抖音 + 小红书 + 微信视频号 + 哔哩哔哩 B 站）**：
+获用户明确授权发布时，**⚡ 强制第一优先使用 `jeniuscodexcomputeruse`（`launch_codex_cu.sh --no-activate --url ...`，Codex `SkyComputerUseClient` 代码模式批量极速执行，完成后自动关闭终端；严禁在抖音/小红书/B站上弃用 `jeniuscodexcomputeruse` 改用慢速单步点！）**，仅在 `SkyComputerUseClient` 硬拦截的受限域名（**微信视频号 `channels.weixin.qq.com`**）切 `Cua Driver`（`cua-driver` MCP / CLI）接管，并用 `cua-driver` 的 `get_window_state` / `get_desktop_state` 做终检截图核验；以后每次制作新视频**默认四端同步发布（抖音 + 小红书 + 微信视频号 + 哔哩哔哩 B 站）**：
 - **🆕 跨区/海外慢上行 `19MB` 真 1080p 防超时直传铁律（v4.4 血泪复盘）**：
   - 在海外或代理线路下向 **小红书 / 微信视频号** 上传 `60MB+` 高码率母片时，若单线程速度仅 `~60KB/s`，极易在 `60%~74%` 触发国内 OSS `10 分钟` 签名令牌过期报「视频上传失败 / 网络出错」；
   - 遇到上传超时/报错时，立即用 `ffmpeg -y -i master_1080p.mp4 -c:v libx264 -preset medium -crf 22 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video_fast_1080p.mp4` 生成 **`~19MB` 真 `1920×1080 @ 30fps` 极速直传副本**（小红书实测仍识别「检测为高清视频」，上传速度提升 3 倍稳过令牌窗口！）；抖音与 B 站继续优先直传 `60MB` 高码率原片。
@@ -261,7 +248,7 @@ description: >-
    - **🆕 Web 端防卡单提示（v4.5 实测）**：小红书网页版「更多设置」仅含可见范围与定时发布，**不提供单条“禁止下载”按钮**（为小红书 App 账号级全局设置），核验封面与 AI 声明后即可直接点击「发布」，避免 Codex CU 因找不到单条下载开关而停在草稿！
    - 🚨 **跨时区定时巨坑预警（血泪复盘！）**：小红书前端默认回填虽按电脑本地时区显示，但提交 `notePostTiming.postTime` 时后端**强制把输入框字面值当东八区（UTC+8 北京时间）解析**！若电脑在非东八区（如美东 EST），定时框**必须直接选北京时间的字面日期与钟点**（如 `2026-12-01 09:00`）；若误填美东时间早于当前北京时间，后端会静默把 `schedule_post_time` 置 `0` 变成**立即发布**！
 3. **微信视频号助手**（`https://channels.weixin.qq.com/platform/post/create`）：
-   - **直走 `/opt/homebrew/bin/peekaboo` v4 CLI（受限域名免踩坑！）**：`SkyComputerUseClient` 会拦截 `channels.weixin.qq.com`，直接用 `peekaboo click --at x,y --foreground` + Chrome 原生 `Edit -> Paste`（免疫中文输入法吞字！）丝滑走完上传、双卡封面与发表（若登录态过期弹扫码页，先暂停请用户微信扫码）；
+   - **直走 `Cua Driver`（`cua-driver` MCP / CLI · 受限域名免踩坑！）**：`SkyComputerUseClient` 会拦截 `channels.weixin.qq.com`，直接用 `cua-driver` 的 `run_steps` / `click` / `clipboard_write` 后台零抢焦丝滑走完上传、双卡封面与发表（若登录态过期弹扫码页，先暂停请用户微信扫码）；
    - 上传失败重试坑：若出现「网络出错，请重新上传」，点「删除」后会弹出**橙色二次确认框「删除后需重新上传 → 删除」**，须再点一次橙色「删除」方会清空重传，并改传 `~8~19MB` 真 1080p 极速直传版；
    - 页面位于 `wujie-app` Shadow DOM 内：分别点开 **「个人主页卡片 3:4 → 编辑」**（上传 `3:4` 封面并点确认）与 **「分享卡片 4:3 → 编辑」**（弹窗必点 **「直接编辑」** 拒绝复用 3:4 图，上传 **原生 `4:3` `1440×1080` 防裁切封面** 并**截图肉眼核验预览区零裁字**后再点确认！）；
    - 填纯正文 + 末尾逐个加 `#话题 `（带尾空格自动变蓝标）+ 填短标题（🚨 **v4.5 防拦截红线：视频号短标题严禁使用中文逗号 `，`**，停顿处一律用**空格**代替！）→ **`位置` 选 `不显示位置`** → **`添加到合集` 选对应系列合集（如 `AI真相系列`）** → **✅ v6.1/v6.2 永久铁律：默认勾选 `声明原创 ☑`（弹窗勾选协议并点确认「声明原创」，开通评论区广告分成！）** → **`视频标注` 必选 `含AI生成内容`** → 点「发表」并验收绿标 **`已发表`**！
@@ -309,3 +296,69 @@ description: >-
   3. **小红书（Xiaohongshu）**：发布页底部自主声明/更多设置必须勾选 **`AI生成 / 内容由AI辅助生成`**（若页面提供原生开关）。
   4. **B 站（Bilibili）**：发布页创作声明必须勾选 **`包含AI生成内容`**。
   5. **如视频号仍弹出「出镜人身份验证」通知**：点击手机端通知「了解详情」走官方豁免通道 **「无真人出镜 / AI 虚拟数字人形象」** 提交说明即可解除限制（切勿把 AI 形象当真人去刷脸！）。
+
+## 🚨 永久补充铁律：封面百变手势 / 肢体动作 / 拍摄角度（老板钦定 · 自 EP43 起全系列生效！）
+- 只要 **100% 锁死同一张奶糖真脸五官** 与 **饱满傲人 G+ 深 V 沙漏身材**，每一期封面的 **手部动作、身体姿态（站/坐/倚靠/侧身回眸/轻抱双臂/单手叉腰/手持道具互动/动态行走抓拍）、镜头机位与拍摄角度（微仰拍/3/4侧拍/斜构图/微俯拍）** 都必须大胆变化、相邻 6 期绝不重样，彻底告别僵硬正面平拍！
+
+## 🚨 铁律 11（老板钦定永久红线 · 彻底封杀「上字下人」路边广告店土味排版 · 顶奢大刊艺术总监级构图与字体设计！）
+- **❌ 永久严禁「顶部居中两行大黑字 + 人物大头照居中」的路边打印店土味排版！**（绝不允许连续多期把文字死板堆在最顶部白条/天空里、人物死板居中平拍！）
+- **✅ 每一期 `A版·大刊百变风` 必须像一线时尚杂志（Vogue / GQ / Wallpaper* / Bloomberg Businessweek）艺术总监出品，每期在 6 大高级排版流派中轮换，相邻 6 期文字位置、字体气质、景深层次、人物姿势与色温绝不重样**：
+  1. **【景深穿插大字】Behind-Subject 3D Depth**：巨型雕塑感英文/数字主视觉（如 `ET5T` / `TOP 20%` / `10.3万`）**穿插遮挡在奶糖发丝与肩颈后方**，辅以左下或右下不对称极简电影副标题；
+  2. **【底部电影大片压字】Bottom-Anchored Cinema Poster**：画面满幅顶到最上沿（绝无白条/空顶），人物偏中上或侧身大近景，高级衬线/粗黑对比排版落在底部安全区（`y ∈ [66%, 87%]`，避开右下角与左下播放量）；
+  3. **【瑞士左栏不对称排版】Asymmetric Swiss Left-Rail**：奶糖以 3/4 侧身/回眸/倚靠占右侧 `55%`，左侧用极致克制的杂志左对齐大小字阶 + 细分割线 + 高饱和点睛词构成高智感大刊网格；
+  4. **【竖排东方摩登杂志】Vertical Spine Editorial**：一侧精致竖排大刊主标 + 底部横向钩子数字，高级画报感拉满；
+  5. **【错落撞色色块/杂志折页】Editorial Color-Block & Cut**：大面积质感暗调或高调底色 + 精细杂志标题层级 + 真实官方数据/实拍主角局部穿插；
+  6. **【真实头条大刊封面】Masthead & Pull-Quote**：精致杂志刊头 + 斜切高亮批注/手写荧光笔重点 + 强烈光影层次的人物抓拍。
+- **核心设计硬标准**：**字号大小必须有 2.5× 以上的视觉层级反差**（绝不两行一样大的平铺字！）、**构图满幅有电影景深光影**、**手势/姿势/机位角度百变**、**近景/中近景确保奶糖真脸与 G+ 深V 身材在手机小缩略图里一眼抓人**、**100% 合规绝不遮脸遮胸**！
+
+- **✨ 洋气中英文大刊混排与高定字体铁律（老板亲定进化升级！）**：
+  - **强制中英文混排高级感**：每期封面巧妙融入 **1–2 处精炼洋气的英文大刊视觉词/短语**（如 `NEW ET5T` / `TOP 20%` / `THE INCOME ILLUSION` / `THE 28-YEAR GAP` / `MARKET BRIEF · DEC 19` / `ISSUE NO.43`），与核心中文爆款钩子形成国际一线大刊（*Vogue / Wallpaper\* / Monocle / GQ / Financial Times*）的洋气层次感！
+  - **彻底告别土味单一粗黑体**：必须采用**洋气高定混搭字体系**——**西文高奢衬线体 / 优雅斜体（Didot / Bodoni / Cormorant Italic）或建筑感超窄无衬线大字（Condensed Grotesk）** + **中文高定粗衬线/锐利极简黑体/金属箔质感字**，做到**字号跨度 ≥ 2.5×、粗细对比强烈、中英错落叠压或景深穿插在人物发丝/肩颈后方**，彻底甩开路边广告店土味，持续自我迭代进化！
+
+## 🚨 铁律 12（老板钦定永久死红线 · 奶糖永远不允许穿任何外套/西装外套/夹克 · 封面与视频母片全线生效！）
+- **❌ 永久严禁奶糖穿任何西装外套、小香风外套、夹克、风衣、开衫或外搭！**（不管是 3:4/16:9 封面，还是正片口播 4K 演播室母片，一律不准穿外套！）
+- **✅ 永久唯一穿搭标准（百变不重样 + 凸显饱满 G+ 身材 + 100% 合规高级感）**：只穿**无袖/细吊带/挂脖/一字肩/单肩/心形抹胸/深 V 露沟高定晚礼服、真丝吊带裙、天鹅绒深 V 礼服、缎面挂脖裙**等贴身露肩露锁骨露深 V 曲线的优雅单穿高定裙装！
+
+## 🚨 铁律 13（老板钦定账号终极定位 · 永久封杀医保/国补/养老金等土味民生科普 · 聚焦三大顶流赛道 + 分合集矩阵运营！）
+- **❌ 永久封杀土味低流量选题**：严禁再做医保卡、国补、个人养老金、余额宝利率、社保报销等“政务/居委会科普风”土味话题！
+- **✅ `@总裁陛下` 永久三大核心爆款赛道 & 独立合集矩阵**：
+  1. **合集一 · `AI与前沿科技`**：AI 大模型、英伟达/算力芯片、机器人/具身智能、SpaceX/星舰、硅谷巨头商业暗战；
+  2. **合集二 · `新能源与豪车真相`**：蔚来（如全新 ET5T/ES6/ET9）、特斯拉、小米、华为智驾、保时捷等顶级电车/豪车新品曝光、实测与商业真账；
+  3. **合集三 · `清醒财富与现实焦虑`**：对标 `@奶盐和朋友` 爆款情绪引擎——阶层分化、收入真相（如《月入8648就算前20%？》）、35岁到63岁断档、下一个十年最赚钱行业、普通人搞钱突围、资产分化等高互动强讨论话题！
+- 每期发布时，必须按赛道精准归入对应合集（若平台尚未建新合集，在对应赛道首期直接创建或归入最匹配系列合集）！
+
+## 🚨 铁律 14（老板钦定永久死命令 · 无限制超级牛逼电影级动态特效引擎编写必须交给 Claude Fable 5.2 High · 严禁限制其自身实力！）
+- **❌ 严禁跳过 `Claude Fable 5.2 High` 自己手写替代，更严禁给它套框框限制它的自身实力！** 每一期视频的 **无限制超级牛逼电影级动态特效引擎（`overlay/build_epXX_motion.py`）** 必须 100% 强制交给 **`Claude Fable 5.2 High`**（`/Users/jiangshun/.local/bin/claude -p --model claude-fable-5-2 --effort high --permission-mode bypassPermissions --settings '{"hooks":{}}' --strict-mcp-config --mcp-config '{"mcpServers":{}}' --add-dir <EP_DIR> -- "<prompt>" </dev/null`）亲自操刀编写！
+- **🔥 彻底释放 `Claude Fable 5.2 High` 自身巅峰实力（零审美束缚铁律）**：
+  1. **绝不帮它画框框、绝不规定具体套路**：不要强行限制它的色彩体系、版式流派、图形结构或动效技法（不要写成死板的“左边放柱状图、右边放卡片”指令）；**只给它当期定稿脚本/音频时间轴/权威数据台账/真实官网截图路径 + 底层工程接口（`window.renderFrame(f)`、`timeline_meta.json` 契约、圆框 `r+0.5=158.5` 物理镂空、数字念到即到位零`"0"`、字幕零错字）**，把 100% 的电影美术指导权、镜头动势、光影层次、字体排印与视觉震撼力全部交给 **`Claude Fable 5.2 High`** 自由发挥、无上限拉满！
+  2. **高效任务简报防超时**：传给 `Claude Fable 5.2 High` 的任务简报精炼指向文件路径，让它直接用写盘工具输出 `overlay/build_epXX_motion.py`，写完由总工头跑 8 帧 QC 实检与圆框像素门禁（`hole_alpha_max==0 & collar_alpha_min==255`），有工程问题再交给 `Claude Fable 5.2 High` 自己精修！
+## 🚨 铁律 15（老板钦定永久死命令 · 每期必配真·TikTok/抖音洗脑律动 BGM · 手机外放 0.0s 清晰抓耳！）
+- **❌ 永久严禁无 BGM、严禁用干瘪发闷的简陋合成器充数、严禁把 BGM 混音压到手机外放听不见！**（血泪复盘：之前合成轨原始音量低至 `-19 ~ -25 dB` 又叠 `-14.5 dB` + `ratio=5` 狠侧链，导致成片在手机外放里几乎听不出 BGM！）
+- **✅ 真·TikTok 爆款律动 BGM 硬标准**：
+  1. **专业母带级 TikTok 现代节拍库（`shared/tiktok_bgm_library/`，相邻期轮换绝不重样）**：每期必须使用真正专业混音制作、120–126 BPM、前 0.5 秒就有洗脑鼓点/律动钩子的 TikTok/抖音风曲目（Slap-House / Deep Club / Fashion House / Chic Synth Pop / Luxury Phonk，基准标杆：`naitang_bgm_rhythmic_groove.mp3`）；
+  2. **响度归一 + 手机外放必听清混音标准**：
+     - 入混前强制将 BGM 归一化到 **`I = -12 LUFS`（RMS ≈ `-12 dB`）**，杜绝低响度素材被淹没；
+     - 混音基准：**口播段 `BGM_DB = -10.5 dB`，实景电影段 `BGM_DB = -7.5 dB`**；
+     - 轻柔呼吸感侧链：`sidechaincompress=threshold=0.05:ratio=2.4:attack=20:release=260` + 仅轻微 `-2.0 dB` 避让人声中频，做到 **「手机外放一开声 0.0 秒就能清晰听出洗脑 TikTok 律动节拍，同时奶糖台湾腔人声 100% 透亮不打架」**；
+  3. **交片双耳终检强制核验**：每期交片前必须从**最终成片 MP4** 提取前 15s + 中段 15s 混音 WAV 用 `read_file` 亲耳实听，确认 **TikTok BGM 律动清晰抓耳不断档** 后方可发布！
+## 🚨 铁律 16（老板钦定永久原则 · 黄金 0.1s–1.85s 开屏强冲击爆款钩子大招 · 对标 EP34 留人张力 · 严禁套死模板鼓励自由创新！）
+- **✅ 每期开屏必带「黄金前 1.8 秒视觉爆点钩子」**：
+  1. **固定留人效果标准（对标 EP34《英伟达撤内控》开屏钩子冲击力）**：每一期正片 `0.10s–1.85s`（全屏口播开场第一时间），必须出现一个**强视觉冲击、手机竖屏小窗 0.3 秒一眼看懂的居中/视觉焦点爆款主钩子大字**（配精准卡点入场音效：如气浪 whoosh / 钢印重击 / 镜头快门 / 金属撞击），位置严卡在 **奶糖锁骨下方、底部卡拉OK字幕上方（`y ≈ 700–920px`，绝不挡脸、不挡深V礼服）**，停留约 `1.5–1.85s` 后利落退场让位给正片；
+  2. **彻底鼓励自由创新（严禁套死同一种飞白模板！）**：EP34 的「手撕毛刷飞白斜切双行霓虹条」是**视觉冲击力与可读性的标杆参考**，绝不是固定死模板！每期交给 **`Claude Fable 5.2 High`** 时只提「开屏 0.1s 必须有 EP34 同级强冲击居中大字钩子 + 音效（不挡脸）」，具体材质、排版、配色、破框形式与入场动效（如飞白撕裂条、金融时报红章撕纸爆标、电影镜头拉焦切字、霓虹液态金属撞击、霓虹号外封条等）**100% 放手让 `Claude Fable 5.2 High` 按当期选题自由创新、相邻期绝不重样！**
+## 🚨 铁律 17（老板钦定永久死红线 · 品牌实体产品 100% 真款真造型保真铁律 · 严禁纯文生视频瞎画假车假 Logo！）
+- **❌ 血泪教训（EP43 差评根因）**：EP43 正片 B-Roll 用纯文生视频（`t2v`）盲生蔚来汽车，导致生成出的 AI 车既不是蔚来 ET5T 的真车造型，也没有真正的蔚来 Logo，观众一眼出戏！**以后永久严禁对任何具体品牌/型号的实体产品（蔚来 ET5T/ES6/ET9、特斯拉、小米汽车、保时捷、苹果、英伟达芯片、机器人等）用纯文生视频（`t2v`）瞎编外观和 Logo！**
+- **✅ 品牌实体产品唯一允许的 2 条 100% 保真路径**：
+  1. **首选 · 真实官图/实拍原图驱动 `i2v`（Image-to-Video）**：必须先获取该品牌该型号的**真实高清官方图 / 真实无水印实拍原图**（确保车标 Logo、标志性灯组、车身腰线与真实型号 100% 一致），作为 `gflow video i2v --initial-frame <真实产品原图>` 的锁死首帧，仅做自然缓慢的电影推摇镜/环境光影流动，严禁漂移变形！
+  2. **兜底 · 高清真车/真机实拍原图电影化呈现**：若动态图生视频会导致 Logo 或车身细节变形，宁可在 `Claude Fable 5.2 High` 动效引擎中直接对**真实官方高清实拍图**做 3D 景深视差推进、高光扫射与细节标注，也绝不用一眼假的 AI 山寨产品充数！
+- **🔍 强制视觉核验门禁**：凡含具体品牌产品的 B-Roll，拍完必须抽首/中/尾帧肉眼复核 **「造型像不像真款 + Logo 对不对」**，任何变形/山寨/错标立刻作废重做，严禁混入成片！
+## 🚨 铁律 18（老板钦定永久执行 · Google Flow 降频防冻三招铁律 · 杜绝频繁 403 冷却！）
+- **招 1（严控节奏 + 复用固定项目）**：单轮连拍严格控制在 **3–4 条**，每条之间插入 **45–90 秒随机拟人间隔**，且全程固定复用 `--project`（严禁每镜新建项目叠加风控分）；单镜直接由 `ffmpeg lanczos crf=16` 本地高质升频至 1080p，省去 `gflow video upscale` 二次请求（直接砍半 Flow 热度！）；一旦碰到 `PUBLIC_ERROR_UNUSUAL_ACTIVITY` / `403`，**立刻停手冷却 35–45 分钟绝不重试硬撞**。
+- **招 2（macOS 强制走 `--browser-visibility headed` 有头真窗口 + 支持多 `--profile` 轮换）**：macOS 下调用 `gflow video i2v / t2v` 一律强制加 `--browser-visibility headed`（避开 `HeadlessChrome` 无头签发吃高风控分）；如需连续高产多期，可通过 `--profile` 分散单 profile 热度。
+- **招 3（砍掉无用 AI 废镜）**：结合铁律 17，真实官图、实拍产品与一手网页截图直接交给 **`Claude Fable 5.2 High`** 做 3D 电影级推镜与光影动效，能不烧 Flow 就不烧 Flow，既 100% 保真又大幅拉低账号热度！
+## 🚨 铁律 19（老板钦定永久死红线 · 微信视频号「3:4 个人主页卡 + 4:3 分享卡片」双封面强制同步上传 · 严禁漏传转发封面！）
+- **❌ 血泪复盘（EP45 转发无封面事件）**：微信视频号转发给微信好友/微信群/朋友圈展示的是右侧 **`分享卡片 4:3`**！若漏传 `4:3` 分享卡，转发出去会变成无字视频首帧；且视频号「修改描述和封面」每条仅支持修改一次（进入修改页后还需等 12–15s 待「预览图生成中」完成后方能编辑）。
+- **✅ 发前强制双卡核验**：以后每次发微信视频号必须同时上传 **`个人主页卡片 3:4`** + **`分享卡片 4:3`**（无外套、零裁切正式大字横封），发表前必须截图肉眼核验两张缩略图均为正式带标题封面（零无字首帧）+ `声明原创 ☑` + **`视频标注 = 含AI生成内容`**，严禁再漏传 4:3 转发封面！
+## 🚨 铁律 20（老板钦定永久硬门禁 · 自 EP46 起强制生效 · TTS 语速硬卡 `5.20–5.60 字/秒`！）
+- **❌ 血泪复盘（EP45 语速偏慢事件）**：EP45 仅 348 字但原始 TTS 拖至 `90.61s`（提速 `1.15×` 后仍仅 `4.43 字/秒`），比 EP44（`5.39 字/秒`）/ EP34（`5.54 字/秒`）慢了近 20%。
+- **✅ 强制硬门禁**：每期出完配音母带 `vo_master_48k.wav` 必须自动算 **`字数 ÷ 时长`**，硬性卡死 **`5.20–5.60 字/秒`**（345 字成片严控在 **`61–65 秒`**）——只要低于 `5.20 字/秒` 就当场重录快节奏 TTS 或收紧句间停顿，绝不把慢音频放进拍片流程！
+- **✅ 老板好评封面基准定型（EP37–EP45）**：EP37–EP45 全新 `A版·大刊百变风`（无外套、中英文大刊混排、手势姿势角度百变、景深大字/瑞士左栏/WSJ与FT复古报版/竖排摩登/电影海报六流派轮换，搭配同风格无外套 `4:3` 分享卡片）已获老板明确好评，后续所有新期严格延续并持续精进，严禁再犯漏封面、慢语速、穿外套、假品牌车、无 BGM 或土味顶字等已复盘错误！
