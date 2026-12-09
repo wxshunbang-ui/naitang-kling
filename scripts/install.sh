@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer for 「奶糖可灵谷歌商业版 6.8.1」(naitang-kling v6.8.1) across:
+# One-click installer for 「奶糖可灵谷歌商业版 6.8.3」(naitang-kling v6.8.3) across:
 # 1. Antigravity Desktop & Antigravity CLI (~/.gemini/config/skills/naitang-kling)
 # 2. Gemini CLI (~/.gemini/skills/naitang-kling)
 # 3. Claude Code CLI & Claude Desktop (~/.claude/skills/naitang-kling)
@@ -36,7 +36,7 @@ link_target() {
   echo "  [OK] $label -> $dest"
 }
 
-echo "Installing 「奶糖可灵谷歌商业版 6.8.1」 ($SKILL_NAME v6.8.1)..."
+echo "Installing 「奶糖可灵谷歌商业版 6.8.3」 ($SKILL_NAME v6.8.3)..."
 echo "  [OK] Antigravity Desktop & CLI -> $CANONICAL_DIR"
 link_target "$HOME/.gemini/skills" "Gemini CLI (~/.gemini/skills)"
 link_target "$HOME/.claude/skills" "Claude Code CLI & Claude Desktop (local)"
@@ -50,6 +50,6 @@ if [ -d "$HOME/.windsurf" ]; then
 fi
 
 echo ""
-echo "Done! Installed naitang-kling v6.8.1 across all supported AI agents."
-echo "Tip for Claude Desktop (App UI): Upload naitang-kling-commercial-v6.8.1-claude-desktop.zip"
+echo "Done! Installed naitang-kling v6.8.3 across all supported AI agents."
+echo "Tip for Claude Desktop (App UI): Upload naitang-kling-commercial-v6.8.3-claude-desktop.zip"
 echo "directly in Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill."
