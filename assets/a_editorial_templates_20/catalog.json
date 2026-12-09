@@ -1,12 +1,7 @@
 {
-  "collection": "A版·大刊百变风 20套新增高定模板库 (M01–M20)",
+  "collection": "A版·大刊百变风 19套新增高定模板库 (M02–M20，已剔除M01拍立得缩框)",
   "unlimited_original_rule": "Not limited to these 20 + original 6 templates; freely invent brand-new bespoke high-fashion editorial templates matching each episode topic whenever an even better visual concept fits (must obey: 100% locked Naitang face, strict zero blazer/jacket, fuller G+ deep-V haute couture dress, varied pose/angle, chic bilingual typography >=2.5x scale contrast, zero roadside-shop top headers, zero AI celebrity faces, dual 3:4 + 4:3 covers).",
   "templates": [
-    {
-      "id": "M01",
-      "file": "M01_polaroid_gallery.jpg",
-      "name": "拍立得画廊悬浮框"
-    },
     {
       "id": "M02",
       "file": "M02_torn_paper_collage.jpg",
@@ -102,5 +97,8 @@
       "file": "M20_first_class_boarding_pass.jpg",
       "name": "头等舱登机牌创意"
     }
+  ],
+  "excluded_by_boss": [
+    "M01 拍立得画廊悬浮框（缩框导致人物与大字在手机缩略图占比偏小，永久剔除）"
   ]
 }
