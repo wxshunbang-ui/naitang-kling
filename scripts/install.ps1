@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
 
-# Windows PowerShell 1-click installer for 「奶糖可灵谷歌商业版 6.8.3」(naitang-kling v6.8.3)
+# Windows PowerShell 1-click installer for 「奶糖可灵谷歌商业版 6.8.4」(naitang-kling v6.8.4)
 # Installs into Antigravity, Gemini CLI, Claude Code CLI / Claude Desktop, GPT Codex CLI, Cursor, and ~/.agents/skills
 
 $SkillSrc = Split-Path -Parent $PSScriptRoot
@@ -20,7 +20,7 @@ $Targets = @(
     @{ Label = "Cursor Skills"; Dir = Join-Path $HOME ".cursor\skills\$SkillName" }
 )
 
-Write-Host "Installing 「奶糖可灵谷歌商业版 6.8.3」 ($SkillName v6.8.3)..." -ForegroundColor Cyan
+Write-Host "Installing 「奶糖可灵谷歌商业版 6.8.4」 ($SkillName v6.8.4)..." -ForegroundColor Cyan
 foreach ($t in $Targets) {
     $parent = Split-Path -Parent $t.Dir
     New-Item -ItemType Directory -Force -Path $parent | Out-Null
@@ -31,4 +31,4 @@ foreach ($t in $Targets) {
     Write-Host "  [OK] $($t.Label) -> $($t.Dir)" -ForegroundColor Green
 }
 
-Write-Host "`nDone! For Claude Desktop App UI, upload naitang-kling-commercial-v6.8.3-claude-desktop.zip in Settings -> Capabilities -> Skills." -ForegroundColor Yellow
+Write-Host "`nDone! For Claude Desktop App UI, upload naitang-kling-commercial-v6.8.4-claude-desktop.zip in Settings -> Capabilities -> Skills." -ForegroundColor Yellow
