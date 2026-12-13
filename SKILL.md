@@ -1,13 +1,13 @@
 ---
 name: naitang-kling
-version: "6.8.4"
+version: "6.9.0"
 description: >-
-  「奶糖可灵谷歌商业版 6.8.4（EP27–EP48 全量复盘 22 条永久红线铁律焊死旗舰版：1–5.口型+75ms零帧差/一手数据台账/数字念到即到位零0亿/官网真截图+真名人原图零造假/定稿字幕零错字；6–12.默认A版大刊百变风+按需B版海报飞白风/4K 3D透视GTA 6风格封面+中英洋气大刊字体+百变姿势角度+严禁路边土味顶字+严禁穿外套+饱满G+深V露沟；13–17.三大爆款赛道+Fable High策划写稿/Step 6特效默认Neon High支持Neon/Carbon/Fable九句口令切换与Fable额度自动回退+真TikTok律动BGM(-12 LUFS/-10.5 dB)+开屏0.1s强冲击钩子+品牌实体100%真款保真；18–22.Google Flow零冷冻五重防爆/微信视频号3:4+4:3双封强制双传/TTS语速5.20–5.60字/秒硬门禁/自动清理缓存与零残留窗口/微信视频号cua-driver极速3批流25秒发完+4:3/16:9底部22%微信昵称禁区+按需GTA6视频风与小电影冷开场模式 + jeniuscodexcomputeruse极速四端发布）」——由多脑 AI 管理层协同驱动的商业/科技/电车/清醒财富口播工业母机。
+  「奶糖可灵谷歌商业版 6.9.0（EP27–EP54 全量复盘 24 条永久红线铁律焊死旗舰版：1–5.口型+75ms零帧差/一手数据台账/数字念到即到位零0亿/官网真截图+真名人原图零造假/定稿字幕零错字；6–12.默认A版大刊百变风+按需B版海报飞白风/4K 3D透视GTA 6风格封面+中英洋气大刊字体+百变姿势角度+严禁路边土味顶字+严禁穿外套+饱满G+深V露沟；13–17.四大爆款赛道含《1分钟讲一人一生》+Fable High策划写稿/Step 6特效默认Neon High支持Neon/Carbon/Fable九句口令切换与Fable额度自动回退+真TikTok律动BGM(-12 LUFS/-10.5 dB)+开屏0.1s强冲击钩子+品牌实体100%真款保真；18–24.Google Flow零冷冻五重防爆/微信视频号3:4+4:3双封强制双传/TTS语速5.20–5.60字/秒硬门禁/自动清理缓存与零残留窗口/全面升级lcu MCP+chrome_devtools MCP极速四端发布并记录publish_timings.json+4:3/16:9底部22%微信昵称禁区+严禁小红书金融投顾违规标签+奶糖唯一纯正甜美台北台湾腔与atempo<=1.12硬上限+按需GTA6视频风与小电影冷开场模式）」——由多脑 AI 管理层协同驱动的商业/科技/电车/人物传记/清醒财富口播工业母机。
   🚨 开工必读与交片必附死命令（永久生效）：每期开工前必须先读取项目目录 `PROJECT_PERMANENT_RULES.md`；每期交片（及发布前）必须运行 `scripts/boss_5_iron_gates.py audit` 并在回复顶部逐条附上《五条永久铁律交片自检表》（逐条写明「已检查 / 结果」），任何一条未过关必须先改好再交！
-  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖6.0」「奶糖6.1」「奶糖6.2」「奶糖6.4」「奶糖6.5」「奶糖6.6」「奶糖6.7」「奶糖6.8」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业、电车或前沿科技口播视频时必须读取并严格执行。
+  当用户提到「奶糖可灵谷歌商业版」「奶糖谷歌商业版」「奶糖谷歌版」「奶糖Flow版」「奶糖5.0」「奶糖6.0」「奶糖6.1」「奶糖6.2」「奶糖6.4」「奶糖6.5」「奶糖6.6」「奶糖6.7」「奶糖6.8」「奶糖6.9」「奶糖可灵商业版」「奶糖拆生意」「奶糖说标书」「总裁陛下」或要求用奶糖制作/发布商业、电车、人物传记或前沿科技口播视频时必须读取并严格执行。
 ---
 
-# 奶糖可灵谷歌商业版 6.8.4（`naitang-kling` v6.8.4）工业化全链路标准手册
+# 奶糖可灵谷歌商业版 6.9.0（`naitang-kling` v6.9.0）工业化全链路标准手册
 
 > **🚨 最高优先级死命令（EP27 复盘五条永久红线铁律 · 开工前必读 · 交片必逐条附「已检查 / 结果」！）**：
 > 以后每一期视频开工前，**必须第一步先读一遍项目根目录的 `PROJECT_PERMANENT_RULES.md`**；每一期交片时，**必须运行 `./scripts/boss_5_iron_gates.py audit` 并附上以下 5 条的自检结果（逐条写「已检查 / 结果」），没过关的先原地改好再交**：
@@ -19,7 +19,7 @@ description: >-
 > 6. **问题6 · 老板钦定双版封面官方命名（永久默认「A版·大刊百变风」· 按需切「B版·海报飞白风」）**：每期竖封（`3:4`）与原生横封（`16:9` + `4:3`）**默认永久执行 `A版·大刊百变风`**（100% `image-generator` 原生一体直出，在 `cover_redesign_glam_diverse_6/` 与 `cover_ab_showdown_20/A_layout/` 六大高级大刊构图中轮换，0 撞色 0 撞构图、100% 奶糖真脸近景、饱满 G+ 深V露沟穿搭、极简 1–2 行干净大字零遮挡、零 AI 名人脸）；**仅当老板点名 `「B版·海报飞白风」`/`「用海报飞白风」`/`「这期封面用B版」` 时**，当期切回 **`B版·海报飞白风`**（`cover_ab_showdown_20/B_layout/`：品牌色电影海报 + 左上霓虹胶囊 + 底部 `-7.2°` 三行飞白反白红字 + 饱满深V礼服），下期自动恢复默认 `A版·大刊百变风`！
 > 7. **问题7 · 极简一句话钩子描述（彻底删除一切废话小作文！）**：四大平台作品描述/正文/简介**只写 1 句 15–28 字强悬念反问句 + 5 个高权重 `#话题`**，严禁写长段财报摘要、数据剧透或“不构成投资建议”等废话（AI 声明统一只勾平台原生开关）！
 
-本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP45 实战淬炼、完整焊死 **20 条老板永久红线铁律** 的 **v6.8.0 零硬伤终极旗舰版**（EP37–EP45 全新 `A版·大刊百变风` 封面获老板好评定型，底层已全面升级 `Cua Driver` 替代已卸载的 `Peekaboo`）。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
+本技能为经过《奶糖拆生意》与《总裁陛下》EP01–EP54 实战淬炼、完整焊死 **24 条老板永久红线铁律** 的 **v6.9.0 零硬伤终极旗舰版**（EP37–EP54 `A版·大刊百变风` + `GTA6 视频风` + `《1分钟讲一人一生》` 三大王牌成熟定型，桌面/浏览器发布底层已全面卸载旧版 `Cua Driver` 与 `Peekaboo`，升级为 **`lcu` MCP + `chrome_devtools` MCP + `jeniuscodexcomputeruse`** 极速发布矩阵）。兼容 **Antigravity (`agy`)**、**Gemini CLI**、**Claude Desktop**、**Claude Code (`claude`)**、**OpenAI Codex (`codex`)** 与 **Cursor**，开箱即用。
 
 ---
 
@@ -77,7 +77,7 @@ description: >-
 
 | 席位 | 担当模型 / 调用指令 | 核心权责 |
 | :--- | :--- | :--- |
-| **总工头 & 终审调度** | **Antigravity (Gemini 4)** | 孤狼实时热点嗅探、驱动 `gflow` / `cua-driver` / `jeniuscodexcomputeruse`、双耳听审 WAV、跑 `sync_flow_onetake.py v6.2.0` 五重门禁与 16GB 流式合成、老板六关严审及四端发布。 |
+| **总工头 & 终审调度** | **Antigravity (Gemini 4)** | 孤狼实时热点嗅探、驱动 `gflow` / `lcu` MCP / `chrome_devtools` MCP / `jeniuscodexcomputeruse`、双耳听审 WAV 核验台湾腔、跑 `sync_flow_onetake.py` 五重门禁与 16GB 流式合成、老板六关严审及四端计时发布。 |
 | **红队核查 & 事实审计** | **OpenAI `gpt-6.2-astra High`** (`codex exec --ephemeral --skip-git-repo-check --sandbox read-only -c model_reasoning_effort="high"`) | 联网直查 SEC EDGAR / WSJ / OECD 一手原件，严打时序倒挂、财报/会计准则误差与数据张冠李戴。 |
 | **反AI味总编 & 爆款节奏** | **Claude High** (`cat script \| claude -p --effort high --tools "" -- "<prompt>"`) | 逐句清零 AI 味腔调与逻辑断层、校验 SOX/GAAP 商业机制深度、打磨 3 秒爆款开场钩子与 60 秒评论区站队结尾（≥9.0 PASS 方可开工！）。 |
 | **流量增长 & 逻辑审计 Subagents** | **Gemini `pro` Subagents** | 千万粉操盘手视角拷打完播率/点击率/评论转化率，华尔街视角核验底层因果链条。 |
@@ -88,12 +88,13 @@ description: >-
    - **🆕 Google Flow 生图与拍视频专用无拦截通道（`gflow-cli v0.115.0+`）**：日常桌面 Chrome 若装有 AI 网页注入扩展会被 `flow.google.com` 报 DOM 篡改警告；统一使用 `GFLOW_CLI_TRANSPORT=ui_automation GFLOW_CLI_BROWSER_VISIBILITY=headed gflow ...` 拉起**独立零扩展有头 Playwright Chromium**（过谷歌真人 reCAPTCHA 高分校验，单条下完自动关窗零占内存）！
    - **ASCII 短路径铁律**：上传文件前先拷贝至纯英文短路径（如 `/tmp/ep04_video.mp4`、`/tmp/ep04_dy_3x4.jpg`），规避 macOS `Cmd+Shift+G` 中文输入法吞字坑。
    - **🆕 任务结束自动关终端铁律（v4.4 新增）**：`launch_codex_cu.sh` 默认挂载后台 `auto_close_watcher.py`，在 rollout 写入 `task_complete` 后 3 秒自动退出该窗 `codex` 并静默关闭该精确终端窗口（绝不留满屏闲置终端）；验收完毕也可顺手调 `close_codex_cu.sh --all` 兜底核清。
-   - **🆕 受限域名秒切 `Cua Driver`（`cua-driver`）路由**：`SkyComputerUseClient` 官方域名黑名单会拦截 `channels.weixin.qq.com`（微信视频号助手）等站点并报错 `Computer Use is not allowed on the current browser URL`。遇到此类受限页面时**零迟疑直接切 `cua-driver` MCP / `/Users/jiangshun/.local/bin/cua-driver` 接管**，后台零抢焦丝滑走完上传、双封面编辑、下拉选框与发表！
+   - **🆕 `lcu` MCP + `chrome_devtools` MCP 双擎极速发布路由（v6.9 老板钦定卸载 `Cua Driver` 后的正式标准）**：
+     - **抖音 / 小红书 / B 站**：优先使用 **`lcu` MCP**（`https://github.com/amontlabs/lcu`，复用已登录 Chrome 标签页、支持 Retina 物理像素坐标精确点击与原生文件选择框操控；中文按钮匹配注意不用 `\b`，用 `/(\d+) button 发布(?:\s|$)/`）或 `jeniuscodexcomputeruse` 极速批量执行；
+     - **微信视频号（`channels.weixin.qq.com` 受限域名）**：`lcu` 与 `SkyComputerUseClient` 均受微信域策略拦截，**零迟疑直接切 `chrome_devtools` MCP**——将视频与 `3:4`+`4:3` 双封拷入 `$TMPDIR/epXX_pub/`，穿透 `wujie-app.shadowRoot` 把 `<input type="file">` 临时显形后通过 `upload_file(filePaths=[...])` 秒传，配合 `take_snapshot` + `click` / `fill` 一气呵成填完描述、短标题、不显示位置、合集、`声明原创 ☑` 与 `视频标注=含AI生成内容` 后点发表，发完即删 `$TMPDIR/epXX_pub/`！
 2. **日常网页自动化（Chrome 开启远程调试时）—— 优先走 `chrome_devtools` MCP**：
-   - 网页导航、DOM 填表、穿透 Shadow DOM、提取 `<video>` 1080p 直链直接 `curl` 秒下，一律优先 `chrome_devtools` MCP（`--autoConnect --channel=stable`）。
-3. **macOS 原生文件选择框上传/下载 —— 配合 `Cua Driver`（`cua-driver`）秒级直传**：
-   - 当网页弹出 macOS `NSOpenPanel` 文件框时，优先使用 `cua-driver` MCP 的 `browser_set_input_files` 或 `run_steps`（`clipboard_write` + `hotkey cmd+shift+g` + `hotkey cmd+v` + `press_key return`）在后台秒级精准选中上传，严禁让用户手动拖文件！
-   - **多 Chrome 实例精准锚定**：使用 `cua-driver` 的 `list_windows` 获取交互式 Chrome 精确 `pid` / `window_id` 并传入 `run_steps`/`click`，严禁误触后台无头进程。
+   - 网页导航、DOM 填表、穿透 Shadow DOM、提取 `<video>` 1080p 直链直接 `curl` 秒下，以及 Google AI Studio 配音录制（必须干净重载页面并用 `chrome_devtools/fill` + 核验下载文件修改时间 `< 60s` 防读旧缓存），一律优先 `chrome_devtools` MCP（`--autoConnect --channel=stable`）。
+3. **macOS 原生文件选择框上传/下载 —— 优先 `lcu` MCP / `chrome_devtools/upload_file` 秒级直传**：
+   - `lcu` MCP 内直接用 `Cmd+Shift+G` + ASCII 英文短路径直选文件；`chrome_devtools` 下优先直连 `<input type="file">` 调用 `upload_file`（文件必须放在 `$TMPDIR` 内且参数为数组 `filePaths`），严禁让用户手动拖文件！
 4. **本机非交互调用 `claude` CLI 防阻塞铁律**：
    - 必须带 `--permission-mode bypassPermissions --settings '{"hooks":{}}' --strict-mcp-config --mcp-config '{"mcpServers":{}}'` 且在变长参数 `--add-dir <DIR>` 后加 `-- "<prompt>"` 并重定向 `</dev/null`；Playwright 渲染统一指定 `channel="chrome"` 直接复用本机 Chrome，避免缺少 `chrome-headless-shell` 报错。
 
@@ -234,8 +235,8 @@ description: >-
 ### 铁律 10：四端官方网页后台极速发布 + 🔥「奶盐极简钩子问句 + 5大流量池 `#话题`」文案铁律（永久废除啰嗦小作文！）
 - **🚨 四大平台标题与正文彻底去啰嗦整改铁律（老板亲传 `@奶盐和朋友` 爆款标杆 · 永久生效！）**：
   - **❌ 永久严禁写 100–200 字的数据罗列小作文或正文免责废话！**（AI 声明与风险提示统一通过平台原生勾选框开启，绝不写进正文污染版面、剧透完播！）
-  - **✅ 四端统一极简公式**：**`1–2 句 15–28 字直击人心的悬念反问句` + `#真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`**（例：`贾跃亭是怎么把千亿帝国一路输到今天的？ #真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`）！
-获用户明确授权发布时，**⚡ 强制第一优先使用 `jeniuscodexcomputeruse`（`launch_codex_cu.sh --no-activate --url ...`，Codex `SkyComputerUseClient` 代码模式批量极速执行，完成后自动关闭终端；严禁在抖音/小红书/B站上弃用 `jeniuscodexcomputeruse` 改用慢速单步点！）**，仅在 `SkyComputerUseClient` 硬拦截的受限域名（**微信视频号 `channels.weixin.qq.com`**）切 `Cua Driver`（`cua-driver` MCP / CLI）接管，并用 `cua-driver` 的 `get_window_state` / `get_desktop_state` 做终检截图核验；以后每次制作新视频**默认四端同步发布（抖音 + 小红书 + 微信视频号 + 哔哩哔哩 B 站）**：
+  - **✅ 四端统一极简公式**：**`1 句 15–28 字直击人心的悬念反问句` + 5 个合规高权重 `#话题`**（遵循铁律 23，严禁使用 `#理财`/`#投资`/`#股票` 等金融投顾敏感标签，商业/传记/科技改用 `#商业观察 #宏观经济 #科技前沿 #人物传记 #商业思维` 等安全标签）！
+获用户明确授权发布时，**⚡ 抖音 / 小红书 / B 站优先使用 `lcu` MCP（`https://github.com/amontlabs/lcu`）或 `jeniuscodexcomputeruse` 极速发布；微信视频号（`channels.weixin.qq.com` 受限域名）统一使用 `chrome_devtools` MCP 穿透 `wujie-app.shadowRoot` 直传发布**（已彻底卸载 `Cua Driver` 与 `Peekaboo`）；每次四端发布完毕自动落盘 `output/publish_timings.json`（记录各平台所用工具、精确耗时以及全片各模块 AI 模型清单）；以后每次制作新视频**默认四端同步发布（抖音 + 小红书 + 微信视频号 + 哔哩哔哩 B 站）**：
 - **🆕 跨区/海外慢上行 `19MB` 真 1080p 防超时直传铁律（v4.4 血泪复盘）**：
   - 在海外或代理线路下向 **小红书 / 微信视频号** 上传 `60MB+` 高码率母片时，若单线程速度仅 `~60KB/s`，极易在 `60%~74%` 触发国内 OSS `10 分钟` 签名令牌过期报「视频上传失败 / 网络出错」；
   - 遇到上传超时/报错时，立即用 `ffmpeg -y -i master_1080p.mp4 -c:v libx264 -preset medium -crf 22 -maxrate 2600k -bufsize 5200k -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart video_fast_1080p.mp4` 生成 **`~19MB` 真 `1920×1080 @ 30fps` 极速直传副本**（小红书实测仍识别「检测为高清视频」，上传速度提升 3 倍稳过令牌窗口！）；抖音与 B 站继续优先直传 `60MB` 高码率原片。
@@ -249,7 +250,7 @@ description: >-
    - **🆕 Web 端防卡单提示（v4.5 实测）**：小红书网页版「更多设置」仅含可见范围与定时发布，**不提供单条“禁止下载”按钮**（为小红书 App 账号级全局设置），核验封面与 AI 声明后即可直接点击「发布」，避免 Codex CU 因找不到单条下载开关而停在草稿！
    - 🚨 **跨时区定时巨坑预警（血泪复盘！）**：小红书前端默认回填虽按电脑本地时区显示，但提交 `notePostTiming.postTime` 时后端**强制把输入框字面值当东八区（UTC+8 北京时间）解析**！若电脑在非东八区（如美东 EST），定时框**必须直接选北京时间的字面日期与钟点**（如 `2026-12-01 09:00`）；若误填美东时间早于当前北京时间，后端会静默把 `schedule_post_time` 置 `0` 变成**立即发布**！
 3. **微信视频号助手**（`https://channels.weixin.qq.com/platform/post/create`）：
-   - **直走 `Cua Driver`（`cua-driver` MCP / CLI · 受限域名免踩坑！）**：`SkyComputerUseClient` 会拦截 `channels.weixin.qq.com`，直接用 `cua-driver` 的 `run_steps` / `click` / `clipboard_write` 后台零抢焦丝滑走完上传、双卡封面与发表（若登录态过期弹扫码页，先暂停请用户微信扫码）；
+   - **直走 `chrome_devtools` MCP（受限域名免踩坑！）**：`lcu` MCP 与 `SkyComputerUseClient` 均受 `channels.weixin.qq.com` 域名策略限制，直接用 `chrome_devtools` MCP 穿透 `wujie-app.shadowRoot` 把隐藏 `<input type="file">` 显形后从 `$TMPDIR/epXX_pub/` 秒传视频与 `3:4`+`4:3` 双封，再用 `take_snapshot` + `click` / `fill` 走完表单并发表（若登录态过期弹扫码页，先暂停请用户微信扫码；发完即清理 `$TMPDIR/epXX_pub/`）；
    - 上传失败重试坑：若出现「网络出错，请重新上传」，点「删除」后会弹出**橙色二次确认框「删除后需重新上传 → 删除」**，须再点一次橙色「删除」方会清空重传，并改传 `~8~19MB` 真 1080p 极速直传版；
    - 页面位于 `wujie-app` Shadow DOM 内：分别点开 **「个人主页卡片 3:4 → 编辑」**（上传 `3:4` 封面并点确认）与 **「分享卡片 4:3 → 编辑」**（弹窗必点 **「直接编辑」** 拒绝复用 3:4 图，上传 **原生 `4:3` `1440×1080` 防裁切封面** 并**截图肉眼核验预览区零裁字**后再点确认！）；
    - 填纯正文 + 末尾逐个加 `#话题 `（带尾空格自动变蓝标）+ 填短标题（🚨 **v4.5 防拦截红线：视频号短标题严禁使用中文逗号 `，`**，停顿处一律用**空格**代替！）→ **`位置` 选 `不显示位置`** → **`添加到合集` 选对应系列合集（如 `AI真相系列`）** → **✅ v6.1/v6.2 永久铁律：默认勾选 `声明原创 ☑`（弹窗勾选协议并点确认「声明原创」，开通评论区广告分成！）** → **`视频标注` 必选 `含AI生成内容`** → 点「发表」并验收绿标 **`已发表`**！
@@ -382,12 +383,19 @@ description: >-
 1. **合片过检自动清缓存**：每期终版 1080p MP4 生成并验收完毕后，合成脚本必须**自动删除**全部数 GB 临时渲染缓存（`_ov_cache/`、`_cine_cache/`、`_base_parts/`、`chunks/ov_*.mov` 等无损中间 `.mov`），严禁把几十 GB 临时垃圾堆死 256GB 硬盘！
 2. **零残留桌面窗口**：任何浏览器/桌面自动化一律用 `pbcopy` 后台剪贴板，严禁遗留 `TextEdit` 空白窗口或多余浏览器标签页，用完当场关干净！
 
-## 🚨 铁律 22（老板钦定永久提速范式 · 微信视频号 `cua-driver` 极速 3 批流 25–30 秒完稿 · 永不装回 `Peekaboo`！）
-- **❌ 禁止单步磨蹭**：严禁再在微信视频号里每点一个按钮就单发一轮工具或截一次整页图（来回十几轮拖成 3 分钟），也**无需装回旧版 `Peekaboo`**（无批量执行与硬校验能力）。
-- **✅ 微信视频号唯一标准「`cua-driver` 极速 3 批流」（全程 3–4 轮、约 25–30 秒发完！）**：
-  1. **第 1 批（视频 + 3:4 竖封）**：打开 `https://channels.weixin.qq.com/platform/post/create` → 直接触发上传并在已定位的 `epXXpub` 列表里用 `AXOpen` 一步选中 `epXX_fast.mp4` → 点左侧 `3:4` 编辑 → `AXOpen` 一步选 `cover34.jpg` 并点 `确认`；
-  2. **第 2 批（4:3 分享卡 · 铁律 19）**：点右侧 `4:3` 编辑 → 点 `直接编辑`（严禁点「使用素材」！）→ `AXOpen` 一步选 `cover43.jpg` 并点 `确认`；
-  3. **第 3 批（`run_steps` 一次性批量填表 + 硬校验发表）**：用 `cua-driver` 的 `run_steps`（`delay_ms: 150`）一次打包执行：`clipboard_write` 描述 → 点击描述框 + `Cmd+V` → 点击短标题 + `type_text`（6–16字无逗号）→ 点击位置选 `不显示位置` → 选合集 → 勾选 `声明原创` + 同意弹窗确认 → 点击 `视频标注` 选 **`含AI生成内容`**（带 `expect: [{text: "含AI生成内容"}]` 硬断言，未命中绝不点发表！）→ 点击 **`发表`** → 截图确认进入管理列表后 `Cmd+W` 关窗！
+## 🚨 铁律 22（老板钦定永久发布矩阵 · 卸载 `Cua Driver` 全面升级 `lcu` MCP + `chrome_devtools` MCP · 四端计时落盘！）
+- **❌ 永久废弃**：已按老板要求彻底卸载 `Cua Driver`，也**永不装回旧版 `Peekaboo`**；严禁单步磨蹭低效操作。
+- **✅ 四端唯一标准极速发布矩阵（EP50–EP54 实战定版）**：
+  1. **抖音 / 小红书 / B 站 → 首选 `lcu` MCP（`https://github.com/amontlabs/lcu`，辅以 `jeniuscodexcomputeruse`）**：复用已登录 Chrome 窗口直接发片；注意 macOS Retina 屏 `app.click([x, y])` 使用物理截图坐标而非逻辑点，中文按钮正则禁止使用 `\b`（用 `/(\d+) button 发布(?:\s|$)/`）。小红书必须切 **`裁剪 → 3:4` 竖封**，抖音/B站分别核验双比例封面与蓝色 `#话题`、合集、AI 生成声明。
+  2. **微信视频号（`channels.weixin.qq.com` 受限域名）→ 专用 `chrome_devtools` MCP 穿透 Shadow DOM**：
+     - 将 `epXX_fast.mp4`、`cover34.jpg`、`cover43.jpg` 拷入 `$TMPDIR/epXX_pub/`；
+     - 在 `wujie-app.shadowRoot` 中临时将 `<input type="file">` 设为 `display:block; position:fixed`，直接通过 `chrome_devtools/upload_file(filePaths=[...])` 秒传视频与 `3:4` / `4:3` 双封（`4:3` 必点「直接编辑」）；
+     - 填描述、无逗号短标题、`不显示位置`、归入对应合集（含新系列 **`1分钟讲一人一生`**）、勾选 **`声明原创 ☑`** + 同意确认、下拉强选 **`视频标注 = 含AI生成内容`**，双卡肉眼核验无误后点「发表」并清理 `$TMPDIR/epXX_pub/`！
+  3. **发布计时与模型清单必报**：每次四端发完必须保存 `output/publish_timings.json`，向老板清晰汇报「每个平台使用的工具 + 精确耗时 + 全片各模块所用 AI 大模型清单」。
+- **🔧 EP52–EP54 工程防坑固化**：
+  - `sync_flow_onetake.py` 处理 `9:16` 竖屏素材若输出 `1920×1080` 拉伸画布，合成圆框前强制先做 `scale=1080:1920:flags=lanczos` 再裁切，防止圆框削顶；
+  - `faster-whisper` 遇新版 PyAV `metadata_errors="ignore"` 报错时，通过 `ffmpeg` 子进程直接解码 16kHz 单声道 float32 PCM 绕过；
+  - Google AI Studio（`aistudio.google.com/generate-speech`）录配音前先干净重载页面，用 `chrome_devtools/fill` + `click` 操作并核验下载 WAV 修改时间 `< 60s`，杜绝读到旧缓存音轨！
 
 ## 🎬 专属命名影片模式：`「GTA6 视频风」` & 4K 3D 透视 `「GTA 6 风格」` 封面（EP48 D 版 59.17s 终极定版 · 仅老板按需点名启用！）
 - **触发口令（未点名时下期自动回归标准商业口播流程 + `A版·大刊百变风` 封面，绝不串味！）**：
@@ -405,3 +413,16 @@ description: >-
 - **永久硬标准（所有 `4:3` / `16:9` 横封强制遵守）**：
   1. **`4:3` 与 `16:9` 横封的最底部 `22%`（`y ∈ [78%, 100%]`）尤其是左下角（`x ∈ [0%, 50%]`），永久严禁摆放任何主标题文字！** 底部只留干净的暗色湿路面/背景留白给平台昵称与时长角标。
   2. **横封主标题唯一安全摆放区**：优先放在**上方天空安全区（`y ∈ [6%, 30%]`，避开左上徽标与人物头顶）**，或**偏中上/左中安全区（`y ≤ 74%`）**，且同步避开正中圆形播放键区域，确保微信聊天转发、朋友圈、B站首页、抖音横封 **100% 零遮挡**！
+
+## 🚨 铁律 23（老板复盘永久红线 · 彻底杜绝小红书「金融行业违规服务内容」违规提示 · 自 EP50 起永久生效！）
+- **血泪复盘**：2026-12-08 小红书笔记因标题煽动行情（`全线大跳水，哪4颗雷同时炸了？`）叠加高危金融标签/理财指导语境，触发小红书官方系统违规提示 **`笔记包含金融行业违规服务内容`**（无持牌金融/投顾资质账号严禁涉及任何投顾/理财/荐股/恐慌行情指导）。
+- **自 EP50 起全平台（尤其是小红书）永久合规铁律**：
+  1. **永久封杀金融投顾高危标签**：小红书与全平台**严禁使用 `#理财`、`#投资`、`#股票`、`#炒股`、`#基金`、`#黄金投资`、`#资产配置`、`#外汇`** 等金融服务敏感词！宏观与商业话题改用纯新闻/认知/商业观察安全标签：**`#宏观经济`、`#商业观察`、`#全球经济`、`#热点新闻`、`#经济学`、`#国际新闻`、`#商业思维`**。
+  2. **标题与文案严禁恐慌行情词与理财建议**：严禁写 `大跳水`、`暴雷`、`存款/房贷变天`、`抄底`、`避险买啥` 等诱导交易/制造金融焦虑的词，统一采用**客观宏观新闻拆解视角**（如：`白宫喊降息，美联储为何12比0全票再加息？`）。
+  3. **口播与卡片零金融服务红线**：只做官方数据与宏观经济原理科普，严禁推荐任何具体金融产品、个股、买卖方向或引导私信咨询金融服务。
+
+
+## 🚨 铁律 24（老板复盘永久死红线 · 奶糖唯一指定纯正甜美台湾腔 · 严禁大陆新闻腔/卷舌普通话！）
+- 奶糖配音（`Gemini 3.8 Flash TTS · Leda`）永久锁死 **EP48 标杆级纯正台北甜美女生台湾腔**，严禁再写弱词「微台湾腔」导致滑回大陆卷舌新闻腔！
+- **必填强约束 Style**：`用正宗甜美台北22岁女生台湾腔（自然台湾国语）真人口吻朗读！声线清甜软糯明亮、平舌轻柔绝不带大陆卷舌播音腔/北京腔/新闻主播腔，句尾语调自然轻扬带笑意、语速本身轻快利落、句间停顿极短不拖沓；开头「总裁们！」必须甜美娇俏带惊喜笑意，全程自然真人呼吸感！`
+- **双耳试听一票否决 + `atempo ≤ 1.12` 硬上限**：下载原音必须 `read_file` 亲耳复核台湾腔纯正度（不够甜软/偏大陆普通话立即重录！），严禁 `atempo > 1.12` 暴力压缩加速！

@@ -1,16 +1,22 @@
-# naitang-kling（奶糖可灵谷歌商业版 v6.8.4 · EP27–EP48 22条永久红线铁律焊死旗舰版 · Fable High写稿/Neon High特效九句口令路由 · 微信视频号cua-driver极速3批流 · 专属「GTA6视频风」与4K 3D透视GTA 6封面 · 25+款A版大刊高定封面库+无上限原创授权 · Flow零冷冻五重防爆 · TTS 5.20–5.60字/秒硬门禁）
+# naitang-kling（奶糖可灵谷歌商业版 v6.9.0 · EP27–EP54 24条永久红线铁律焊死旗舰版 · lcu MCP + chrome_devtools MCP 四端极速发布 · 纯正甜美台北台湾腔死锁 · 严禁小红书金融违规标签 · 《1分钟讲一人一生》新爆款合集 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视GTA 6封面 · Flow零冷冻五重防爆）
 
-面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、时尚消费与前沿科技短视频全链路工业母机技能包。
+面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、电车豪车与前沿科技短视频全链路工业母机技能包。
 
 ---
 
-## 🆕 v6.8.4 升级亮点
-- **封面安全区补充铁律（EP49 微信转发卡片实测复盘）**：`4:3` / `16:9` 横封最底部 `22%`（尤其是左下角 `x∈[0%,50%] × y∈[78%,100%]`）永久禁放主标题大字，彻底避开微信视频号转发卡片 `♾ 昵称` 水印与正中播放键。
+## 🆕 v6.9.0 重磅升级亮点（EP50–EP54 实战全量复盘定版 · 24 条铁律全锁死！）
 
-## 🚀 v6.8.4 最新重磅升级（EP46–EP48 实战定版）
+- **🎙️ 铁律 24（EP54 声音复盘 · 奶糖唯一指定纯正甜美台北台湾腔 + `atempo ≤ 1.12×` 硬上限）**：彻底废除弱词「微台湾腔」，强制锁死完整 22 岁甜美台北女生台湾腔 Style 提示词（对标 EP48 标杆母带 `vo_master_48k.wav`），下载原音必须双耳试听一票否决（偏大陆普通话/卷舌播音腔当场重录），严禁 `atempo > 1.12×` 暴力压缩破坏台湾腔软糯尾音！
+- **🛡️ 铁律 23（EP50 小红书违规复盘 · 永久杜绝「金融行业违规服务内容」）**：全平台尤其是小红书永久封杀 `#理财`/`#投资`/`#股票`/`#炒股`/`#基金`/`#黄金投资`/`#资产配置`/`#外汇` 等金融投顾敏感标签及恐慌行情诱导词，统一改用 `#宏观经济`/`#商业观察`/`#热点新闻`/`#商业思维`/`#科技前沿` 等纯客观观察标签！
+- **⚡ 铁律 22 底层引擎全面换代（卸载 `Cua Driver` → 升级 `lcu` MCP + `chrome_devtools` MCP 四端发布矩阵）**：
+  - 抖音 / 小红书（强制 `3:4` 竖封）/ B 站（`16:9`+`4:3` 双封）三端优先使用 **`lcu` MCP**（`https://github.com/amontlabs/lcu`）或 `jeniuscodexcomputeruse` 极速发布；
+  - 微信视频号（`channels.weixin.qq.com` 受限域名）无缝切 **`chrome_devtools` MCP** 穿透 `wujie-app.shadowRoot` 从 `$TMPDIR` 秒传视频与 `3:4`+`4:3` 双封 + `声明原创 ☑` + `含AI生成内容` + `不显示位置`，发完自动清理临时目录并输出 `publish_timings.json`（每平台耗时/工具 + 全片各模块 AI 模型清单）！
+- **🏆 新爆款系列合集跑通：`《1分钟讲一人一生》`**（EP52 特朗普 / EP53 马斯克 / EP54 李斌三期连发，100% 网上真实历史原图零 AI 名人脸），并固化 3 项 EP52–EP54 关键工程避坑（`9:16` 口播圆框前先 `scale=1080:1920` 防削顶、`faster-whisper` PyAV 兼容 `ffmpeg` PCM 解码、Google AI Studio 干净重载与 `< 60s` 文件鲜度校验）。
+- **📐 封面安全区补充铁律（EP49 微信转发卡片实测复盘）**：`4:3` / `16:9` 横封最底部 `22%`（尤其是左下角 `x∈[0%,50%] × y∈[78%,100%]`）永久禁放主标题大字，彻底避开微信视频号转发卡片 `♾ 昵称` 水印与正中播放键。
 
-- **⚡ 铁律 22（微信视频号 `cua-driver` 极速 3 批流 · 25–30 秒完稿）**：彻底废除单步慢操与旧版 `Peekaboo`，微信视频号受限域名统一用 `cua-driver` 3 批流水线（`AXOpen` 直选视频与 3:4 封面 → `直接编辑` 传 4:3 分享卡 → `run_steps` 一次性批量完成描述/短标题/不显示位置/合集/声明原创/硬校验 `含AI生成内容`/发表），效率提速 5× 且 0 漏选！
-- **🎬 专属命名影片模式：`「GTA6 视频风」` & `「小电影冷开场模式」`（EP48 D 版 `59.17s` 终极标杆 · 按需点名启用）**：
+## 🚀 v6.8.x 核心底座升级（EP46–EP49 实战定版）
+
+- **🎬 专属命名影片模式：`「GTA6 视频风」` & `「小电影冷开场模式」`（EP48 D 版 `59.17s` & EP54 银色 ET9 版终极标杆 · 按需点名启用）**：
   - `0–5.87s` 1.00×原速真实 ≤60° 无框车门上车零倒车 → 踩《霹雳游侠》/定制高燃 BGM 主鼓 Drop `1.43×` 正向绕尾冲刺 → 亮紫概念座舱 + Rockstar 演职员大字卡 → `12.8–55.1s` 单遍零漂移口播（本片原声同频无痕对齐）+ 紫红霓虹 HUD → `55.1–59.2s` 铜管高潮尾奏收官；
   - 配套 **4K `「GTA 6 风格」` 三比例封面**（35mm 写实落地 + 酷飒墨镜电光玫红紧身无外套 + 真实车型展车牌 `eT5T` + 真实 3D 建筑灭点透视清晰地标字 + AAA 液态铬金属/刀锋霓虹海报字）；未点名时下期自动回归常规口播 + `A版·大刊百变风`。
 - **🧠 铁律 14（模型分工与 Step 6 特效九句中文切换口令 + `scripts/model_router.py`）**：默认 `Fable High` 策划写稿、`Neon High` 做 Step 6 动态特效；支持 `默认/这期/下期特效用 Neon / Carbon / Fable` 九句切换口令，仅确认 Fable 额度用尽时自动转 `Neon High` 续跑。
@@ -26,7 +32,7 @@
 - **铁律 14（无限制 `Claude Fable 5.2 High`）**：动态特效引擎 100% 强制交由 `Claude Fable 5.2 High` 自由创作，严禁给它画框框限制实力！
 - **铁律 15–16（真 TikTok 律动 BGM + 黄金 0.1s–1.85s 开屏爆点钩子）**：每期必配母带级 TikTok 洗脑律动 BGM（归一化 `-12 LUFS`，混音 `-10.5/-7.5 dB`，轻侧链 `ratio=2.4`，双耳实听终检手机外放 0.0s 抓耳）；开屏 `0.10–1.85s` 必有 EP34 级强冲击爆款钩子大字 + 音效（不套死模板，鼓励自由创新）！
 - **铁律 17–18（品牌实体 100% 真款保真 + Flow 降频防冻三招）**：严禁对蔚来/特斯拉/英伟达等具体品牌产品用纯 `t2v` 瞎画假车假 Logo（必用真实官图 `i2v` 或 3D 动效呈现并抽帧核验）；Flow 连拍遵循 `3–4 条/波 + 45–90s 拟人间隔 + 固定 --project + --browser-visibility headed + ffmpeg 本地 1080p 升频` 防冻三招！
-- **铁律 19（微信视频号 `3:4 + 4:3` 双封强制双传 · 血泪复盘！）**：转发聊天/朋友圈展示的是右侧 `分享卡片 4:3`，发布必须同时上传 `3:4 个人主页卡` + `4:3 分享卡片` 并双卡截图核验 + `声明原创 ☑` + `视频标注=含AI生成内容`（全面升级 `Cua Driver` 替代已卸载的 `Peekaboo`）！
+- **铁律 19（微信视频号 `3:4 + 4:3` 双封强制双传 · 血泪复盘！）**：转发聊天/朋友圈展示的是右侧 `分享卡片 4:3`，发布必须同时上传 `3:4 个人主页卡` + `4:3 分享卡片` 并双卡截图核验 + `声明原创 ☑` + `视频标注=含AI生成内容`（v6.9 已全面升级 `chrome_devtools` MCP 穿透 Shadow DOM 替代已卸载的 `Cua Driver` / `Peekaboo`）！
 - **铁律 20（TTS 语速 `5.20–5.60 字/秒` 硬门禁 · 自 EP46 起强制生效！）**：出完配音母带必算 `字数 ÷ 时长`，硬卡 `5.20–5.60 字/秒`（345 字严控 `61–65 秒`），低于 `5.20 字/秒` 当场重录或收紧停顿，绝不放行慢音频！
 
 ### B. EP27 复盘「五条永久红线铁律」代码级焊死（开工必读 · 交片必逐条附「已检查 / 结果」！）
@@ -56,12 +62,12 @@
    - 竖版 `3:4` 底部留足 `68px` 防抖音点赞压字；横版 `16:9` / `4:3` 原生「左字右人」分栏全部落入中央 `4:3` 安全框零挡字零裁字；支持视频前 `0.10–1.85s` 独立布尔开关飞白毛刷破屏贴片（`ENABLE_COVER_HOOK_BANNER`，一句话秒退回纯净开场）。
 5. **🔥 四大平台对标 `@奶盐和朋友` 极简反常识钩子问句 + 5 大官方流量池 `#话题` 铁律**：
    - 永久废除 200 字啰嗦财报摘要小作文与正文免责废话（AI 声明统一只勾平台原生开关）；
-   - 四端统一极简公式：**`1 句 15–28 字反常识悬念反问句` + `#真财实学计划 #零距离看懂财经 #燃起来了大国重器 #投资 #财经`**。
+   - 四端统一极简公式：**`1 句 15–28 字反常识悬念反问句` + 5 个合规高权重 `#话题`**（遵循铁律 23，严禁 `#理财`/`#投资`/`#股票` 等金融投顾敏感词）。
 6. **🌐 `gflow-cli v0.115.0+` 独立零扩展有头 Chromium 零拦截驱动 Google Flow**：
    - 以 `GFLOW_CLI_TRANSPORT=ui_automation GFLOW_CLI_BROWSER_VISIBILITY=headed` 启动独立纯净 Playwright Chromium（避开日常 Chrome 第三方插件 DOM 篡改警告并通过谷歌真人 reCAPTCHA 高分校验），单条生成+0积分 1080p 超分下载完自动关窗。
-7. **⚡ `jeniuscodexcomputeruse` 极速首选四端自动发布 + `Cua Driver`（`cua-driver`）受限域名兜底与终检**：
-   - **抖音**（双开 `今日头条 + 红果短剧`、`4:3 + 3:4` 双封、`保存权限：不允许`、`内容由AI生成`）、**小红书**（**强制 `裁剪 → 3:4` 竖封**、≤20字标题、5蓝标 `#话题`、`笔记含AI合成内容`）、**B 站**（关闭同步分别传 `4:3 + 16:9` 双封、`科技数码`、`未经作者允许，禁止转载`、`含AI生成内容`）一律第一优先调用 `jeniuscodexcomputeruse`（`launch_codex_cu.sh --no-activate --url ...` 代码模式批量极速执行并自动关终端）；
-   - **微信视频号**（`channels.weixin.qq.com` 受限域名，默认勾选 **`声明原创 ☑`** + `3:4 / 4:3` 双卡 + 无逗号短标题 + `视频标注=含AI生成内容`）与终检截图由 `Cua Driver`（`cua-driver` MCP / CLI）无缝接管。
+7. **⚡ `lcu` MCP + `chrome_devtools` MCP + `jeniuscodexcomputeruse` 极速四端自动发布矩阵**：
+   - **抖音**（双开 `今日头条 + 红果短剧`、`4:3 + 3:4` 双封、`保存权限：不允许`、`内容由AI生成`）、**小红书**（**强制 `裁剪 → 3:4` 竖封**、≤20字标题、5蓝标非金融 `#话题`、`笔记含AI合成内容`）、**B 站**（关闭同步分别传 `4:3 + 16:9` 双封、`科技数码`、`未经作者允许，禁止转载`、`含AI生成内容`）优先通过 **`lcu` MCP**（或 `jeniuscodexcomputeruse`）极速自动发布；
+   - **微信视频号**（`channels.weixin.qq.com` 受限域名，默认勾选 **`声明原创 ☑`** + `3:4 / 4:3` 双卡 + 无逗号短标题 + `不显示位置` + `视频标注=含AI生成内容`）由 **`chrome_devtools` MCP** 穿透 `wujie-app.shadowRoot` 无缝接管直传。
 
 ---
 
@@ -75,7 +81,7 @@ git clone https://github.com/wxshunbang-ui/naitang-kling.git \
   ~/.gemini/config/skills/naitang-kling
 bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
-# 已有仓库一键拉取升级至最新 v6.5.0
+# 已有仓库一键拉取升级至最新 v6.9.0
 cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.sh
 ```
 
@@ -88,17 +94,17 @@ cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.s
 
 ### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
 
-- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.7.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.7.0-claude-desktop.zip`。
+- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.9.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.9.0-claude-desktop.zip`。
 
 ---
 
-## 目录结构（`v6.5.0`）
+## 目录结构（`v6.9.0`）
 
 ```text
 naitang-kling/
-├── SKILL.md                                                 # v6.5.0 奶糖可灵谷歌商业版工业级全链路标准手册
-├── README.md                                                # 安装指南与 v6.5.0 版本说明
+├── SKILL.md                                                 # v6.9.0 奶糖可灵谷歌商业版工业级全链路标准手册（24条铁律）
+├── README.md                                                # 安装指南与 v6.9.0 版本说明
 ├── assets/
 │   ├── 奶糖丸子头版.jpg / 奶糖波浪版.jpg / ... (6款4K母片)    # 3840x2160 4K 光学精修真脸色锚母版库
 │   ├── naitang_gcup_blackgold_wavy_4k_sample.jpg            # v6.5 EP27 法式大波浪黑金丝绒 G 罩杯 4K 锁色样本
