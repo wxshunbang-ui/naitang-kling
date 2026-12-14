@@ -1,10 +1,19 @@
-# naitang-kling（奶糖可灵谷歌商业版 v6.10.0 · EP27–EP57 25条永久红线铁律焊死旗舰版 · 新增「飞驰人生风格：特技大片+全身活人实景靠车口播」· EP57逐帧复盘铁律25六重零穿帮防线与1fps逐秒全检 · lcu MCP + chrome_devtools MCP 四端极速发布 · 纯正甜美台北台湾腔死锁 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视封面 · Flow零冷冻五重防爆）
+# naitang-kling（奶糖可灵谷歌商业版 v6.11.0 · EP27–EP58 26条永久红线铁律焊死旗舰版 · EP58复盘铁律26：178cm超模身材与真主题战袍/三比例封面轮毂100%统一与副标题高定排版/口播1fps抓幻影穿帮与双轮放大唇检/四端极速工具路由/iCloud按需轻量成品交付防爆盘 · 飞驰人生风格 · 纯正甜美台北台湾腔死锁 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视封面 · Flow零冷冻五重防爆）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、电车豪车与前沿科技短视频全链路工业母机技能包。
 
 ---
 
-## 🆕 v6.10.0 重磅升级亮点（EP55–EP57 实战全量复盘定版 · 25 条铁律全锁死！）
+## 🆕 v6.11.0 重磅升级亮点（EP58《情定摩纳哥》实战全量复盘定版 · 26 条铁律全锁死！）
+
+- **🛡️ 铁律 26（EP58 实战全量复盘 5 大硬规范，自 EP59 起永久生效）**：
+  1. **👗 178cm / 95 斤冷白皮超模身材 + 「封面 × 视频 100% 同一套地道战袍」**：锁定高挑修长冷白皮超模比例（严禁发黄大头显矮），封面定稿哪套战袍、视频全片锚帧必先 100% 同步换装再拍 Flow；赛车等主题须用真正的 **F1 车队级高定超低胸赛车宝贝装**（严禁廉价情趣内衣风！），Chanel 墨镜按需架在额头前方清晰露出金色双 C Logo。
+  2. **🛞 封面三比例（`3:4` / `4:3` / `16:9`）轮毂配件 100% 统一 + 副标题高定排版防土味**：三张比例封面必须并排放大核验官方轮毂（如全黑缎面 5 辐 Y 形分叉轮毂 + 橙红卡钳）、漆色与装备 100% 统一；副标题彻底封杀廉价细白系统字，统一升级大刊金属质感/赛车条高定排版。
+  3. **🎬 口播片段强制 `1 fps` 抓幻影穿帮 + 双轮放大 `±2f` 唇检 + 写实飞坡特技**：`1 fps` 逐秒体检覆盖全部口播片段（如 EP58 抓出实景靠车腰间幻影方向盘并用 1:1 真车卡钳 B-Roll 精准无缝覆盖），叠加双轮放大 `±2f` 唇形复检（实测 `median=4.1ms, head2s=9.3ms`）；“飞出去/飞行模式”按真实飞坡凌空物理特技呈现，城市高速段卸多余拖挂保持速度感。
+  4. **⚡ 四端最快发布引擎选型实证**：已登录 Chrome 的四大创作者后台优先由 **`chrome_devtools` MCP** 直穿 DOM + `upload_file` 极速发片（比视觉截屏快 3–5 倍），**`lcu` MCP** 与 **`jeniuscodexcomputeruse`** 协同兜底系统弹窗/非 DOM 控件，全程计时写入 `output/publish_timings.json`。
+  5. **☁️ `iCloud 云盘/Mac mini` 按需轻量成品交付（防爆 256GB 本地 SSD）**：永久严禁全盘本地镜像整个桌面/工程目录到 iCloud Drive；仅当老板点名「把做的东西/视频放到 iCloud 云盘的 `Mac mini` 文件夹里」时，精准只复制当次几十 MB 最终成品文件进去，手机即看且零占盘！
+
+## 🏁 v6.10.0 核心底座升级（EP55–EP57 实战复盘 · 铁律 25）
 
 - **🏁 新增老板钦定王牌模式：`「飞驰人生风格」`（别名：`「特技大片+实景靠车口播」` · 按需点名启用）**：
   - `30–35 秒` 无台词高燃特技大片 → `35.0s` 咔嚓机械快门 2 帧黑幕 + 4 帧白闪定格切入 → **奶糖全身/大半身松弛性感倚靠实车 × 世界级地标奇观（金字塔绿洲/雪山极光/火山海滩等）实景活人口播**（锁死手势、重心换脚、腰腿律动与微风发丝的自然真人感，彻底告别棚拍木偶感！）→ 3.5 秒航拍金属大标落版；未点名时默认自动回归标准商业口播 + `A版·大刊百变风` 封面。
@@ -93,7 +102,7 @@ git clone https://github.com/wxshunbang-ui/naitang-kling.git \
   ~/.gemini/config/skills/naitang-kling
 bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
-# 已有仓库一键拉取升级至最新 v6.10.0
+# 已有仓库一键拉取升级至最新 v6.11.0
 cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.sh
 ```
 
@@ -106,17 +115,17 @@ cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.s
 
 ### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
 
-- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.10.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.10.0-claude-desktop.zip`。
+- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.11.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.11.0-claude-desktop.zip`。
 
 ---
 
-## 目录结构（`v6.10.0`）
+## 目录结构（`v6.11.0`）
 
 ```text
 naitang-kling/
-├── SKILL.md                                                 # v6.10.0 奶糖可灵谷歌商业版工业级全链路标准手册（25条铁律）
-├── README.md                                                # 安装指南与 v6.10.0 版本说明
+├── SKILL.md                                                 # v6.11.0 奶糖可灵谷歌商业版工业级全链路标准手册（26条铁律）
+├── README.md                                                # 安装指南与 v6.11.0 版本说明
 ├── assets/
 │   ├── 奶糖丸子头版.jpg / 奶糖波浪版.jpg / ... (6款4K母片)    # 3840x2160 4K 光学精修真脸色锚母版库
 │   ├── naitang_gcup_blackgold_wavy_4k_sample.jpg            # v6.5 EP27 法式大波浪黑金丝绒 G 罩杯 4K 锁色样本
