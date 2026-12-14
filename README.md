@@ -1,10 +1,22 @@
-# naitang-kling（奶糖可灵谷歌商业版 v6.9.0 · EP27–EP54 24条永久红线铁律焊死旗舰版 · lcu MCP + chrome_devtools MCP 四端极速发布 · 纯正甜美台北台湾腔死锁 · 严禁小红书金融违规标签 · 《1分钟讲一人一生》新爆款合集 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视GTA 6封面 · Flow零冷冻五重防爆）
+# naitang-kling（奶糖可灵谷歌商业版 v6.10.0 · EP27–EP57 25条永久红线铁律焊死旗舰版 · 新增「飞驰人生风格：特技大片+全身活人实景靠车口播」· EP57逐帧复盘铁律25六重零穿帮防线与1fps逐秒全检 · lcu MCP + chrome_devtools MCP 四端极速发布 · 纯正甜美台北台湾腔死锁 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视封面 · Flow零冷冻五重防爆）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、电车豪车与前沿科技短视频全链路工业母机技能包。
 
 ---
 
-## 🆕 v6.9.0 重磅升级亮点（EP50–EP54 实战全量复盘定版 · 24 条铁律全锁死！）
+## 🆕 v6.10.0 重磅升级亮点（EP55–EP57 实战全量复盘定版 · 25 条铁律全锁死！）
+
+- **🏁 新增老板钦定王牌模式：`「飞驰人生风格」`（别名：`「特技大片+实景靠车口播」` · 按需点名启用）**：
+  - `30–35 秒` 无台词高燃特技大片 → `35.0s` 咔嚓机械快门 2 帧黑幕 + 4 帧白闪定格切入 → **奶糖全身/大半身松弛性感倚靠实车 × 世界级地标奇观（金字塔绿洲/雪山极光/火山海滩等）实景活人口播**（锁死手势、重心换脚、腰腿律动与微风发丝的自然真人感，彻底告别棚拍木偶感！）→ 3.5 秒航拍金属大标落版；未点名时默认自动回归标准商业口播 + `A版·大刊百变风` 封面。
+- **🛡️ 铁律 25（EP57 逐帧精审 + 观众实测复盘 · AI 动作大片零物理穿帮 6 重工程防线 & `1fps` 逐秒体检门禁）**：
+  1. **动作/拖挂/手持道具 I2V 严控 `4–5 秒` 短拍锁轨**（严禁 8–9 秒自由绕拍导致轮轴裂变、车头套娃、车牌乱码或道具尺寸巨物化）；
+  2. **彻底清零座舱「跨区词污染（Concept Bleeding）」+ 竞速强动态指令**：座舱 Prompt 绝不提车外拖挂/摩托词（根治前挡风玻璃外凭空冲出“自动驾驶摩托车”），强写急打方向盘/冷峻专注零微笑/颠簸震动；
+  3. **废除 9 宫格盲抽 → 强制每条切片导出 `1 fps` 逐秒接触表肉眼全检** 5 项硬穿帮，且 **Step 6 屏幕 UI 器材/型号标注必须看完实拍画面再核对填写**（拍出复古 `500C/M` 绝不盲写 `X2D`）；
+  4. **首帧「车/装备 + 人物火辣穿搭」双线独立验收**（穿搭偏保守先局部重绘领口再进 I2V）；
+  5. **长口播每 `10–12 秒` 插切 `2.5–3 秒` 1:1 真车细节 B-Roll**（保持原声不断）+ 弹出大字金句条幅时**自动隐藏底部同文案卡拉 OK 字幕**（零叠床架屋）；
+  6. **大片标配 3 轨真实 Foley 拟音**（路面砂石/轮胎/悬架落地 + 无人机/铁链机械音 + 快门前 `150ms` BGM 预空档清脆 Ducking）。
+
+## 🔥 v6.9.0 底座升级亮点（EP50–EP54 实战复盘 · 铁律 22–24）
 
 - **🎙️ 铁律 24（EP54 声音复盘 · 奶糖唯一指定纯正甜美台北台湾腔 + `atempo ≤ 1.12×` 硬上限）**：彻底废除弱词「微台湾腔」，强制锁死完整 22 岁甜美台北女生台湾腔 Style 提示词（对标 EP48 标杆母带 `vo_master_48k.wav`），下载原音必须双耳试听一票否决（偏大陆普通话/卷舌播音腔当场重录），严禁 `atempo > 1.12×` 暴力压缩破坏台湾腔软糯尾音！
 - **🛡️ 铁律 23（EP50 小红书违规复盘 · 永久杜绝「金融行业违规服务内容」）**：全平台尤其是小红书永久封杀 `#理财`/`#投资`/`#股票`/`#炒股`/`#基金`/`#黄金投资`/`#资产配置`/`#外汇` 等金融投顾敏感标签及恐慌行情诱导词，统一改用 `#宏观经济`/`#商业观察`/`#热点新闻`/`#商业思维`/`#科技前沿` 等纯客观观察标签！
@@ -81,7 +93,7 @@ git clone https://github.com/wxshunbang-ui/naitang-kling.git \
   ~/.gemini/config/skills/naitang-kling
 bash ~/.gemini/config/skills/naitang-kling/scripts/install.sh
 
-# 已有仓库一键拉取升级至最新 v6.9.0
+# 已有仓库一键拉取升级至最新 v6.10.0
 cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.sh
 ```
 
@@ -94,17 +106,17 @@ cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.s
 
 ### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
 
-- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.9.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
-- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.9.0-claude-desktop.zip`。
+- **全平台通用安装包**：解压 `naitang-kling-commercial-v6.10.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
+- **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.10.0-claude-desktop.zip`。
 
 ---
 
-## 目录结构（`v6.9.0`）
+## 目录结构（`v6.10.0`）
 
 ```text
 naitang-kling/
-├── SKILL.md                                                 # v6.9.0 奶糖可灵谷歌商业版工业级全链路标准手册（24条铁律）
-├── README.md                                                # 安装指南与 v6.9.0 版本说明
+├── SKILL.md                                                 # v6.10.0 奶糖可灵谷歌商业版工业级全链路标准手册（25条铁律）
+├── README.md                                                # 安装指南与 v6.10.0 版本说明
 ├── assets/
 │   ├── 奶糖丸子头版.jpg / 奶糖波浪版.jpg / ... (6款4K母片)    # 3840x2160 4K 光学精修真脸色锚母版库
 │   ├── naitang_gcup_blackgold_wavy_4k_sample.jpg            # v6.5 EP27 法式大波浪黑金丝绒 G 罩杯 4K 锁色样本
