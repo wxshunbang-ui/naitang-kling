@@ -1,3 +1,32 @@
+# 🎄 naitang-kling（奶糖圣诞超级版 v7.0.0 · Naitang Christmas Super Edition · 2026年12月26日完美版奶糖终极旗舰）
+
+> **老板亲封「奶糖圣诞超级版 / 12月26号完美版奶糖」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
+
+---
+
+## 🎄 v7.0.0「奶糖圣诞超级版」终极进化亮点（EP117–EP122 全量实战定版 · 铁律 42–45 永久锁死！）
+
+1. **💎 12月26号完美版奶糖形象金标准（铁律 42 & 45）**：
+   - **唯一锁定神颜母版**：`assets/christmas_super_v7/naitang_blackbox_locked_face_4k.jpg`（清纯东方少女黑匣子真脸 + 细手臂 + 饱满傲人 F+/G+ 曲线，零欧美化、零僵硬）；
+   - **青春低胸小裙 × 每期全新 Flow-Safe 露额盘发/编发**：告别老气礼服与外套，每期切换全新青春低胸棉麻/细格/条纹/波点吊带小裙 + 100% 抬离脖颈与肩膀的少女盘发（高麻花冠 / 法式玳瑁发簪盘发 / 樱桃丝带芭蕾丸子头 / 高双丸子等），Veo 3.1 Lite 颜值 100% 零穿帮；
+   - **2.3 米真拉远黄金比例机位 + 每期新日光建筑棚**：`zoom=1.0` 大腿上缘构图（脸宽 8–9%），每期实测 `FULL_FACE_BOX / FULL_MOUTH_BOX / PIP_CROP`。
+2. **📰 国际顶奢杂志六大风格轮换封面 + 超大号醒目英文主刊头（铁律 43 & 44）**：
+   - 内置全套 3:4 & 4:3 黄金样张（`assets/christmas_super_v7/magazine_covers/`）：① `FINANCIAL TIMES` → ② `VOGUE` → ③ `WALLPAPER* / MONOCLE` → ④ `WIRED` → ⑤ `GQ AUTO` → ⑥ `TIME`；
+   - **铁律 44 强制升级**：3:4 与 4:3 封面均强制配**超大号高定国际英文主刊头** + 极简 1–2 行零错字中文爆款钩子 + 1 枚高饱和胶囊，永久封杀底部灰黑毛玻璃框与 50/50 死黑拼图，4:3 最底部 `≥25%` 零文字留白完美避让微信底部昵称。
+3. **⚡ 60fps 双向光流 + Viterbi C2 零冻结 + 零绕过 `verify_master` 工业底座**：
+   - 内置 `scripts/zero_freeze_lipsync.py` + `scripts/verify_zero_freeze_lipsync.py` + `scripts/convert_16x9_to_xhs_9x16.py` + `scripts/sfx_pulse_engine.py` + `templates/christmas_super_v7_reference/` 全套参考母版；
+   - 内置 `assets/tiktok_bgm_library/` **8 首母带级轮换 TikTok 律动 BGM**（`-12 LUFS` 归一 + 呼吸侧链）+ 甜美台北台湾腔 **`Leda`**（`CPS=5.20–5.60`, `atempo <= 1.12`）；
+   - 完整内置 `references/PROJECT_PERMANENT_RULES.md`、`references/EVOLUTION_JOURNAL.md`、`references/model_routing_state.json`（默认主力模型锁定 **Carbon High**），一键跨电脑/跨 AI 无损满血恢复！
+4. **🚀 一键同步全平台所有 AI**：
+   ```bash
+   bash scripts/install.sh
+   ```
+   自动将 `naitang-kling`（奶糖圣诞超级版 v7.0.0）安装并软链同步至 **Antigravity、Gemini CLI、Claude Code、Claude Desktop、OpenAI Codex、Cursor、Windsurf、Omni Workbench、Standard Agent Skills**！
+
+---
+
+## 历史演进基座（v6.8 – v6.11 完全继承）
+
 # naitang-kling（奶糖可灵谷歌商业版 v6.11.0 · EP27–EP58 26条永久红线铁律焊死旗舰版 · EP58复盘铁律26：178cm超模身材与真主题战袍/三比例封面轮毂100%统一与副标题高定排版/口播1fps抓幻影穿帮与双轮放大唇检/四端极速工具路由/iCloud按需轻量成品交付防爆盘 · 飞驰人生风格 · 纯正甜美台北台湾腔死锁 · Fable High写稿/Neon High特效九句口令路由 · 专属「GTA6视频风」与4K 3D透视封面 · Flow零冷冻五重防爆）
 
 面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor** 的多脑协同商业、人物传记、电车豪车与前沿科技短视频全链路工业母机技能包。
@@ -113,7 +142,7 @@ cd ~/.gemini/config/skills/naitang-kling && git pull && bash ./scripts/install.s
 - **OpenAI Codex CLI**：`~/.codex/skills/naitang-kling`
 - **Universal Agent Skills & Cursor**：`~/.agents/skills/naitang-kling`、`~/.cursor/skills/naitang-kling`
 
-### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `Downloads` & `Desktop`）
+### 方式二：使用便携 `.zip` 安装包（GitHub Releases / 本地 `~/Desktop/claude/备份/`）
 
 - **全平台通用安装包**：解压 `naitang-kling-commercial-v6.11.0-universal.zip` 后执行 `bash ./naitang-kling/scripts/install.sh`（Windows 执行 `.\naitang-kling\scripts\install.ps1`）。
 - **Claude Desktop GUI 直传包**：在 `Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill` 中直接上传 `naitang-kling-commercial-v6.11.0-claude-desktop.zip`。

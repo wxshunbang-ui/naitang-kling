@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "planning_default": {
+    "family": "Fable",
+    "effort": "high"
+  },
+  "vfx_series_default": {
+    "family": "Carbon",
+    "effort": "high"
+  },
+  "next_episode_vfx_reservation": null,
+  "episode_bindings": {
+    "EP47": {
+      "ep": "EP47",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-09 09:10:36",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-09 09:10:36"
+        }
+      ]
+    },
+    "EP48": {
+      "ep": "EP48",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-09 12:32:04",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-09 12:32:04"
+        }
+      ]
+    },
+    "EP50": {
+      "ep": "EP50",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-09 22:16:07",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-09 22:16:07"
+        }
+      ]
+    },
+    "EP51": {
+      "ep": "EP51",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-10 05:08:47",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-10 05:08:47"
+        }
+      ]
+    },
+    "EP52": {
+      "ep": "EP52",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-10 11:34:51",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-10 11:34:51"
+        }
+      ]
+    },
+    "EP53": {
+      "ep": "EP53",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-10 19:13:53",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-10 19:13:53"
+        }
+      ]
+    },
+    "EP54": {
+      "ep": "EP54",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-10 22:35:04",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-10 22:35:04"
+        }
+      ]
+    },
+    "EP55": {
+      "ep": "EP55",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-13 14:59:49",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-13 14:59:49"
+        }
+      ]
+    },
+    "EP56": {
+      "ep": "EP56",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-13 22:43:33",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-13 22:43:33"
+        }
+      ]
+    },
+    "EP57": {
+      "ep": "EP57",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-14 00:34:43",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-14 00:34:43"
+        }
+      ]
+    },
+    "EP58": {
+      "ep": "EP58",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-14 02:34:50",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-14 02:34:50"
+        }
+      ]
+    },
+    "EP59": {
+      "ep": "EP59",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-15 02:34:02",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-15 02:34:02"
+        }
+      ]
+    },
+    "EP61": {
+      "ep": "EP61",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-17 21:34:56",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-17 21:34:56"
+        }
+      ]
+    },
+    "EP62": {
+      "ep": "EP62",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 05:19:35",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 05:19:35"
+        }
+      ]
+    },
+    "EP63": {
+      "ep": "EP63",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 06:57:37",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 06:57:37"
+        }
+      ]
+    },
+    "EP64": {
+      "ep": "EP64",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 07:21:41",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 07:21:41"
+        }
+      ]
+    },
+    "EP67": {
+      "ep": "EP67",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 12:14:14",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 12:14:14"
+        }
+      ]
+    },
+    "EP68": {
+      "ep": "EP68",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 20:56:04",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 20:56:04"
+        }
+      ]
+    },
+    "EP69": {
+      "ep": "EP69",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 21:17:28",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 21:17:28"
+        }
+      ]
+    },
+    "EP70": {
+      "ep": "EP70",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-18 23:35:07",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-18 23:35:07"
+        }
+      ]
+    },
+    "EP71": {
+      "ep": "EP71",
+      "family": "Neon",
+      "model_id": "gemini-4-neon-high",
+      "effort": "high",
+      "runner": "agy",
+      "binary": "/Users/jiangshun/.local/bin/agy",
+      "verified_via": "agy models (live)",
+      "source": "series_default",
+      "bound_at": "2026-12-19 01:30:21",
+      "history": [
+        {
+          "event": "initial_bind",
+          "source": "series_default",
+          "model_id": "gemini-4-neon-high",
+          "at": "2026-12-19 01:30:21"
+        }
+      ]
+    }
+  },
+  "updated_at": "2026-12-25 15:12:34",
+  "perfect_naitang_benchmark": "2026-12-26 Perfect Naitang Gold Standard (Iron Rules 42-45)",
+  "boss_locked_model": "Carbon High"
+}

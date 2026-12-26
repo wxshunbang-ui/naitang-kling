@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer for 「奶糖可灵谷歌商业版 6.11.0」(naitang-kling v6.11.0) across:
+# One-click installer for 「奶糖圣诞超级版 v7.0.0」(naitang-kling v7.0.0 · Naitang Christmas Super Edition) across:
 # 1. Antigravity Desktop & Antigravity CLI (~/.gemini/config/skills/naitang-kling)
 # 2. Gemini CLI (~/.gemini/skills/naitang-kling)
 # 3. Claude Code CLI & Claude Desktop (~/.claude/skills/naitang-kling)
 # 4. OpenAI GPT Codex CLI (~/.codex/skills/naitang-kling)
-# 5. Standard Agent Skills, Cursor & Windsurf (~/.agents/skills, ~/.cursor/skills, ~/.windsurf/skills)
+# 5. Standard Agent Skills, Cursor, Windsurf & Omni Workbench (~/.agents/skills, ~/.cursor/skills, ~/.windsurf/skills, ~/omni-workbench/skills)
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_SRC="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -36,7 +36,7 @@ link_target() {
   echo "  [OK] $label -> $dest"
 }
 
-echo "Installing 「奶糖可灵谷歌商业版 6.11.0」 ($SKILL_NAME v6.11.0)..."
+echo "Installing 「奶糖圣诞超级版 v7.0.0」 ($SKILL_NAME v7.0.0 · Naitang Christmas Super Edition)..."
 echo "  [OK] Antigravity Desktop & CLI -> $CANONICAL_DIR"
 link_target "$HOME/.gemini/skills" "Gemini CLI (~/.gemini/skills)"
 link_target "$HOME/.claude/skills" "Claude Code CLI & Claude Desktop (local)"
@@ -48,8 +48,11 @@ fi
 if [ -d "$HOME/.windsurf" ]; then
   link_target "$HOME/.windsurf/skills" "Windsurf Skills (~/.windsurf/skills)"
 fi
+if [ -d "$HOME/omni-workbench/skills" ]; then
+  link_target "$HOME/omni-workbench/skills" "Omni Workbench Skills (~/omni-workbench/skills)"
+fi
 
 echo ""
-echo "Done! Installed naitang-kling v6.11.0 across all supported AI agents."
-echo "Tip for Claude Desktop (App UI): Upload naitang-kling-commercial-v6.11.0-claude-desktop.zip"
+echo "Done! Installed 「奶糖圣诞超级版 v7.0.0」 (naitang-kling v7.0.0) across all supported AI agents."
+echo "Tip for Claude Desktop (App UI): Upload naitang-christmas-super-v7.0.0-claude-desktop.zip"
 echo "directly in Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill."
