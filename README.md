@@ -1,10 +1,33 @@
-# 🎄 naitang-kling（奶糖圣诞超级版 v7.0.0 · Naitang Christmas Super Edition · 2026年12月26日完美版奶糖终极旗舰）
+# 👑 naitang-kling（奶糖12月27日版 v7.1.0 · Naitang Dec 27 Ultimate Edition · EP147/EP146 老板最喜欢最完美终极旗舰）
 
-> **老板亲封「奶糖圣诞超级版 / 12月26号完美版奶糖」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
+> **2026年12月27日老板最高封神「奶糖12月27日版 / EP147 & EP146 最喜欢最完美版本」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
 
 ---
 
-## 🎄 v7.0.0「奶糖圣诞超级版」终极进化亮点（EP117–EP122 全量实战定版 · 铁律 42–45 永久锁死！）
+## 👑 v7.1.0「奶糖12月27日版」终极进化亮点（EP145–EP149 实战封神 · 铁律 1–54 全量焊死！）
+
+1. **🌊 老板最爱双皇冠母版锁死：`EP147` 悉尼海港慢行白游艇版 & `EP146` 科莫湖古典木船版（铁律 54）**：
+   - 完整内置双皇冠锚帧、三比例杂志封面与全套工程源码（`assets/dec27_ultimate_v7_1/` & `templates/dec27_ultimate_v7_1_reference/`）；
+   - **首创并固化「三层景深微动态水岸实景法（Three-Plane Living Bokeh Parallax）」**：
+     - **前景人物层**：100% 锁死唯一黑匣子清纯少女神颜（`assets/christmas_super_v7/naitang_blackbox_locked_face_4k.jpg`）+ **首帧双唇轻抿温柔甜笑（`0` 露齿）** + 100% 抬离肩颈的露额高盘发/麻花冠/珍珠发簪盘发 + 无外套青春修身低胸心形领细吊带小裙 + 遮阳廊檐/石拱廊柔和漫反射正面日光 + `~2.3m` 腰胯半身景距（`zoom=1.0`）；
+     - **中景稳定层**：`locked tripod camera` 砂岩/石灰石露台栏杆锁死三脚架物理空间透视；
+     - **远景微动态活水层**：首帧在 `f/2.0` 光学浅景深海湾/湖面预置真实比例的**白色游艇或古典木船**，经 `Veo 3.1 Lite I2V` + **`60fps mi_mode=blend` 零几何畸变帧融合 + `Viterbi C2 [0.76x..1.38x]` 二阶平滑限速曲线**，让远景游艇在波光粼粼的柔焦海面上匀速缓慢真实前行、绝不跳帧倒退！
+2. **👄 前两秒与全片零失步七重硬门禁（铁律 49, 50, 53 · `scripts/zero_freeze_lipsync.py` & `verify_zero_freeze_lipsync.py` v7.1）**：
+   - **永久取消开场 `"总裁们！"` 呼语**：第一句直接以自然连贯完整中文句 `0.0s` 张嘴起音（代码级硬拦截 `"总裁们"`，彻底根治 Veo 错念 `"裁"` 与感叹号后 1 秒闭嘴黑洞）；
+   - **`10ms` 声学能量剥静音 + 首音节起音硬锁死 + `pre_cap` 中段句间自然闭唇呼吸保护**（中段 `p95` 词误差从 `160ms` 压至 `~20ms`，`EP147` 实测 5 段 `0f / 0f / 0f / 0f / +1f`、`0` 冻结、`0` 腹语）；
+   - **新增 `Gate F` 前 `0.00s–2.25s` 独立 `0.24s` 微窗检测**，自动导出 `qc/first2s_12f_strip.jpg`（12 帧 1:1 嘴型×音量条）、`qc/lip_5f_onset_strip.jpg` 与 `480x480` 带声特写视频 `qc/face_closeup_check.mp4`！
+3. **⚡ 全新零扩展自动化驱动与三端极速发布升级**：
+   - 新增 `scripts/flow_zero_ext_animate.py`（`delBtns === 1` 跨语言单卡隔离 + `force=True` 破解悬浮隐藏下载按钮 + `/chat/` 秒级失败快检）与 `scripts/record_leda_zero_ext.py`（Google AI Studio `Gemini 3.8 Flash TTS · Speaker 1 - Leda` 台北 22 岁甜美台湾腔零缓存干净重载录制）；
+   - 固化三端极速零失误发布（**抖音 `.upload-BvM5FF input.semi-upload-hidden-input` 真实封面上传槽位防坑 + 微信视频号 `wujie-app.shadowRoot` 双封 `high`-res 截屏核验 + YouTube `总裁陛下` 公开直发**）。
+4. **🚀 一键同步全平台所有 AI**：
+   ```bash
+   bash scripts/install.sh
+   ```
+   自动将 `naitang-kling`（奶糖12月27日版 v7.1.0）安装并软链同步至 **Antigravity、Gemini CLI、Claude Code、Claude Desktop、OpenAI Codex、Cursor、Windsurf、Omni Workbench、Standard Agent Skills**！
+
+---
+
+## 🎄 v7.0.0「奶糖圣诞超级版」底座亮点（EP117–EP122 全量实战定版 · 铁律 42–45 永久锁死！）
 
 1. **💎 12月26号完美版奶糖形象金标准（铁律 42 & 45）**：
    - **唯一锁定神颜母版**：`assets/christmas_super_v7/naitang_blackbox_locked_face_4k.jpg`（清纯东方少女黑匣子真脸 + 细手臂 + 饱满傲人 F+/G+ 曲线，零欧美化、零僵硬）；

@@ -1,0 +1,56 @@
+{
+  "project_id": "97df1e73-f9d8-4517-bd82-eea593f68df3",
+  "frame_name": "ep147_sydney_anchor_1080p",
+  "upload_frame_path": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/assets/ep147_sydney_anchor_1080p.jpg",
+  "jobs": [
+    {
+      "name": "talk1",
+      "use_frame": true,
+      "needle": "\"困扰量子通信界近三十年的难题",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/talk1.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a soft cream sun-canopy pergola on a sunlit Sydney Harbour sandstone balustrade terrace with blue harbour water, white yacht, iconic white sail-roofed harbour concert hall and steel arch bridge in soft optical bokeh, locked tripod camera. The young East Asian female host in the sage-emerald and ivory pin-stripe sweetheart spaghetti-strap sundress and high braided-crown bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in warm, calm, natural conversational Mandarin directly to camera with serene relaxed eyebrows, bright gentle eyes, subtle natural hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"困扰量子通信界近三十年的难题，终于被正式跨过去了！\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2a",
+      "use_frame": true,
+      "needle": "以前讯号还没连上就已经消散",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/talk2a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a soft cream sun-canopy pergola on a sunlit Sydney Harbour sandstone balustrade terrace with blue harbour water, white yacht, iconic white sail-roofed harbour concert hall and steel arch bridge in soft optical bokeh, locked tripod camera. The young East Asian female host in the sage-emerald and ivory pin-stripe sweetheart spaghetti-strap sundress and high braided-crown bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in warm, calm, natural conversational Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"以前讯号还没连上就已经消散，现在纠缠寿命一举超越建立时间！\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2b",
+      "use_frame": true,
+      "needle": "这可不是理论设想，这项前沿成果刚登上今年十大科技榜单",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/talk2b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a soft cream sun-canopy pergola on a sunlit Sydney Harbour sandstone balustrade terrace with blue harbour water, white yacht, iconic white sail-roofed harbour concert hall and steel arch bridge in soft optical bokeh, locked tripod camera. The young East Asian female host in the sage-emerald and ivory pin-stripe sweetheart spaghetti-strap sundress and high braided-crown bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in warm, calm, natural conversational Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"这可不是理论设想，这项前沿成果刚登上今年十大科技榜单！\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "cinema_m1",
+      "use_frame": false,
+      "needle": "trapped-ion quantum memory ultra-high vacuum chamber with sapphire optical lenses and glowing single-photon fiber couplers",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/cinema_m1.mp4",
+      "prompt": "Cinematic 16:9 macro tracking shot inside a state-of-the-art quantum communication laboratory showing a trapped-ion quantum memory ultra-high vacuum chamber with sapphire optical lenses and glowing single-photon fiber couplers on an optical bench, crisp 35mm scientific documentary cinematography."
+    },
+    {
+      "name": "cinema_m2",
+      "use_frame": false,
+      "needle": "streams of coherent emerald-cyan single-photon quantum light pulses racing smoothly across long-distance glass optical fiber",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/cinema_m2.mp4",
+      "prompt": "Cinematic 16:9 macro visualization shot of streams of coherent emerald-cyan single-photon quantum light pulses racing smoothly across long-distance glass optical fiber coils linking metropolitan quantum nodes, crisp 35mm scientific cinematography, shallow depth of field."
+    },
+    {
+      "name": "talk5a",
+      "use_frame": true,
+      "needle": "当远距离光传输迈入全新阶段",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/talk5a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a soft cream sun-canopy pergola on a sunlit coastal harbour sandstone balustrade terrace with blue harbour water, white yacht, iconic white sail-roofed harbour concert hall and steel arch bridge in soft optical bokeh, locked tripod camera. The young East Asian female host in the sage-emerald and ivory pin-stripe sweetheart spaghetti-strap sundress and high braided-crown bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in warm, calm, natural conversational Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"当远距离光传输迈入全新阶段，前沿科研的步伐越来越稳了！\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk5b",
+      "use_frame": true,
+      "needle": "这项成果你更期待用在跨城高速互联选一",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep147_ustc_quantum_repeater_550ms/clips/raw/talk5b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a soft cream sun-canopy pergola on a sunlit coastal harbour sandstone balustrade terrace with blue harbour water, white yacht, iconic white sail-roofed harbour concert hall and steel arch bridge in soft optical bokeh, locked tripod camera. The young East Asian female host in the sage-emerald and ivory pin-stripe sweetheart spaghetti-strap sundress and high braided-crown bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in warm, calm, natural conversational Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"这项成果你更期待用在跨城高速互联选一，还是精密科研测量选二！\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    }
+  ]
+}

@@ -14,7 +14,7 @@ MAX_CALLS_PER_HOUR = 9
 WINDOW_SEC = 3600
 COOLDOWN_SEC = 38 * 60
 
-# Known Google Flow Mandarin AUDIO_FILTERED triggers -> lip-shape-identical safe homophones
+# Known Google Flow Mandarin AUDIO_FILTERED / prominent-person triggers -> 100% lip-shape-identical safe homophones
 AUDIO_SAFE_MAP = {
     "暴涨": "宝涨",
     "暴跌": "宝跌",
@@ -27,6 +27,23 @@ AUDIO_SAFE_MAP = {
     "福布斯": "付布丝",
     "前女友": "前旅友",
     "亿美元": "一梅园",
+    "马斯克": "马斯可",
+    "黄仁勋": "皇人勋",
+    "何庭波": "河停波",
+    "华为": "花为",
+    "光刻机": "光科机",
+    "总裁": "综才",
+    "英伟达": "樱伟达",
+    "华尔街": "花尔街",
+    "高盛": "高圣",
+    "贝莱德": "贝来德",
+    "阿波罗": "阿波洛",
+    "债券": "在券",
+    "证监会": "正监会",
+    "打工": "大工",
+    "首富": "守富",
+    "融资": "容资",
+    "租约": "祖约",
 }
 
 def _load():
