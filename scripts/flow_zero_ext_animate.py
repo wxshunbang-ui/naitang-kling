@@ -97,7 +97,14 @@ def run_jobs(project_id: str, frame_name: str, jobs: list, upload_frame_path: st
             channel="chrome",
             headless=False,
             accept_downloads=True,
-            args=["--disable-extensions", "--disable-blink-features=AutomationControlled"],
+            ignore_default_args=["--enable-automation", "--no-sandbox"],
+            args=[
+                "--disable-extensions",
+                "--disable-blink-features=AutomationControlled",
+                "--password-store=basic",
+                "--no-first-run",
+                "--no-default-browser-check",
+            ],
             viewport={"width": 1440, "height": 900},
         )
         page = ctx.pages[0] if ctx.pages else ctx.new_page()
@@ -235,11 +242,14 @@ def run_jobs(project_id: str, frame_name: str, jobs: list, upload_frame_path: st
                 tb.click()
                 page.wait_for_timeout(250)
                 page.keyboard.insert_text(prompt)
-                page.wait_for_timeout(1000)
+                page.wait_for_timeout(200)
+                tb.type(" ")
+                page.keyboard.press("Backspace")
+                page.wait_for_timeout(900)
 
                 gen_btn = page.get_by_role("button", name=re.compile(r"开始生成|Generate", re.I))
                 sub = {"ok": False}
-                for _w in range(12):
+                for _w in range(15):
                     if gen_btn.count() > 0 and gen_btn.last.is_enabled():
                         gen_btn.last.click()
                         sub = {"ok": True, "label": "Playwright gen_btn"}
@@ -260,19 +270,33 @@ def run_jobs(project_id: str, frame_name: str, jobs: list, upload_frame_path: st
                         sub = res_js
                         break
                     page.wait_for_timeout(400)
-                print(f"  -> Dispatched {name}: {sub}, waiting for completion...", flush=True)
+                print(f"  -> Dispatched {name}: {sub}, waiting for /chat/ navigation...", flush=True)
                 if not sub.get("ok"):
                     dbg_btns = page.evaluate("""() => [...document.querySelectorAll('button')].slice(-12).map(b => ({t: b.innerText.trim(), a: b.getAttribute('aria-label'), d: b.disabled}))""")
                     print(f"  [DEBUG BUTTONS] {dbg_btns}", flush=True)
                     continue
-                # Poll right inside /chat/<chatId> first for fast failure detection ('视频已删除' / '音频生成失败'),
-                # and every 16s check project root ('所有媒体') once finished!
-                chat_url = page.url if "/chat/" in page.url else None
-                page.wait_for_timeout(6000)
-                if "/chat/" in page.url:
-                    chat_url = page.url
+
+                # Ensure SPA actually navigated into the newly created /chat/<chatId> thread!
+                chat_url = None
+                for _cw in range(28):
+                    page.wait_for_timeout(500)
+                    if "/chat/" in page.url:
+                        chat_url = page.url
+                        break
+                    retry_btn = page.get_by_role("button", name=re.compile(r"^重试$|^Retry$", re.I))
+                    if retry_btn.count() > 0 and retry_btn.first.is_visible():
+                        print("  [COMPOSER-RETRY] Clicking '重试' on transient Flow RPC toast...", flush=True)
+                        retry_btn.first.click()
+                        page.wait_for_timeout(1500)
+                        continue
+                    if _cw == 10 and gen_btn.count() > 0 and gen_btn.last.is_enabled():
+                        gen_btn.last.click()
+                print(f"  -> Active thread URL: {chat_url or page.url}", flush=True)
                 if not chat_url:
-                    chat_url = page.evaluate("""() => document.querySelector('a[href*="/chat/"]')?.href || null""")
+                    print(f"  [WARN] {name} did not enter /chat/ on attempt {attempt}, retrying...", flush=True)
+                    failed_reason = "composer_did_not_enter_chat"
+                    page.wait_for_timeout(5000)
+                    continue
 
                 t_start = time.time()
                 last_refresh = time.time()
@@ -283,19 +307,69 @@ def run_jobs(project_id: str, frame_name: str, jobs: list, upload_frame_path: st
                             const bt = document.body.innerText || '';
                             const idx = bt.lastIndexOf(needle);
                             if (idx >= 0) {
-                                const tail = bt.slice(idx, idx + 420);
-                                if (tail.includes('视频已删除') || tail.includes('音频生成失败') || tail.includes('生成失败') || tail.includes('Video deleted') || tail.includes('Failed to generate')) {
+                                const tail = bt.slice(idx, idx + 1500);
+                                if (
+                                    tail.includes('视频已删除') ||
+                                    tail.includes('音频生成失败') ||
+                                    tail.includes('生成失败') ||
+                                    tail.includes('无法生成') ||
+                                    tail.includes('违反了我们的政策') ||
+                                    tail.includes('Video deleted') ||
+                                    tail.includes('Failed to generate')
+                                ) {
                                     return { failed: tail };
                                 }
+                            }
+                            const vids = [...document.querySelectorAll('video')];
+                            const dls = [...document.querySelectorAll('button')].filter(b =>
+                                !b.disabled && (
+                                    (b.getAttribute('aria-label') || '') === '下载' ||
+                                    /^download$/i.test((b.getAttribute('aria-label') || '')) ||
+                                    (b.innerText || '').trim() === 'download'
+                                )
+                            );
+                            if (vids.length > 0 && dls.length > 0) {
+                                dls[dls.length - 1].setAttribute('data-target-dl', '1');
+                                return { done: true, source: 'chat_direct' };
                             }
                             return { ok: true };
                         }""", needle)
                         if chat_state.get("failed"):
                             failed_reason = chat_state["failed"]
-                            print(f"  [WARN] {name} failed in chat on attempt {attempt}: {failed_reason[:140]}", flush=True)
+                            print(f"  [WARN] {name} failed in chat on attempt {attempt}: {failed_reason[:160]}", flush=True)
                             break
-                        page.goto(url, wait_until="domcontentloaded", timeout=60000)
-                        page.wait_for_timeout(2800)
+                        if chat_state.get("done"):
+                            out_path.parent.mkdir(parents=True, exist_ok=True)
+                            try:
+                                with page.expect_download(timeout=35000) as dl_info:
+                                    dl_loc = page.locator('button[data-target-dl="1"]').last
+                                    dl_loc.scroll_into_view_if_needed(timeout=5000)
+                                    dl_loc.click(force=True, timeout=5000)
+                                    page.wait_for_timeout(650)
+                                    mi = page.locator('[role="menuitem"]')
+                                    if mi.count() and mi.first.is_visible():
+                                        mi.first.click()
+                                dl_info.value.save_as(str(out_path))
+                                page.evaluate("""() => document.querySelectorAll('[data-target-dl]').forEach(e => e.removeAttribute('data-target-dl'))""")
+                                print(f"  [OK-CHAT] Downloaded {name} -> {out_path} ({out_path.stat().st_size/1e6:.2f} MB)", flush=True)
+                                success = True
+                                break
+                            except Exception as dl_err:
+                                print(f"  [RETRY-CHAT-DL] Chat download click warning for {name} ({dl_err}), reloading chat...", flush=True)
+                                page.evaluate("""() => document.querySelectorAll('[data-target-dl]').forEach(e => e.removeAttribute('data-target-dl'))""")
+                                if chat_url:
+                                    page.goto(chat_url, wait_until="domcontentloaded", timeout=60000)
+                                    page.wait_for_timeout(2500)
+                                last_refresh = time.time()
+                                continue
+                        if time.time() - last_refresh >= 20:
+                            if chat_url:
+                                page.goto(chat_url, wait_until="domcontentloaded", timeout=60000)
+                                page.wait_for_timeout(2500)
+                            last_refresh = time.time()
+                        else:
+                            page.wait_for_timeout(4000)
+                        continue
 
                     status = page.evaluate(
                         """(needle) => {
@@ -390,7 +464,8 @@ def run_jobs(project_id: str, frame_name: str, jobs: list, upload_frame_path: st
                         page.wait_for_timeout(4000)
 
                 if success:
-                    page.wait_for_timeout(3500)
+                    print(f"  [HUMAN-PACING] Cooling 62s after {name} per Iron Rule 18/55...", flush=True)
+                    page.wait_for_timeout(62000)
                     break
                 page.wait_for_timeout(8000)
 

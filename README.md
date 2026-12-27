@@ -1,10 +1,31 @@
-# 👑 naitang-kling（奶糖12月27日版 v7.1.0 · Naitang Dec 27 Ultimate Edition · EP147/EP146 老板最喜欢最完美终极旗舰）
+# 🎆 naitang-kling（奶糖2027元旦完美版 v7.2.0 · Naitang 2027 New Year's Day Perfect Edition · 百变三层景深动态实景百景旗舰 & EP147/EP146 皇冠母版终极合体）
 
-> **2026年12月27日老板最高封神「奶糖12月27日版 / EP147 & EP146 最喜欢最完美版本」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
+> **2026年12月27日老板钦定发布「奶糖2027元旦完美版 v7.2.0（Naitang 2027 New Year's Day Perfect Edition）」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
 
 ---
 
-## 👑 v7.1.0「奶糖12月27日版」终极进化亮点（EP145–EP149 实战封神 · 铁律 1–54 全量焊死！）
+## 🎆 v7.2.0「奶糖2027元旦完美版」终极进化亮点（EP151–EP154 全量实战封神 · 铁律 1–55 全量焊死！）
+
+1. **🌍 百变三层景深动态实景百景图谱（继承 `EP147` `Three-Plane Living Bokeh Parallax` 技术 · 每集移动主体百变零重样！）**：
+   - 完整内置 4 套跨界实景锚帧、`VOGUE` 三比例高定封面与 `EP154` 满分工程母版（`assets/newyear_2027_v7_2/` & `templates/newyear_2027_v7_2_reference/`）：
+     - **`EP151` 晴空客机版**：牛津高空露台 × 远景湛蓝天空中白色客机平稳滑翔飞过白云 × `GQ`；
+     - **`EP152` 富士山樱花天鹅版**：河口湖樱花木栈 × 远景白雪富士山下三只白天鹅悠然游水 × `TIME`；
+     - **`EP153` 瑞士雪山红火车版**：阿尔卑斯雪山草甸 × 远景红色全景高山小火车沿弧形石拱桥平稳穿行 × `FINANCIAL TIMES`；
+     - **`EP154` 晨光山谷热气球版**：普罗旺斯石砌露台 × 远景薰衣草山谷晴空四只彩色热气球缓缓升空飘移 × `VOGUE`（全 5 段口播全部 `≤ ±1 帧`：`0f / +1f / 0f / -1f / -1f`，`0` 腹语，`0` 冻结）；
+   - 同步支持新加坡空中单轨、京都水榭锦鲤、伦敦石桥红色双层巴士、巴黎铁塔晴空白鸽、荷兰绿野旋转风车、悉尼海港白游艇等 10+ 动态远景轮换，相邻 8 集 **100% 零撞景、零撞封面**！
+2. **⚡ Google Flow 零积分零 reCAPTCHA 风控原生 `/animate` 批处理引擎（`scripts/gflow_veo_lite_batch.py`）**：
+   - 统一走 `gflow-cli v0.123.0+` `GFLOW_CLI_AGENT_CENTRIC_COMPOSER=1 gflow video i2v/t2v --browser-visibility headed --model veo-lite-lp --aspect 16:9`（并在 `scripts/flow_zero_ext_animate.py` 同步固化 `ignore_default_args=["--enable-automation", "--no-sandbox"]` + `--password-store=basic`），严格执行 **`65 秒` 拟人冷却间隔** 与断点续传，0 积分稳定跑通全集切片！
+3. **👄 纯唇缝 `32px` 锁相框 + Veo 3.1 Lite 音频安全预筛 + 三端双弹窗清零发布标准**：
+   - `~2.3m` 半身锚帧采用 `y_lip ± 16px`（`32px` 高）纯唇缝检测框排除下巴阴影干扰，稳定锁定全段 `±1 帧`；发前强制 `high`-res `fullPage` 截图核验微信视频号与抖音双封面绿标通过且无未确认弹窗。
+4. **🚀 一键同步全平台所有 AI**：
+   ```bash
+   bash scripts/install.sh
+   ```
+   自动将 `naitang-kling`（奶糖2027元旦完美版 v7.2.0）安装并软链同步至 **Antigravity、Gemini CLI、Claude Code、Claude Desktop、OpenAI Codex、Cursor、Windsurf、Omni Workbench、Standard Agent Skills**！
+
+---
+
+## 👑 v7.1.0「奶糖12月27日版」底座亮点（EP145–EP149 实战封神 · 铁律 1–54 全量焊死！）
 
 1. **🌊 老板最爱双皇冠母版锁死：`EP147` 悉尼海港慢行白游艇版 & `EP146` 科莫湖古典木船版（铁律 54）**：
    - 完整内置双皇冠锚帧、三比例杂志封面与全套工程源码（`assets/dec27_ultimate_v7_1/` & `templates/dec27_ultimate_v7_1_reference/`）；

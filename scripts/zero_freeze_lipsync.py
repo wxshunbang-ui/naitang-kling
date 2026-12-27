@@ -606,10 +606,10 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
             if ok0:
                 rh, rw = fr0.shape[:2]
                 sx_r, sy_r = rw / 1920.0, rh / 1080.0
-                rx0 = max(0, int((mcx - 85) * sx_r))
-                rx1 = min(rw, int((mcx + 85) * sx_r))
-                ry0 = max(0, int((mcy - 65) * sy_r))
-                ry1 = min(rh, int((mcy + 75) * sy_r))
+                rx0 = max(0, int((mcx - 48) * sx_r))
+                rx1 = min(rw, int((mcx + 48) * sx_r))
+                ry0 = max(0, int((mcy - 32) * sy_r))
+                ry1 = min(rh, int((mcy + 36) * sy_r))
                 def _lip_dark90(bgr):
                     roi = bgr[ry0:ry1, rx0:rx1]
                     cr = cv2.cvtColor(roi, cv2.COLOR_BGR2YCrCb)[:, :, 1].astype(np.float32)
