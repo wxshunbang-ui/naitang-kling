@@ -1,6 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
 
-# Windows PowerShell 1-click installer for 「奶糖2027元旦完美版 v7.2.0」(naitang-kling v7.2.0 · Naitang 2027 New Year's Day Perfect Edition)
+# Windows PowerShell 1-click installer for 「奶糖 20261227 元旦 前夜完美版 v7.3.0」(naitang-kling v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition)
 # Installs into Antigravity, Gemini CLI, Claude Code CLI / Claude Desktop, GPT Codex CLI, Cursor, and ~/.agents/skills
 
 $SkillSrc = Split-Path -Parent $PSScriptRoot
@@ -20,7 +20,7 @@ $Targets = @(
     @{ Label = "Cursor Skills"; Dir = Join-Path $HOME ".cursor\skills\$SkillName" }
 )
 
-Write-Host "Installing 「奶糖2027元旦完美版 v7.2.0」 ($SkillName v7.2.0 · Naitang 2027 New Year's Day Perfect Edition)..." -ForegroundColor Cyan
+Write-Host "Installing 「奶糖 20261227 元旦 前夜完美版 v7.3.0」 ($SkillName v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition)..." -ForegroundColor Cyan
 foreach ($t in $Targets) {
     $parent = Split-Path -Parent $t.Dir
     New-Item -ItemType Directory -Force -Path $parent | Out-Null
@@ -31,4 +31,4 @@ foreach ($t in $Targets) {
     Write-Host "  [OK] $($t.Label) -> $($t.Dir)" -ForegroundColor Green
 }
 
-Write-Host "`nDone! For Claude Desktop App UI, upload naitang-2027-newyear-perfect-v7.2.0-claude-desktop.zip in Settings -> Capabilities -> Skills." -ForegroundColor Yellow
+Write-Host "`nDone! For Claude Desktop App UI, upload naitang-20261227-newyear-eve-perfect-v7.3.0-claude-desktop.zip in Settings -> Capabilities -> Skills." -ForegroundColor Yellow

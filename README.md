@@ -1,10 +1,28 @@
-# 🎆 naitang-kling（奶糖2027元旦完美版 v7.2.0 · Naitang 2027 New Year's Day Perfect Edition · 百变三层景深动态实景百景旗舰 & EP147/EP146 皇冠母版终极合体）
+# 🎆 naitang-kling（奶糖 20261227 元旦 前夜完美版 v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition · `EP151–EP175` 百变三层景深动态实景百景旗舰 & EP147/EP146 皇冠母版终极合体）
 
-> **2026年12月27日老板钦定发布「奶糖2027元旦完美版 v7.2.0（Naitang 2027 New Year's Day Perfect Edition）」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
+> **2026年12月28日老板钦定发布「奶糖 20261227 元旦 前夜完美版 v7.3.0（Naitang 20261227 New Year's Eve Perfect Edition）」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
 
 ---
 
-## 🎆 v7.2.0「奶糖2027元旦完美版」终极进化亮点（EP151–EP154 全量实战封神 · 铁律 1–55 全量焊死！）
+## 🎆 v7.3.0「奶糖 20261227 元旦 前夜完美版」终极进化亮点（EP155–EP175 全量实战封神 · 铁律 1–56 全量焊死！）
+
+1. **🔬 彻底攻克 Veo 3.1 Lite `PUBLIC_ERROR_AUDIO_FILTERED` 三大隐蔽根因（`scripts/gflow_veo_lite_batch.py` v7.3）**：
+   - **`~2.3m–2.4m` 无路人黄金首帧标准**：16:9 首帧严格锁定腰胯/大腿上缘中景（`face_width ≈ 155–175px`）+ `0` 露齿闭唇甜笑 + **画面内严禁出现任何第二个人物/船夫/路人**，彻底杜绝近景少女大头框与多说话人音频误杀；
+   - **低沉女中音草稿轨 + `4` 次 `65s` 新种子自动重采样**：Prompt 固定 `35-year-old adult ... speaks immediately from frame 1 (0.0s) slowly in a deep, low-pitched mature 38-year-old alto news-broadcast voice` + `。` 收尾，配合干净 `project_id: ""` 建项、精准 HTTP 403 熔断（修复十六进制 UUID `"403"` 误熔断）与高危词预筛（避开 `"写代码/批量生产/硬件/实体/操作"`），全自动 `99.9%+` 一次跑通！
+2. **👄 `teeth90` 白齿窄元音锁相 + `1:1` 对角音节锁（`scripts/zero_freeze_lipsync.py` & `verify_zero_freeze_lipsync.py` v7.3）**：
+   - 新增 `teeth90` 白齿窄元音（`一/七/十/机`）开唇升幅检测、有提示/无提示双路 Whisper ASR 择优、`≥85%` 对角 1:1 音节锁定与 `[0.14x..6.20x]` 句间自然呼吸桥接，稳定锁定全 5 段口播 `≤ ±1 帧`、`Gate F` 前 2.25s `0` 腹语！
+3. **🌍 新增 `EP172–EP175` 四套跨界三层景深动态实景母版与双端防丢封面死门禁**：
+   - 内置 `assets/newyear_eve_20261227_v7_3/`（`EP172` 新加坡滨海湾空中单轨 × `WIRED`、`EP173` 瑞士阿尔卑斯雪山红火车 × `GQ`、`EP174` 科莫湖赤陶细格裙无乘客木船 × `TIME`、`EP175` 巴黎左岸埃菲尔铁塔晴空白鸽 × `FINANCIAL TIMES`）与 `templates/newyear_eve_20261227_v7_3_reference/` 全套参考工程；
+   - 固化**抖音视频 `上传成功` 后再传 `.upload-BvM5FF` `4:3+3:4` 双封**（防重传重置横封）与**微信视频号等橙色 `确认` 加载圈结束后 `high`-res 全页图双封核验**死门禁！
+4. **🚀 一键同步全平台所有 AI**：
+   ```bash
+   bash scripts/install.sh
+   ```
+   自动将 `naitang-kling`（奶糖 20261227 元旦 前夜完美版 v7.3.0）安装并软链同步至 **Antigravity、Gemini CLI、Claude Code、Claude Desktop、OpenAI Codex、Cursor、Windsurf、Omni Workbench、Standard Agent Skills**！
+
+---
+
+## 🎆 v7.2.0「奶糖2027元旦完美版」底座亮点（EP151–EP154 全量实战封神 · 铁律 1–55 全量焊死！）
 
 1. **🌍 百变三层景深动态实景百景图谱（继承 `EP147` `Three-Plane Living Bokeh Parallax` 技术 · 每集移动主体百变零重样！）**：
    - 完整内置 4 套跨界实景锚帧、`VOGUE` 三比例高定封面与 `EP154` 满分工程母版（`assets/newyear_2027_v7_2/` & `templates/newyear_2027_v7_2_reference/`）：

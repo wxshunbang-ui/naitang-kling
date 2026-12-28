@@ -1,0 +1,17 @@
+{
+  "episode": "EP174",
+  "topic": "腾讯混元12月28日公布物理世界智能体 Hypa (Hunyuan Physical Agent) 与机器人操作大模型 Hy4-Hypa",
+  "verified_date": "2026-12-28",
+  "sources": [
+    {
+      "metric": "发布日期与核心架构：2026年12月28日公布 Hypa (Hunyuan Physical Agent) 及 Hy4-Hypa 模型，通过 /spec、/status、/observe、/act、/finish 5个基础接口复用成熟编程智能体框架操控机器人，不提供仿真器特权坐标",
+      "url": "https://www.ithome.com/1/048/787.htm",
+      "publisher": "IT之家 / 腾讯混元官方技术发布 (2026-12-28)"
+    },
+    {
+      "metric": "训练数据与性能提升：基于 Hy4 Base 混合 30万条通用智能体交互轨迹 + 10万条机器人操作轨迹（共40万条）及 AutoRoboTask 自动化数据合成系统，任务成功率提升 30.7 个百分点，使用成本降低近六成（约60%）",
+      "url": "https://www.ithome.com/1/048/787.htm",
+      "publisher": "IT之家 / 腾讯混元 RoboDojo & RoboTwin 2.0 评测报告 (2026-12-28)"
+    }
+  ]
+}

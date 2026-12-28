@@ -1,0 +1,181 @@
+{
+  "master": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/output/总裁的奶糖_EP175_赛迪研究院披露我国人形机器人年产量突破10万台出货量占全球超九成前9月出口14点17亿元2027进入算经济账新阶段_16x9终版.mp4",
+  "fps": 30.0,
+  "frames": 1635,
+  "duration_sec": 54.5,
+  "full_video_freeze": {
+    "dup_pct": 21.18,
+    "max_freeze_sec": 3.667,
+    "freeze_runs_ge_020s": [
+      [
+        5.2,
+        7.07,
+        1.87
+      ],
+      [
+        7.43,
+        8.23,
+        0.8
+      ],
+      [
+        8.37,
+        8.87,
+        0.5
+      ],
+      [
+        9.03,
+        9.33,
+        0.3
+      ],
+      [
+        10.0,
+        10.33,
+        0.33
+      ],
+      [
+        10.37,
+        11.07,
+        0.7
+      ],
+      [
+        11.1,
+        11.37,
+        0.27
+      ],
+      [
+        11.47,
+        11.97,
+        0.5
+      ],
+      [
+        12.3,
+        12.53,
+        0.23
+      ],
+      [
+        12.7,
+        13.13,
+        0.43
+      ],
+      [
+        13.17,
+        13.53,
+        0.37
+      ],
+      [
+        36.9,
+        39.0,
+        2.1
+      ],
+      [
+        39.03,
+        40.83,
+        1.8
+      ],
+      [
+        41.0,
+        44.67,
+        3.67
+      ]
+    ]
+  },
+  "talking_segments": {
+    "talk1": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 13.46,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.211,
+      "corr_within_pm1f": 0.211,
+      "median_word_err_ms": 9.1,
+      "p95_word_err_ms": 26.9,
+      "coverage": 1.0,
+      "first2s_micro_vent_windows": [],
+      "first075s_max_lip_open_lift": 41.1,
+      "first2s_silent_wide_mouth_frames": [],
+      "first2s_peak_lag_frames": 0,
+      "first2s_peak_corr_r": 0.332,
+      "first2s_corr_within_pm1f": 0.332
+    },
+    "talk2a": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.033,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 4.07,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 1,
+      "peak_corr_r": 0.181,
+      "corr_within_pm1f": 0.181,
+      "median_word_err_ms": 9.6,
+      "p95_word_err_ms": 18.4,
+      "coverage": 0.96
+    },
+    "talk2b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.033,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 13.16,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.117,
+      "corr_within_pm1f": 0.117,
+      "median_word_err_ms": 10.2,
+      "p95_word_err_ms": 20.9,
+      "coverage": 1.0
+    },
+    "talk5a": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 13.25,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 1,
+      "peak_corr_r": 0.119,
+      "corr_within_pm1f": 0.119,
+      "median_word_err_ms": 9.8,
+      "p95_word_err_ms": 22.8,
+      "coverage": 1.0
+    },
+    "talk5b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 3.49,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.314,
+      "corr_within_pm1f": 0.314,
+      "median_word_err_ms": 12.1,
+      "p95_word_err_ms": 32.3,
+      "coverage": 1.0
+    }
+  },
+  "broll_segments": {
+    "cinema_m1": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.0,
+      "freeze_runs_ge_020s": []
+    },
+    "cinema_m2": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.0,
+      "freeze_runs_ge_020s": []
+    }
+  },
+  "passed": true,
+  "failures": [],
+  "face_closeup_check_mp4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/qc/face_closeup_check.mp4",
+  "first2s_12f_strip_jpg": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/qc/first2s_12f_strip.jpg"
+}

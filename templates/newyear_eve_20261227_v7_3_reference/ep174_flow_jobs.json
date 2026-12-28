@@ -1,0 +1,40 @@
+{
+  "project_id": "",
+  "jobs": [
+    {
+      "name": "talk1",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/assets/ep174_como_boat_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/clips/raw/talk1.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a shaded vine-draped Italian limestone colonnade arch on a sunlit Lake Como waterfront balustrade terrace with turquoise lake water, classic wooden boat, cypress trees and lush lakeside hills in soft optical bokeh, locked tripod camera. The 35-year-old adult East Asian female television technology anchor in the terracotta-coral and cream micro-gingham sweetheart spaghetti-strap sundress and neat high bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) slowly in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"把善规划的大模型用于智能机器人，复杂动作衔接自然流畅。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2a",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/assets/ep174_como_boat_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/clips/raw/talk2a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a shaded vine-draped Italian limestone colonnade arch on a sunlit Lake Como waterfront balustrade terrace with turquoise lake water, classic wooden boat, cypress trees and lush lakeside hills in soft optical bokeh, locked tripod camera. The 35-year-old adult East Asian female television technology anchor in the terracotta-coral and cream micro-gingham sweetheart spaghetti-strap sundress and neat high bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) slowly in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"任务成功率大幅提升三成多，单次运行成本降低近六成。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2b",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/assets/ep174_como_boat_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/clips/raw/talk2b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a shaded vine-draped Italian limestone colonnade arch on a sunlit Lake Como waterfront balustrade terrace with turquoise lake water, classic wooden boat, cypress trees and lush lakeside hills in soft optical bokeh, locked tripod camera. The 35-year-old adult East Asian female television technology anchor in the terracotta-coral and cream micro-gingham sweetheart spaghetti-strap sundress and neat high bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) slowly in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"不用专门另造一套新架构，数字技术正向现实场景延伸。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk5a",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/assets/ep174_como_boat_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/clips/raw/talk5a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a shaded vine-draped Italian limestone colonnade arch on a sunlit Lake Como waterfront balustrade terrace with turquoise lake water, classic wooden boat, cypress trees and lush lakeside hills in soft optical bokeh, locked tripod camera. The 35-year-old adult East Asian female television technology anchor in the terracotta-coral and cream micro-gingham sweetheart spaghetti-strap sundress and neat high bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) slowly in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"从数字推理规划迈向真实场景作业，智能机器人研发全面提速。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk5b",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/assets/ep174_como_boat_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/clips/raw/talk5b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a shaded vine-draped Italian limestone colonnade arch on a sunlit Lake Como waterfront balustrade terrace with turquoise lake water, classic wooden boat, cypress trees and lush lakeside hills in soft optical bokeh, locked tripod camera. The 35-year-old adult East Asian female television technology anchor in the terracotta-coral and cream micro-gingham sweetheart spaghetti-strap sundress and neat high bun updo speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) slowly in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"智能机器人技术升级，更偏爱视觉自主推理选一，动作模仿选二。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    }
+  ]
+}

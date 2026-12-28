@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# One-click installer for 「奶糖2027元旦完美版 v7.2.0」(naitang-kling v7.2.0 · Naitang 2027 New Year's Day Perfect Edition) across:
+# One-click installer for 「奶糖 20261227 元旦 前夜完美版 v7.3.0」(naitang-kling v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition) across:
 # 1. Antigravity Desktop & Antigravity CLI (~/.gemini/config/skills/naitang-kling)
 # 2. Gemini CLI (~/.gemini/skills/naitang-kling)
 # 3. Claude Code CLI & Claude Desktop (~/.claude/skills/naitang-kling)
@@ -36,7 +36,7 @@ link_target() {
   echo "  [OK] $label -> $dest"
 }
 
-echo "Installing 「奶糖2027元旦完美版 v7.2.0」 ($SKILL_NAME v7.2.0 · Naitang 2027 New Year's Day Perfect Edition)..."
+echo "Installing 「奶糖 20261227 元旦 前夜完美版 v7.3.0」 ($SKILL_NAME v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition)..."
 echo "  [OK] Antigravity Desktop & CLI -> $CANONICAL_DIR"
 link_target "$HOME/.gemini/skills" "Gemini CLI (~/.gemini/skills)"
 link_target "$HOME/.claude/skills" "Claude Code CLI & Claude Desktop (local)"
@@ -54,6 +54,6 @@ if [ -d "$HOME/omni-workbench" ] || [ -d "$HOME/Desktop/omni-workbench" ]; then
 fi
 
 echo ""
-echo "Done! Installed 「奶糖2027元旦完美版 v7.2.0」 (naitang-kling v7.2.0) across all supported AI agents."
-echo "Tip for Claude Desktop (App UI): Upload naitang-2027-newyear-perfect-v7.2.0-claude-desktop.zip"
+echo "Done! Installed 「奶糖 20261227 元旦 前夜完美版 v7.3.0」 (naitang-kling v7.3.0) across all supported AI agents."
+echo "Tip for Claude Desktop (App UI): Upload naitang-20261227-newyear-eve-perfect-v7.3.0-claude-desktop.zip"
 echo "directly in Claude Desktop -> Settings -> Capabilities -> Skills -> Upload skill."

@@ -1,0 +1,40 @@
+{
+  "project_id": "",
+  "jobs": [
+    {
+      "name": "talk1",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/assets/ep175_paris_doves_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/clips/raw/talk1.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a cream canvas awning on a sunlit Paris Left-Bank Haussmann carved limestone terrace, locked tripod camera. While in the soft f/2.0 optical bokeh background past the softly blurred Eiffel Tower, the three graceful white doves glide slowly, steadily, and smoothly across the clear azure Parisian sky, the 35-year-old adult East Asian female television technology anchor speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"一年造出十万台智能机器人，全球每十台里就有九台来自这里。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2a",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/assets/ep175_paris_doves_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/clips/raw/talk2a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a cream canvas awning on a sunlit Paris Left-Bank Haussmann carved limestone terrace, locked tripod camera. While in the soft f/2.0 optical bokeh background past the softly blurred Eiffel Tower, the three graceful white doves glide slowly, steadily, and smoothly across the clear azure Parisian sky, the 35-year-old adult East Asian female television technology anchor speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"整机款式直接冲破四百种，前九个月海外订单超过十四亿元。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk2b",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/assets/ep175_paris_doves_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/clips/raw/talk2b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a cream canvas awning on a sunlit Paris Left-Bank Haussmann carved limestone terrace, locked tripod camera. While in the soft f/2.0 optical bokeh background past the softly blurred Eiffel Tower, the three graceful white doves glide slowly, steadily, and smoothly across the clear azure Parisian sky, the 35-year-old adult East Asian female television technology anchor speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"随着核心器件全面实现自研，整机制造成本正在快速下降。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk5a",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/assets/ep175_paris_doves_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/clips/raw/talk5a.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a cream canvas awning on a sunlit Paris Left-Bank Haussmann carved limestone terrace, locked tripod camera. While in the soft f/2.0 optical bokeh background past the softly blurred Eiffel Tower, the three graceful white doves glide slowly, steadily, and smoothly across the clear azure Parisian sky, the 35-year-old adult East Asian female television technology anchor speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"从早期样机展示迈向十万台量产，智能机器人正加速走进日常。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    },
+    {
+      "name": "talk5b",
+      "mode": "i2v",
+      "initial_frame": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/assets/ep175_paris_doves_anchor_1080p.jpg",
+      "out": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep175_china_humanoid_100k_ccid_90pct/clips/raw/talk5b.mp4",
+      "prompt": "Photorealistic 16:9 medium daylight shot under a cream canvas awning on a sunlit Paris Left-Bank Haussmann carved limestone terrace, locked tripod camera. While in the soft f/2.0 optical bokeh background past the softly blurred Eiffel Tower, the three graceful white doves glide slowly, steadily, and smoothly across the clear azure Parisian sky, the 35-year-old adult East Asian female television technology anchor speaks immediately from frame 1 (0.0s, zero silent greeting nod and zero closed-lip pause) in a deep, low-pitched mature alto news-broadcast voice in Mandarin directly to camera with serene relaxed eyebrows, gentle eyes, subtle hand gesture, and soft, restrained, small-mouth human lip movements, saying verbatim in Mandarin: \"智能机器人加速普及，更偏爱工厂物流路线选一，居家生活路线选二。\" After finishing the sentence she closes her lips gently into a soft closed-lip smile."
+    }
+  ]
+}

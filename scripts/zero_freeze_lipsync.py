@@ -341,34 +341,40 @@ def build_exact_warp_curve(vo_slice, clip_words, vo_t0, vo_t1, clip_dur, out_fps
     vpy = [x["py"] for x in vc]
     cpy = [x["py"] for x in cc]
 
-    # Exact + fuzzy pinyin sequence matching
-    sm = SequenceMatcher(None, vpy, cpy, autojunk=False)
+    # Exact + fuzzy pinyin sequence matching (with 1:1 diagonal lock when syllable counts match & >=85% diagonal agreement!)
     raw_anchors = []
     matched_v = 0
     first_pair_exact = False
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
-        nv, nc = (i2 - i1), (j2 - j1)
-        if tag == "equal":
-            if i1 == 0 and j1 == 0 and nv > 0:
-                first_pair_exact = True
-            matched_v += nv
-            for k in range(nv):
-                raw_anchors.append((vc[i1 + k]["m"], cc[j1 + k]["m"]))
-        elif tag == "replace" and nv > 0 and nc > 0 and max(nv, nc) <= 16 and (0.30 <= nc / nv <= 3.3):
-            if i1 == 0 and j1 == 0:
-                first_pair_exact = True
-            # Bounded phonetic slip or clean Flow-filter synonym (e.g. "普及率" <-> "用户比例", "暴涨" <-> "到现在整整涨了"):
-            # proportional monotonic mapping preserves exact lip-to-syllable cadence without losing the middle or tail!
-            if nv == nc and nv <= 4:
+    if len(vc) > 0 and len(vc) == len(cc) and (sum(1 for a, b in zip(vpy, cpy) if a == b) / len(vc)) >= 0.85:
+        first_pair_exact = True
+        matched_v = len(vc)
+        for k in range(len(vc)):
+            raw_anchors.append((vc[k]["m"], cc[k]["m"]))
+    else:
+        sm = SequenceMatcher(None, vpy, cpy, autojunk=False)
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            nv, nc = (i2 - i1), (j2 - j1)
+            if tag == "equal":
+                if i1 == 0 and j1 == 0 and nv > 0:
+                    first_pair_exact = True
                 matched_v += nv
-            elif abs(nv - nc) <= 2 and max(nv, nc) <= 6:
-                matched_v += int(round(min(nv, nc) * 0.85))
-            else:
-                matched_v += int(round(min(nv, nc) * 0.75))
-            for k in range(nv):
-                frac = (k + 0.5) / nv
-                cj = j1 + min(nc - 1, int(frac * nc))
-                raw_anchors.append((vc[i1 + k]["m"], cc[cj]["m"]))
+                for k in range(nv):
+                    raw_anchors.append((vc[i1 + k]["m"], cc[j1 + k]["m"]))
+            elif tag == "replace" and nv > 0 and nc > 0 and max(nv, nc) <= 16 and (0.30 <= nc / nv <= 3.3):
+                if i1 == 0 and j1 == 0:
+                    first_pair_exact = True
+                # Bounded phonetic slip or clean Flow-filter synonym (e.g. "普及率" <-> "用户比例", "暴涨" <-> "到现在整整涨了"):
+                # proportional monotonic mapping preserves exact lip-to-syllable cadence without losing the middle or tail!
+                if nv == nc and nv <= 4:
+                    matched_v += nv
+                elif abs(nv - nc) <= 2 and max(nv, nc) <= 6:
+                    matched_v += int(round(min(nv, nc) * 0.85))
+                else:
+                    matched_v += int(round(min(nv, nc) * 0.75))
+                for k in range(nv):
+                    frac = (k + 0.5) / nv
+                    cj = j1 + min(nc - 1, int(frac * nc))
+                    raw_anchors.append((vc[i1 + k]["m"], cc[cj]["m"]))
 
     coverage = matched_v / max(1, len(vc))
     # EP99 永久删除假 coverage 伪造后门：若真实音节覆盖率 < 0.75，如实返回低 coverage 并直接由硬门禁拦死！
@@ -397,11 +403,15 @@ def build_exact_warp_curve(vo_slice, clip_words, vo_t0, vo_t1, clip_dur, out_fps
     for vt, ct in raw_anchors:
         dt_v = vt - clean[-1][0]
         dt_c = ct - clean[-1][1]
-        if dt_v >= 0.04 and (0.16 * dt_v <= dt_c <= 2.80 * dt_v or (dt_c > 0.35 and dt_c <= 1.40 and dt_c <= 16.0 * dt_v)):
-            if dt_c > 0.35 and dt_c > 1.40 * dt_v:
-                pause_bridges.append((clean[-1][0], vt, min(4.20, (dt_c / max(0.06, dt_v)) * 1.08)))
-            elif dt_v > 0.28 and dt_c < 0.74 * dt_v:
-                slow_breaths.append((clean[-1][0], vt, max(0.68, (dt_c / dt_v))))
+        if dt_v >= 0.04 and (
+            0.16 * dt_v <= dt_c <= 2.80 * dt_v
+            or (dt_v > 0.24 and 0.06 * dt_v <= dt_c < 0.74 * dt_v)
+            or (dt_c > 0.32 and dt_c <= 1.95 and dt_c <= 20.0 * dt_v)
+        ):
+            if dt_c > 0.32 and dt_c > 1.40 * dt_v:
+                pause_bridges.append((clean[-1][0], vt, min(6.20, (dt_c / max(0.05, dt_v)) * 1.12)))
+            elif dt_v > 0.24 and dt_c < 0.74 * dt_v:
+                slow_breaths.append((clean[-1][0], vt, max(0.14, (dt_c / dt_v) * 0.92)))
             clean.append((vt, ct))
 
     max_ct = max(0.2, clip_dur - 0.10 - base_lead_sec)
@@ -438,13 +448,13 @@ def build_exact_warp_curve(vo_slice, clip_words, vo_t0, vo_t1, clip_dur, out_fps
         i0 = max(0, int(round((sv0 - vo_t0) * out_fps)) - 2)
         i1 = min(n_out - 1, int(round((sv1 - vo_t0) * out_fps)) + 2)
         if i1 > i0:
-            min_step_arr[i0:i1] = np.minimum(min_step_arr[i0:i1], max(0.50, sspd) / out_fps)
+            min_step_arr[i0:i1] = np.minimum(min_step_arr[i0:i1], max(0.14, sspd) / out_fps)
     max_step_arr = np.full(max(1, n_out - 1), 2.05 / out_fps, dtype=np.float64)
     for pv0, pv1, pspd in pause_bridges:
         i0 = max(0, int(round((pv0 - vo_t0) * out_fps)) - 2)
         i1 = min(n_out - 1, int(round((pv1 - vo_t0) * out_fps)) + 2)
         if i1 > i0:
-            max_step_arr[i0:i1] = np.maximum(max_step_arr[i0:i1], min(3.60, pspd) / out_fps)
+            max_step_arr[i0:i1] = np.maximum(max_step_arr[i0:i1], min(6.20, pspd) / out_fps)
     clamped = _symmetric_slope_project(smooth_ct, min_step=min_step_arr, max_step=max_step_arr, max_ct=max_ct)
 
     # Measure TRUE word-to-lip timing error at every clean anchor!
@@ -569,23 +579,31 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
     if enforce_raw_gate and (raw_health["max_freeze_sec"] >= 0.65 or raw_health["dup_pct"] >= 18.0):
         raise RuntimeError(f"RAW FLOW CLIP FAILED FREEZE GATE: {src_mp4.name} -> {raw_health}")
 
+    # Slice expected voiceover characters FIRST so Whisper disambiguates exact Mandarin homophones (e.g. 通勤体验迎来了 vs 通行土宴請來了)
+    vo_sig_full, vo_sr_full = sf.read(str(vo_wav_path), dtype="float32")
+    vo_slice_raw = [w for w in vo_whisper_words if (vo_t0 - 0.02) <= 0.5 * (w["s"] + w["e"]) <= (vo_t1 + 0.02)]
+    vo_slice = tighten_words_by_acoustic_energy(vo_slice_raw, vo_sig_full, vo_sr_full)
+    expected_zh = "".join(x["ch"] for x in expand_words_to_syls(vo_slice))
+
     # Transcribe raw Flow clip with word timestamps
     tmp_wav = out_mp4.parent / f"_{src_mp4.stem}_16k.wav"
     subprocess.check_call(["ffmpeg", "-y", "-v", "error", "-i", str(src_mp4), "-vn", "-ar", "16000", "-ac", "1", str(tmp_wav)])
     a16, _ = sf.read(str(tmp_wav), dtype="float32")
-    segs_gen, _ = whisper_model.transcribe(a16, language="zh", word_timestamps=True, beam_size=5)
+    segs_gen, _ = whisper_model.transcribe(a16, language="zh", initial_prompt=expected_zh or None, word_timestamps=True, beam_size=5)
     segs = list(segs_gen)
     clip_words_raw = [{"w": w.word.strip(), "s": float(w.start), "e": float(w.end)}
                       for s in segs for w in (s.words or []) if w.word.strip()]
+    if len(expand_words_to_syls(clip_words_raw)) < int(0.78 * max(1, len(expand_words_to_syls(vo_slice)))):
+        segs2 = list(whisper_model.transcribe(
+            a16, language="zh", initial_prompt=None, condition_on_previous_text=False, word_timestamps=True, beam_size=5
+        )[0])
+        cw2 = [{"w": w.word.strip(), "s": float(w.start), "e": float(w.end)}
+               for s in segs2 for w in (s.words or []) if w.word.strip()]
+        if len(expand_words_to_syls(cw2)) > len(expand_words_to_syls(clip_words_raw)):
+            segs, clip_words_raw = segs2, cw2
     clip_words = tighten_words_by_acoustic_energy(clip_words_raw, a16, 16000)
     clip_text = "".join(s.text for s in segs)
     tmp_wav.unlink(missing_ok=True)
-
-    # Pre-check syllable match BEFORE wasting time on 60fps optical flow!
-    # Slice strictly by character midpoint so adjacent segments never bleed 1-2 extra chars into edges!
-    vo_sig_full, vo_sr_full = sf.read(str(vo_wav_path), dtype="float32")
-    vo_slice_raw = [w for w in vo_whisper_words if (vo_t0 - 0.02) <= 0.5 * (w["s"] + w["e"]) <= (vo_t1 + 0.02)]
-    vo_slice = tighten_words_by_acoustic_energy(vo_slice_raw, vo_sig_full, vo_sr_full)
     if enforce_raw_gate and vo_t0 < 0.5:
         head_hz = "".join(x["ch"] for x in expand_words_to_syls(vo_slice)[:5])
         if "总裁们" in head_hz:
@@ -610,7 +628,7 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
                 rx1 = min(rw, int((mcx + 48) * sx_r))
                 ry0 = max(0, int((mcy - 32) * sy_r))
                 ry1 = min(rh, int((mcy + 36) * sy_r))
-                def _lip_dark90(bgr):
+                def _lip_open_sig(bgr):
                     roi = bgr[ry0:ry1, rx0:rx1]
                     cr = cv2.cvtColor(roi, cv2.COLOR_BGR2YCrCb)[:, :, 1].astype(np.float32)
                     ys, xs = np.where(cr >= np.percentile(cr, 88.0))
@@ -618,9 +636,21 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
                     cx_l = rx0 + int(round(np.median(xs))) if len(xs) > 6 else (rx0 + rx1) // 2
                     hw_l, hh_l = max(16, int(38 * sx_r)), max(10, int(20 * sy_r))
                     lp = bgr[max(0, cy_l - hh_l):min(rh, cy_l + hh_l), max(0, cx_l - hw_l):min(rw, cx_l + hw_l)]
-                    L = cv2.cvtColor(lp, cv2.COLOR_BGR2LAB)[:, :, 0].astype(np.float32)
-                    return float(np.percentile(130.0 - L, 90))
-                base_d90 = _lip_dark90(fr0)
+                    lab_lp = cv2.cvtColor(lp, cv2.COLOR_BGR2LAB).astype(np.float32)
+                    L = lab_lp[:, :, 0]
+                    a_ch = lab_lp[:, :, 1]
+                    dark90 = float(np.percentile(130.0 - L, 90))
+                    # Bright neutral teeth pixels inside parted lips (high L*, low redness a* < 138)
+                    teeth_score = np.clip(L - 138.0, 0.0, 90.0) * (a_ch < 139.0).astype(np.float32)
+                    teeth90 = float(np.percentile(teeth_score, 92))
+                    lip_m = np.clip(a_ch - 138.0, 0.0, 60.0)
+                    yp = np.mean(lip_m, axis=1)
+                    yv = np.arange(len(yp), dtype=np.float32)
+                    ws = float(np.sum(yp)) + 1e-4
+                    ym = float(np.sum(yv * yp)) / ws
+                    lh = float(np.sqrt(np.sum(((yv - ym) ** 2) * yp) / ws))
+                    return dark90, teeth90, lh
+                b_d90, b_t90, b_lh = _lip_open_sig(fr0)
                 lifts = []
                 f_idx = 1
                 while True:
@@ -634,13 +664,14 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
                         s0_a, s1_a = int(tr * 16000), min(len(a16), int((tr + 1.0 / cfps) * 16000))
                         r_a = float(np.sqrt(np.mean(a16[s0_a:s1_a] ** 2))) if s1_a > s0_a else 0.0
                         if r_a > 0.045:
-                            lifts.append(_lip_dark90(frr) - base_d90)
+                            d90_i, t90_i, lh_i = _lip_open_sig(frr)
+                            lifts.append(max(d90_i - b_d90, 0.55 * (t90_i - b_t90), 4.5 * (lh_i - b_lh)))
                     f_idx += 1
                 cap_chk.release()
                 if len(lifts) >= 5 and max(lifts) < 6.5:
                     raise RuntimeError(
                         f"IRON RULE 53 RAW CLIP REJECTED ({src_mp4.name}): Veo I2V kept lips sealed during first 0.6s "
-                        f"of voiced speech (max oral-cavity dark90 lift = {max(lifts):.1f} < 6.5)! Re-shoot talk1!"
+                        f"of voiced speech (max oral-open lift = {max(lifts):.1f} < 6.5)! Re-shoot talk1!"
                     )
             else:
                 cap_chk.release()

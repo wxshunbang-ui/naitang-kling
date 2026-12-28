@@ -292,17 +292,21 @@ def verify_master(master_mp4: Path, vo_wav: Path, talking_segs: list, broll_segs
                 hw2 = max(24, int((fx1_2 - fx0_2) * 0.22))
                 hh2 = max(14, int((fy1_2 - fy0_2) * 0.095))
                 lp2 = fr2[max(0, cy2 - hh2):min(fr2.shape[0], cy2 + hh2), max(0, cx2 - hw2):min(fr2.shape[1], cx2 + hw2)]
-                L2 = cv2.cvtColor(lp2, cv2.COLOR_BGR2LAB)[:, :, 0].astype(np.float32)
+                lab2 = cv2.cvtColor(lp2, cv2.COLOR_BGR2LAB).astype(np.float32)
+                L2 = lab2[:, :, 0]
+                a2_ch = lab2[:, :, 1]
                 d90 = float(np.percentile(130.0 - L2, 90))
+                t90 = float(np.percentile(np.clip(L2 - 138.0, 0.0, 90.0) * (a2_ch < 139.0).astype(np.float32), 92))
                 s0_2, s1_2 = int(t2 * sr), min(len(vo_sig), int((t2 + 1.0 / fps) * sr))
                 rms2 = float(np.sqrt(np.mean(vo_sig[s0_2:s1_2] ** 2))) if s1_2 > s0_2 else 0.0
-                d90_series.append((t2, rms2, d90))
+                d90_series.append((t2, rms2, d90, t90))
                 f_i2 += 1
             cap2.release()
             if len(d90_series) >= 24:
-                closed_base = float(np.percentile([d for _, _, d in d90_series], 15))
-                first_voiced = [d - closed_base for t2, r2, d in d90_series if t2 <= 0.75 and r2 > 0.06]
-                silent_wide = [(round(t2, 2), round(d - closed_base, 1)) for t2, r2, d in d90_series if r2 < 0.012 and (d - closed_base) > 20.0]
+                closed_base = float(np.percentile([d for _, _, d, _ in d90_series], 15))
+                closed_tbase = float(np.percentile([th for _, _, _, th in d90_series], 15))
+                first_voiced = [max(d - closed_base, 0.55 * (th - closed_tbase)) for t2, r2, d, th in d90_series if t2 <= 0.75 and r2 > 0.06]
+                silent_wide = [(round(t2, 2), round(d - closed_base, 1)) for t2, r2, d, _ in d90_series if r2 < 0.012 and (d - closed_base) > 20.0]
                 seg_rep["first075s_max_lip_open_lift"] = round(max(first_voiced), 1) if first_voiced else 0.0
                 seg_rep["first2s_silent_wide_mouth_frames"] = silent_wide
                 if len(first_voiced) >= 6 and max(first_voiced) < 6.5:

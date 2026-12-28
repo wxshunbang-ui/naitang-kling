@@ -1,0 +1,166 @@
+{
+  "master": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/output/总裁的奶糖_EP174_腾讯混元正式发布物理世界智能体Hypa与机器人大模型Hy4Hypa复用编程框架操控双臂成功率飙升30点7个百分点成本大降近六成_16x9终版.mp4",
+  "fps": 30.0,
+  "frames": 1699,
+  "duration_sec": 56.633,
+  "full_video_freeze": {
+    "dup_pct": 30.57,
+    "max_freeze_sec": 3.9,
+    "freeze_runs_ge_020s": [
+      [
+        5.5,
+        7.63,
+        2.13
+      ],
+      [
+        7.67,
+        9.67,
+        2.0
+      ],
+      [
+        10.03,
+        11.6,
+        1.57
+      ],
+      [
+        11.63,
+        13.53,
+        1.9
+      ],
+      [
+        13.57,
+        13.77,
+        0.2
+      ],
+      [
+        37.17,
+        38.53,
+        1.37
+      ],
+      [
+        38.57,
+        39.43,
+        0.87
+      ],
+      [
+        39.6,
+        42.7,
+        3.1
+      ],
+      [
+        42.97,
+        46.87,
+        3.9
+      ],
+      [
+        46.9,
+        47.13,
+        0.23
+      ]
+    ]
+  },
+  "talking_segments": {
+    "talk1": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 7.14,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.2,
+      "corr_within_pm1f": 0.2,
+      "median_word_err_ms": 8.5,
+      "p95_word_err_ms": 15.6,
+      "coverage": 1.0,
+      "first2s_micro_vent_windows": [],
+      "first075s_max_lip_open_lift": 63.9,
+      "first2s_silent_wide_mouth_frames": [
+        [
+          0.0,
+          89.5
+        ]
+      ],
+      "first2s_peak_lag_frames": 0,
+      "first2s_peak_corr_r": 0.19,
+      "first2s_corr_within_pm1f": 0.19
+    },
+    "talk2a": {
+      "freeze": {
+        "dup_pct": 1.5,
+        "max_freeze_sec": 0.1,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 8.59,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": -1,
+      "peak_corr_r": 0.238,
+      "corr_within_pm1f": 0.238,
+      "median_word_err_ms": 8.3,
+      "p95_word_err_ms": 17.2,
+      "coverage": 1.0
+    },
+    "talk2b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 8.51,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.131,
+      "corr_within_pm1f": 0.131,
+      "median_word_err_ms": 8.9,
+      "p95_word_err_ms": 24.6,
+      "coverage": 1.0
+    },
+    "talk5a": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 8.84,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.254,
+      "corr_within_pm1f": 0.254,
+      "median_word_err_ms": 10.6,
+      "p95_word_err_ms": 92.7,
+      "coverage": 1.0
+    },
+    "talk5b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 4.53,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 1,
+      "peak_corr_r": 0.195,
+      "corr_within_pm1f": 0.195,
+      "median_word_err_ms": 11.0,
+      "p95_word_err_ms": 46.0,
+      "coverage": 1.0
+    }
+  },
+  "broll_segments": {
+    "cinema_m1": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.0,
+      "freeze_runs_ge_020s": []
+    },
+    "cinema_m2": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.0,
+      "freeze_runs_ge_020s": []
+    }
+  },
+  "passed": true,
+  "failures": [],
+  "face_closeup_check_mp4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/qc/face_closeup_check.mp4",
+  "first2s_12f_strip_jpg": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep174_tencent_hunyuan_hypa_physical_agent/qc/first2s_12f_strip.jpg"
+}
