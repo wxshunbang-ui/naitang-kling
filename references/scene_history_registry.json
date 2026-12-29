@@ -1,17 +1,10 @@
 {
-  "policy": "IRON_RULE_57_INFINITE_ORIGINAL_SCENES_NO_LOOPING",
-  "rule_summary": "以下所有场景均为历史已拍过的归档案例，严禁再把它们当成『固定轮换池』反复循环复用！以后每一集开工必须跳出下列旧场景，完全凭空原创构思一个以前从未拍过的全新绝美三层景深地点 + 全新远景静默动态物体，拍完一集自动追加登记到 used_scenes，永久不兜圈、不吃老本！",
-  "used_scenes_do_not_recycle": [
-    {"id": "sydney_harbour_white_yacht", "desc": "悉尼海港露台 + 白色游艇航行 (EP147)"},
-    {"id": "lake_como_wooden_boat", "desc": "意大利科莫湖石拱露台 + 古典木船 (EP146/EP174)"},
-    {"id": "monaco_marina_yachts", "desc": "摩纳哥游艇港湾石栏露台 (EP141)"},
-    {"id": "london_mayfair_arcade", "desc": "伦敦梅菲尔新古典拱廊露台 / 红双层巴士 (EP145)"},
-    {"id": "oxford_sky_airliner", "desc": "晴空观景露台 + 白色客机滑翔 (EP151)"},
-    {"id": "mount_fuji_sakura_swans", "desc": "富士山樱花湖畔木栈 + 白天鹅游水 (EP152/EP171)"},
-    {"id": "swiss_alps_red_train", "desc": "瑞士阿尔卑斯雪山草甸 + 红色全景高山小火车 (EP153/EP173)"},
-    {"id": "provence_hot_air_balloons", "desc": "普罗旺斯晨光石砌露台 + 彩色热气球升空 (EP154)"},
-    {"id": "singapore_sky_monorail", "desc": "新加坡滨海湾都市空中花园 + 白色空中单轨列车 (EP172)"},
-    {"id": "paris_eiffel_white_doves", "desc": "巴黎左岸奥斯曼露台 + 埃菲尔铁塔晴空白鸽飞过 (EP175)"},
-    {"id": "kyoto_pond_koi_bamboo", "desc": "京都庭院水榭 + 池中红白锦鲤与翠竹 (已举例归档)"}
+  "policy": "IRON_RULE_57_OPEN_IMAGINATION_FLEXIBLE_JUDGMENT",
+  "rule_summary": "开放式原创造景与近期背景参考记录（非永久禁令！）：不局限于任何固定几个场景死循环，也不对船、客机、天鹅、红火车、热气球、单轨、白鸽等经典元素搞一刀切禁用。每集由 AI 根据话题意境与审美自主判断——鼓励大胆凭空创造全新绝美动态场景，同时经典好看的元素在合适话题或间隔后也完全可以自由选用或玩出新变化，避免短期内机械连撞即可。",
+  "recent_episodes_reference": [
+    {"ep": "EP172", "scene": "新加坡滨海湾都市空中花园 + 白色空中单轨列车"},
+    {"ep": "EP173", "scene": "瑞士阿尔卑斯雪山草甸 + 红色全景高山小火车"},
+    {"ep": "EP174", "scene": "意大利科莫湖石拱露台 + 古典木船"},
+    {"ep": "EP175", "scene": "巴黎左岸奥斯曼露台 + 埃菲尔铁塔晴空白鸽"}
   ]
 }
