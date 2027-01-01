@@ -1,10 +1,34 @@
-# 🎆 naitang-kling（奶糖 20261227 元旦 前夜完美版 v7.3.0 · Naitang 20261227 New Year's Eve Perfect Edition · `EP151–EP175` 百变三层景深动态实景百景旗舰 & EP147/EP146 皇冠母版终极合体）
+# 🎆 naitang-kling（奶糖 2027 元旦正式版 v7.4.0 · Naitang 2027 New Year's Day Official Edition · `EP176–EP240` 实时突发新闻雷达 × 100% 原创代码特效宇宙 × `GPT-6.3-Astra (xhigh)` 多脑重火力协同 × 铁律 1–61 全量焊死终极正式母版）
 
-> **2026年12月28日老板钦定发布「奶糖 20261227 元旦 前夜完美版 v7.3.0（Naitang 20261227 New Year's Eve Perfect Edition）」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与热搜口播全链路工业母机技能包！
+> **2027年1月1日老板钦定发布「奶糖 2027 元旦正式版 v7.4.0（Naitang 2027 New Year's Day Official Edition）」**——面向 **Google Antigravity (`agy`) / Gemini CLI / Claude Code (`claude`) / Claude Desktop / OpenAI Codex (`codex` · `gpt-6.3-astra xhigh`) / Cursor / Windsurf / Omni Workbench** 的多脑协同超强商业、前沿科技、新能源与 T-0 实时突发新闻口播全链路工业母机技能包！
 
 ---
 
-## 🎆 v7.3.0「奶糖 20261227 元旦 前夜完美版」终极进化亮点（EP155–EP175 全量实战封神 · 铁律 1–56 全量焊死！）
+## 🎆 v7.4.0「奶糖 2027 元旦正式版」六大封神升级亮点（EP176–EP240 全量实战定版 · 铁律 1–61 全量焊死！）
+
+1. **📡 铁律 60 · 实时突发新闻雷达预警系统（`scripts/breaking_news_radar.py` ➔ `breaking_news_alerts.json`）**：
+   - 并发扫描新浪 7×24 财经科技电报、IT之家实时流及全球/国内银行风控、网络安全、大厂动态、深空航天 RSS 流，按「1–6h T-0 时效 × 突发冲击力 × 全民利益相关度 × 国内合规门禁」自动打分（`0–100分`）；
+   - **`RED_ALERT_PREEMPT (>=76分)` 一级红色预警直接插队 T-0 抢发**（实战连发 `EP231` 银企直联预警、`EP232` 谷歌 SEC 8-K 代码失窃、`EP235` 法国工业化 AI 网攻、`EP236` 腾讯跨年全员信、`EP240` `98分` 每经独家还原 9 分钟导走 1925 万条金融数据），日常以 **`2–3 期实时突发新闻 : 1 期 AI/科技/宇宙硬核科普`**（如 `EP233` 中国全年 99 次航天发射、`EP237` 惠州大科学装置）黄金穿插！
+2. **🧠 铁律 61 · `GPT-6.3-Astra (xhigh 极高档)` 多脑重火力协同引擎**：
+   - 随时通过本机 `codex exec --ephemeral --skip-git-repo-check -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'` 调度 **`gpt-6.3-astra` 极高推理档** 协同编写每集 100% 独立原创代码动效、去 AI 味爆款脚本打磨、一手数据红队审计与疑难音视频工程调优！
+3. **🎬 铁律 58 & 59 · 中段 100% 真动态视频双擎 × 每集 100% 按题材独立原创代码特效宇宙**：
+   - 中段 `cinema_m1 / cinema_m2` 强制采用 **「网上现有高清无主播真实视频素材」+「AI 原创小电影」** 双擎混搭（`0.0%` 重复帧，永久废除纯静态截图平移凑数）；
+   - 永久封杀 `SPEC` 套壳换色死模板！每集 `overlay/build_epXX_motion.py` 按题材从零构建专属 Canvas/3D 视觉宇宙，非连续画中画（`talk2a -> cinema_m1 -> talk2b`）强制启用 `between(t,t2a_s,t2a_e)+between(t,t2b_s,t2b_e)` 精确区间镂空！
+4. **🌍 铁律 57 · 无上限凭空原创造景 + 经典好景 AI 自主灵活选用**：
+   - 继承 `EP147/EP146` 三层景深微动态实景底层技术，既打破少数几景机械死循环、大胆凭空创造全新绝美动态场景（如文昌海岸静立发射塔架+白帆船、卢瓦尔河谷城堡白天鹅、深圳湾暖阳拱廊白帆船、京都岚山水榭红白锦鲤），也不对经典元素设死板禁重黑名单，由 AI 按话题与间隔自主审美判断！
+5. **👄 `v7.4` 零帧差锁相与零风控批处理再升级（`EP233` 实测全 4 段 `0f / 0f / 0f / 0f` 全零帧偏差！）**：
+   - `scripts/gflow_veo_lite_batch.py v7.4`：自动从 `gflow.db` 轮换无失败干净项目池 + 滚动 60m `cap=9` 防弹窗守卫 + 首镜 `PROMINENT_PEOPLE_FILTER_FAILED` 2 次快检 + 海岸塔架零明火防底噪 + 口播平和日常词预筛；
+   - `scripts/zero_freeze_lipsync.py v7.4`：`FULL_FACE_BOX` 锚定真实发际线至下巴底沿 + 逗号 `>=80ms` 静音间隙最大声学簇修剪 + 句尾静音 `slow_breaths` 防回拉；
+   - 内置 `assets/newyear_2027_official_v7_4/`（`EP233/235/236/240` 四套皇冠锚帧与封面 + `奶糖YouTube官方爆款头像_摩纳哥蓝调红丝绒版.png`）与 `templates/newyear_2027_official_v7_4_reference/` 全套参考源码！
+6. **🚀 一键同步全平台所有 AI**：
+   ```bash
+   bash scripts/install.sh
+   ```
+   自动将 `naitang-kling`（奶糖 2027 元旦正式版 v7.4.0）安装并软链同步至 **Antigravity、Gemini CLI、Claude Code、Claude Desktop、OpenAI Codex、Cursor、Windsurf、Omni Workbench、Standard Agent Skills**！
+
+---
+
+## 🎆 v7.3.0「奶糖 20261227 元旦 前夜完美版」底座亮点（EP155–EP175 全量实战封神 · 铁律 1–56 全量焊死！）
 
 1. **🔬 彻底攻克 Veo 3.1 Lite `PUBLIC_ERROR_AUDIO_FILTERED` 三大隐蔽根因（`scripts/gflow_veo_lite_batch.py` v7.3）**：
    - **`~2.3m–2.4m` 无路人黄金首帧标准**：16:9 首帧严格锁定腰胯/大腿上缘中景（`face_width ≈ 155–175px`）+ `0` 露齿闭唇甜笑 + **画面内严禁出现任何第二个人物/船夫/路人**，彻底杜绝近景少女大头框与多说话人音频误杀；

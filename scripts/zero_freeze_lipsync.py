@@ -131,11 +131,24 @@ def tighten_words_by_acoustic_energy(words: list, sig: np.ndarray, sr: int) -> l
                 if rms_bins:
                     peak = max(rms_bins)
                     if peak > 0.025:
-                        thr = max(0.016, min(0.045, 0.18 * peak))
+                        thr = max(0.018, min(0.050, 0.20 * peak))
                         act = [idx for idx, rv in enumerate(rms_bins) if rv >= thr]
                         if act:
-                            ns = s + max(0.0, (act[0] - 1) * 0.010)
-                            ne = min(e, s + (act[-1] + 2) * 0.010 + 0.010)
+                            # If a single/short word box straddles a comma pause (>=80ms gap below thr),
+                            # select the contiguous voiced cluster with highest total acoustic energy
+                            # so trailing breath from the previous word NEVER anchors across a silent pause!
+                            clusters = []
+                            cs = act[0]
+                            cp = act[0]
+                            for idx_a in act[1:]:
+                                if idx_a - cp >= 8 and len(hz) <= 2:
+                                    clusters.append((cs, cp))
+                                    cs = idx_a
+                                cp = idx_a
+                            clusters.append((cs, cp))
+                            best_c = max(clusters, key=lambda ab: sum(rms_bins[k] for k in range(ab[0], ab[1] + 1)))
+                            ns = s + max(0.0, (best_c[0] - 1) * 0.010)
+                            ne = min(e, s + (best_c[1] + 2) * 0.010 + 0.010)
                             if ne - ns >= min_dur:
                                 w["s"] = round(ns, 3)
                                 w["e"] = round(ne, 3)
@@ -414,7 +427,7 @@ def build_exact_warp_curve(vo_slice, clip_words, vo_t0, vo_t1, clip_dur, out_fps
                 slow_breaths.append((clean[-1][0], vt, max(0.14, (dt_c / dt_v) * 0.92)))
             clean.append((vt, ct))
 
-    max_ct = max(0.2, clip_dur - 0.10 - base_lead_sec)
+    max_ct = max(0.2, clip_dur - 0.085 - base_lead_sec)
     # If VO still has spoken syllables after the last matched anchor AND clip still has active speech,
     # map the trailing spoken span directly to the clip's active speech end so the mouth NEVER closes early!
     if vc and cc and (vc[-1]["e"] - clean[-1][0]) > 0.25 and (cc[-1]["e"] - clean[-1][1]) > 0.20:
@@ -424,10 +437,13 @@ def build_exact_warp_curve(vo_slice, clip_words, vo_t0, vo_t1, clip_dur, out_fps
     last_vt, last_ct = clean[-1]
     rem_v = vo_t1 - last_vt
     if rem_v > 0.02:
-        # Settle gently into closed-lip rest (+0.18..0.28s max after last spoken syllable) so host NEVER re-opens mouth on final frame!
+        # Settle gently into closed-lip rest (+0.18..0.28s max after last spoken syllable) so host NEVER re-opens mouth on final frame,
+        # and register slow_breaths so post-speech silence NEVER back-propagates min_speed=0.68x to pull trailing syllables early!
         max_post_speech_ct = (cc[-1]["e"] + 0.24) if cc else max_ct
-        target_end_ct = min(max_ct, max_post_speech_ct, last_ct + rem_v * 0.55)
-        clean.append((vo_t1, max(clean[-1][1] + 0.03, target_end_ct)))
+        target_end_ct = max(clean[-1][1] + 0.025, min(max_ct, max_post_speech_ct, last_ct + rem_v * 0.58))
+        if rem_v > 0.10 and (target_end_ct - last_ct) < 0.74 * rem_v:
+            slow_breaths.append((last_vt, vo_t1, max(0.56, (target_end_ct - last_ct) / max(0.05, rem_v) * 0.95)))
+        clean.append((vo_t1, target_end_ct))
 
     # Sample at 30fps
     n_out = int(round((vo_t1 - vo_t0) * out_fps))
@@ -650,24 +666,29 @@ def sync_talking_segment(src_mp4: Path, vo_whisper_words: list, vo_wav_path: Pat
                     ym = float(np.sum(yv * yp)) / ws
                     lh = float(np.sqrt(np.sum(((yv - ym) ** 2) * yp) / ws))
                     return dark90, teeth90, lh
-                b_d90, b_t90, b_lh = _lip_open_sig(fr0)
-                lifts = []
+                sig_samples = [_lip_open_sig(fr0)]
+                voiced_sigs = []
                 f_idx = 1
                 while True:
                     okr, frr = cap_chk.read()
                     if not okr:
                         break
                     tr = f_idx / cfps
-                    if tr > c_first_on + 0.65:
+                    if tr > max(1.00, c_first_on + 0.75):
                         break
-                    if tr >= c_first_on + 0.04:
+                    sig_i = _lip_open_sig(frr)
+                    sig_samples.append(sig_i)
+                    if c_first_on - 0.04 <= tr <= c_first_on + 0.65:
                         s0_a, s1_a = int(tr * 16000), min(len(a16), int((tr + 1.0 / cfps) * 16000))
                         r_a = float(np.sqrt(np.mean(a16[s0_a:s1_a] ** 2))) if s1_a > s0_a else 0.0
                         if r_a > 0.045:
-                            d90_i, t90_i, lh_i = _lip_open_sig(frr)
-                            lifts.append(max(d90_i - b_d90, 0.55 * (t90_i - b_t90), 4.5 * (lh_i - b_lh)))
+                            voiced_sigs.append(sig_i)
                     f_idx += 1
                 cap_chk.release()
+                b_d90 = float(np.percentile([x[0] for x in sig_samples], 15))
+                b_t90 = float(np.percentile([x[1] for x in sig_samples], 15))
+                b_lh = float(np.percentile([x[2] for x in sig_samples], 15))
+                lifts = [max(d90_i - b_d90, 0.55 * (t90_i - b_t90), 4.5 * (lh_i - b_lh)) for d90_i, t90_i, lh_i in voiced_sigs]
                 if len(lifts) >= 5 and max(lifts) < 6.5:
                     raise RuntimeError(
                         f"IRON RULE 53 RAW CLIP REJECTED ({src_mp4.name}): Veo I2V kept lips sealed during first 0.6s "

@@ -1,0 +1,166 @@
+{
+  "master": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep233_china_space_99_launches_private_rockets_top10_cangqiong20/output/总裁的奶糖_EP233_一年发射99次商业航天狂占三分之二多家民企杀进全球前十苍穹20发动机瞄准58吨大火箭海上回收_16x9终版.mp4",
+  "fps": 30.0,
+  "frames": 1511,
+  "duration_sec": 50.367,
+  "full_video_freeze": {
+    "dup_pct": 13.97,
+    "max_freeze_sec": 3.5,
+    "freeze_runs_ge_020s": [
+      [
+        6.27,
+        6.5,
+        0.23
+      ],
+      [
+        6.6,
+        7.03,
+        0.43
+      ],
+      [
+        7.07,
+        7.27,
+        0.2
+      ],
+      [
+        9.73,
+        9.93,
+        0.2
+      ],
+      [
+        20.9,
+        21.1,
+        0.2
+      ],
+      [
+        21.13,
+        23.43,
+        2.3
+      ],
+      [
+        23.47,
+        24.23,
+        0.77
+      ],
+      [
+        24.27,
+        25.23,
+        0.97
+      ],
+      [
+        25.27,
+        26.07,
+        0.8
+      ],
+      [
+        37.4,
+        38.77,
+        1.37
+      ],
+      [
+        38.8,
+        39.13,
+        0.33
+      ],
+      [
+        39.27,
+        42.77,
+        3.5
+      ],
+      [
+        42.9,
+        44.97,
+        2.07
+      ],
+      [
+        45.0,
+        45.4,
+        0.4
+      ]
+    ]
+  },
+  "talking_segments": {
+    "talk1": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 5.43,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.201,
+      "corr_within_pm1f": 0.201,
+      "median_word_err_ms": 10.1,
+      "p95_word_err_ms": 31.5,
+      "coverage": 1.0,
+      "first2s_micro_vent_windows": [],
+      "first075s_max_lip_open_lift": 51.5,
+      "first2s_silent_wide_mouth_frames": [],
+      "first2s_peak_lag_frames": 0,
+      "first2s_peak_corr_r": 0.314,
+      "first2s_corr_within_pm1f": 0.314
+    },
+    "talk2a": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 7.0,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.224,
+      "corr_within_pm1f": 0.224,
+      "median_word_err_ms": 11.2,
+      "p95_word_err_ms": 18.9,
+      "coverage": 1.0
+    },
+    "talk2b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 5.83,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.122,
+      "corr_within_pm1f": 0.122,
+      "median_word_err_ms": 9.2,
+      "p95_word_err_ms": 26.0,
+      "coverage": 1.0
+    },
+    "talk5b": {
+      "freeze": {
+        "dup_pct": 0.0,
+        "max_freeze_sec": 0.0,
+        "freeze_runs_ge_020s": []
+      },
+      "mean_mouth_mot": 6.47,
+      "ventriloquism_windows": [],
+      "peak_corr_lag_frames": 0,
+      "peak_corr_r": 0.094,
+      "corr_within_pm1f": 0.094,
+      "median_word_err_ms": 8.2,
+      "p95_word_err_ms": 17.9,
+      "coverage": 1.0
+    }
+  },
+  "broll_segments": {
+    "cinema_m1": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.033,
+      "freeze_runs_ge_020s": []
+    },
+    "cinema_m2": {
+      "dup_pct": 0.0,
+      "max_freeze_sec": 0.0,
+      "freeze_runs_ge_020s": []
+    }
+  },
+  "passed": true,
+  "failures": [],
+  "face_closeup_check_mp4": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep233_china_space_99_launches_private_rockets_top10_cangqiong20/qc/face_closeup_check.mp4",
+  "first2s_12f_strip_jpg": "/Users/jiangshun/Desktop/claude/agy/zongcai-nio-ip/ep233_china_space_99_launches_private_rockets_top10_cangqiong20/qc/first2s_12f_strip.jpg"
+}
